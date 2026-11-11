@@ -11,7 +11,7 @@
         <mxCell id="facts" value="40 layers =20 encoder +20 decoder · hidden5120 · 384 experts /top6 +1 shared · context1M" style="rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=26;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=none;strokeColor=none;strokeWidth=1;architectureDecoration=1;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="30.0" y="85" width="2940" height="52" />
         </mxCell>
-        <mxCell id="symbols" value="B=batch · S=query length · T=history length · Tg=floor(T/r) · N=B×S · all layer IDs are 0-based" style="rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=none;strokeColor=none;strokeWidth=1;architectureDecoration=1;" vertex="1" parent="1">
+        <mxCell id="symbols" value="B=batch · S=query length · T=history length · Tg=floor(T/r) · N=B×S · TL=S prefill /128 decode · all layer IDs are 0-based" style="rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=none;strokeColor=none;strokeWidth=1;architectureDecoration=1;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="30.0" y="143" width="2940" height="34" />
         </mxCell>
         <mxCell id="attention" value="" style="rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=none;strokeColor=#c3cedb;strokeWidth=1;dashed=1;dashPattern=6 4;architectureDecoration=1;" vertex="1" parent="1">
@@ -161,7 +161,7 @@
         <mxCell id="a_fp8" value="FP8 Q/DQ&#10;all512 incl. RoPE" style="rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#895a67;align=center;verticalAlign=middle;spacing=6;fillColor=#fbecef;strokeColor=#c28a96;strokeWidth=1;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="730.0" y="1170" width="260" height="64" />
         </mxCell>
-        <mxCell id="a_ring" value="Local SWA ring&#10;128 ×512" style="rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#895a67;align=center;verticalAlign=middle;spacing=6;fillColor=#fbecef;strokeColor=#c28a96;strokeWidth=1;" vertex="1" parent="1">
+        <mxCell id="a_ring" value="Local SWA KV&#10;prefill:S /decode:128" style="rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#895a67;align=center;verticalAlign=middle;spacing=6;fillColor=#fbecef;strokeColor=#c28a96;strokeWidth=1;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="730.0" y="1045" width="260" height="64" />
         </mxCell>
         <mxCell id="a_global" value="Global KV · source&#10;r=2 encoder /1 decoder" style="rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#895a67;align=center;verticalAlign=middle;spacing=6;fillColor=#fbecef;strokeColor=#c28a96;strokeWidth=1;" vertex="1" parent="1">
@@ -500,10 +500,10 @@
         <mxCell id="e_a_fp8__a_ring" source="a_fp8" target="a_ring" value="" edge="1" parent="1" style="edgeStyle=none;html=0;endArrow=block;endFill=1;strokeColor=#333333;fontColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=7;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="e_a_ring__a_concat" source="a_ring" target="a_concat" value="[B,128,512]" edge="1" parent="1" style="edgeStyle=none;html=0;endArrow=block;endFill=1;strokeColor=#333333;fontColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=17;labelBackgroundColor=#ffffff;exitX=0.6538461538461539;exitY=0;entryX=0.5;entryY=1;">
+        <mxCell id="e_a_ring__a_concat" source="a_ring" target="a_concat" value="[B,TL,512]" edge="1" parent="1" style="edgeStyle=none;html=0;endArrow=block;endFill=1;strokeColor=#333333;fontColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=17;labelBackgroundColor=#ffffff;exitX=0.6538461538461539;exitY=0;entryX=0.5;entryY=1;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="e_a_concat__a_core" source="a_concat" target="a_core" value="KV [B,128+Tg,512]" edge="1" parent="1" style="edgeStyle=none;html=0;endArrow=block;endFill=1;strokeColor=#333333;fontColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=17;labelBackgroundColor=#ffffff;exitX=0.41923076923076924;exitY=0;entryX=0.9983333333333333;entryY=1;">
+        <mxCell id="e_a_concat__a_core" source="a_concat" target="a_core" value="KV [B,TL+Tg,512]" edge="1" parent="1" style="edgeStyle=none;html=0;endArrow=block;endFill=1;strokeColor=#333333;fontColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=17;labelBackgroundColor=#ffffff;exitX=0.41923076923076924;exitY=0;entryX=0.9983333333333333;entryY=1;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
         <mxCell id="e_a_global__a_concat" source="a_global" target="a_concat" value="[B,Tg,512]" edge="1" parent="1" style="edgeStyle=none;html=0;endArrow=block;endFill=1;strokeColor=#333333;fontColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=17;labelBackgroundColor=#ffffff;exitX=1;exitY=0.359375;entryX=0;entryY=0.5;">

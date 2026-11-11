@@ -56,6 +56,7 @@ def build():
  d.note('candidate_scope','Candidate cap ≤2048×8 =16384 positions\nCausal / partial blocks handled before selection\nReference: dense scoring → candidate mask',1050,2350,760,220,20,locator='select_candidate_blocks; Indexer.forward: global einsum before mask')
  d.note('footer','Official HF @314113f · FP4 cache/index operations shown as reference Q/DQ · no executed GPU inference / packed cache benchmark',40,2640,2920,40,16)
  d.g['port_bindings']={'L':dict(source='c_latent',target='i_latent',shape=['B','Tg',512],condition='Full owners only; index K produced before main latent is rotated/quantized'), 'C':dict(source='b_top',target='r_mask',shape=['B','S','Tg']), 'I':dict(source='i_cache',target='mode_reindex',shape=['B','Tg',128])}
- return d.finish()
+ from deepseek_v41_csa2_redraw import redraw
+ return redraw(d)
 if __name__=='__main__':
  g=build();Path(__file__).with_name('deepseek_v41_flash_csa2.graph.json').write_text(json.dumps(g,ensure_ascii=False,indent=2)+'\n');drawio(g,OUT/'deepseek_v41_flash_csa2.drawio');print(len(g['nodes']),'nodes',len(g['edges']),'edges')

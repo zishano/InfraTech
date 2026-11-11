@@ -25,7 +25,8 @@
     ],
     "cache_contracts": [
       "KV and index K sources2,8,14,20; top-k refreshed at2,8,14,20,24,28,32,36",
-      "Per-layer local SWA ring; global compressed KV shared by source group"
+      "Per-layer local SWA ring; global compressed KV shared by source group",
+      "Local attention bank length TL=S during full prefill, TL=128 during decode; per-query local reads remain bounded by128. Full sources bypass candidate filtering, later Reindex applies C."
     ],
     "unresolved": [
       "Technical-report PDF blocked; card and complete reference sources reviewed",
@@ -85,7 +86,8 @@
     ],
     "long_notes": "description / evidence / README",
     "native_png_source": "drawio",
-    "delivery_levels": "Overview with permitted grouping; operator expansion with explicit mHC/norm/residual/expert control paths; supplementary CSA2 detail."
+    "delivery_levels": "Overview with permitted grouping; operator expansion with explicit mHC/norm/residual/expert control paths; supplementary CSA2 detail.",
+    "csa2_redraw": "Three columns: Full global-KV producer, complete main attention consumer, Full/Reindex indexer; compact ownership and candidate insets below."
   },
   "drawing_policy": {
     "version": 1,
@@ -289,7 +291,7 @@
   ],
   "requested_variant": "exact unsuffixed official repository; not -1017",
   "verification": {
-    "unit_tests": 59,
+    "unit_tests": 62,
     "native_layout": "All three paired figures: zero measured overflow/tight text/nonorthogonal edges/crossings/edge-label overlaps.",
     "source_trace": "Pinned official config+reference implementations+weight index; report failed and recorded.",
     "not_executed": [

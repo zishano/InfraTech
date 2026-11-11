@@ -57,7 +57,7 @@
     },
     {
       "id": "symbols",
-      "label": "B=batch · S=query length · T=history length · Tg=floor(T/r) · N=B×S · all layer IDs are 0-based",
+      "label": "B=batch · S=query length · T=history length · Tg=floor(T/r) · N=B×S · TL=S prefill /128 decode · all layer IDs are 0-based",
       "box": [
         30.0,
         143,
@@ -1071,7 +1071,7 @@
     },
     {
       "id": "a_ring",
-      "label": "Local SWA ring\n128 ×512",
+      "label": "Local SWA KV\nprefill:S /decode:128",
       "box": [
         730.0,
         1045,
@@ -3340,8 +3340,8 @@
       "source": "a_ring",
       "target": "a_concat",
       "routing": "straight",
-      "label": "[B,128,512]",
-      "tensor_shape": "[B,128,512]",
+      "label": "[B,TL,512]",
+      "tensor_shape": "[B,TL,512]",
       "label_font_size": 17,
       "ports": [
         0.6538461538461539,
@@ -3355,8 +3355,8 @@
       "source": "a_concat",
       "target": "a_core",
       "routing": "straight",
-      "label": "KV [B,128+Tg,512]",
-      "tensor_shape": "KV [B,128+Tg,512]",
+      "label": "KV [B,TL+Tg,512]",
+      "tensor_shape": "KV [B,TL+Tg,512]",
       "label_font_size": 17,
       "ports": [
         0.41923076923076924,

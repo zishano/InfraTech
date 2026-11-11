@@ -224,18 +224,18 @@
     },
     {
       "id": "e_a_ring__a_concat",
-      "text": "[B,128,512]",
-      "x": 855,
+      "text": "[B,TL,512]",
+      "x": 859,
       "y": 987,
-      "width": 89,
+      "width": 81,
       "height": 19.5
     },
     {
       "id": "e_a_concat__a_core",
-      "text": "KV [B,128+Tg,512]",
-      "x": 805,
+      "text": "KV [B,TL+Tg,512]",
+      "x": 810,
       "y": 839,
-      "width": 147,
+      "width": 138,
       "height": 19.5
     },
     {
@@ -2267,5 +2267,5 @@
       ]
     }
   ],
-  "drawio_sha256": "3f302f92de3113a478f2e494d3fefc046a689882d7c038b92ac073c0fba0cf3a"
+  "drawio_sha256": "0ed73a7a62bdad8bdfe660bef551d0ba4cb4ba558d07db9809dd3661344454d3"
 }

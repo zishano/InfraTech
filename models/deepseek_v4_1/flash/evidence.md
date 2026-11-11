@@ -16,7 +16,7 @@ DeepSeek-V4.1-Flash  |  CED · CSA2 · Engram · native vision
 
 ## symbols
 
-B=batch · S=query length · T=history length · Tg=floor(T/r) · N=B×S · all layer IDs are 0-based
+B=batch · S=query length · T=history length · Tg=floor(T/r) · N=B×S · TL=S prefill /128 decode · all layer IDs are 0-based
 
 - [Reviewed module semantics](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
@@ -272,8 +272,8 @@ all512 incl. RoPE
 
 ## a_ring
 
-Local SWA ring
-128 ×512
+Local SWA KV
+prefill:S /decode:128
 
 - [Attention 614–791; sparse_attn kernel 311–404](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
@@ -851,37 +851,38 @@ Technical-report PDF download blocked by proxy; card and pinned reference source
 
 ## title
 
-DeepSeek-V4.1-Flash  |  CSA2: compressor · hierarchical indexer · cross-layer reuse
+DeepSeek-V4.1-Flash  |  CSA2: write global KV · select positions · read local + global
 
 - [Reviewed module semantics](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
 ## symbols
 
-B=batch · S=query length · Tg=floor(T/r) · r=2 at sources2/8/14, r=1 at source20 · I=shared index K · C=candidates
+B=batch · S=query · T=history · Tg=floor(T/r) · TL=S prefill /128 decode · M≤128+512 slots
+G=shared global KV · I=shared index K · J=global positions · C=candidate mask · named ports refer to the same tensor
 
 - [Reviewed module semantics](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/config.json)
 
 ## compressor_title
 
-Full mode — main KV compressor
+Global KV producer — Full layers only
 
 - [Reviewed module semantics](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
 ## indexer_title
 
-Full / Reindex — three-path indexer
+Indexer — Full / Reindex layers
 
 - [Reviewed module semantics](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
 ## modes_title
 
-Source ownership / reuse
+Cross-layer sharing: write / refresh / reuse
 
 - [Reviewed module semantics](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
 ## candidates_title
 
-Hierarchical candidate blocks — decoder L20 → L24 /28 /32 /36
+Candidate blocks — create at L20, filter at later Reindex
 
 - [Reviewed module semantics](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
@@ -965,7 +966,7 @@ block16, E4M3 scale
 
 ## c_cache
 
-Shared global KV cache
+G · shared global KV
 [B,Tg,512]
 
 - [Compressor 429–485; Attention._compress_kv 741–768](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
@@ -1074,7 +1075,7 @@ Qi [B,S,32,128]
 
 ## i_cache
 
-Shared index K cache I
+I · shared index K cache
 [B,Tg,128]
 
 - [Indexer 488–581; attention runtime sharing](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
@@ -1093,8 +1094,7 @@ ReLU
 
 ## i_sum
 
-Multiply head weights → sum
-TP all-reduce
+Sum over 32 index heads
 
 - [Indexer 488–581; attention runtime sharing](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
@@ -1106,8 +1106,8 @@ Causal mask: completed groups only
 
 ## i_candidate
 
-L20: create C
-Later Reindex: apply shared C mask
+Mask by C
+Reindex layers only
 
 - [Indexer 488–581; attention runtime sharing](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
@@ -1119,8 +1119,7 @@ TopK ≤512
 
 ## i_sort
 
-Sort positions → add KV offset
-unreachable positions → -1
+Sort selected positions
 
 - [Indexer 488–581; attention runtime sharing](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
@@ -1142,39 +1141,39 @@ index_topk = 512
 ## mode_full
 
 L20 · Full
-new global KV, index K and J
+write G/I; compute J20
 
 - [Attention.__init__; _compress_topk_idxs; SharedAttentionRuntime](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
 ## mode_reindex
 
 L24 · Reindex
-reuse KV/K; new Qi, weights and J
+read G/I; compute J24
 
 - [Attention.__init__; _compress_topk_idxs; SharedAttentionRuntime](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
 ## mode_reuse
 
 L25 · Reuse
-no compressor / indexer; reuse KV,K,J
+read G/I/J24
 
 - [Attention.__init__; _compress_topk_idxs; SharedAttentionRuntime](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
 ## mode_scope
 
-L0–1: pure SWA
-Encoder: Full L2/L8/L14, r=2
-Decoder: Full L20, r=1
-All40 layers keep independent SWA128
+L0–1: SWA only
+Encoder KV owners L2/L8/L14: r=2
+Decoder KV owner L20: r=1
+L21–23 reuse J20
 
 - [/text_config/compress_ratios; kv/index source lists](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/config.json)
 
 ## kv_scope
 
-Global decoder KV is projected from
-the final encoder state at L20 input.
-SWA KV remains layer-specific.
-TopK limits reads, not stored history.
+Full writes the shared G/I caches
+Reindex refreshes J; Reuse reads it
+Sharing is within the same forward query
+Local SWA KV remains layer-specific
 
 - [Attention._window_kv / _compress_kv; model card CED](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
@@ -1242,17 +1241,247 @@ index_topk = 512
 
 ## candidate_scope
 
-Candidate cap ≤2048×8 =16384 positions
-Causal / partial blocks handled before selection
-Reference: dense scoring → candidate mask
+Candidate cap: ≤2048×8 =16384
+Reference uses dense scoring
+then candidate masking
 
 - [select_candidate_blocks; Indexer.forward: global einsum before mask](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
 
 ## footer
 
-Official HF @314113f · FP4 cache/index operations shown as reference Q/DQ · no executed GPU inference / packed cache benchmark
+Official @314113f · complete CSA2 read path + source ownership · logical gather shapes; reference Q/DQ is not packed-cache benchmarking
 
 - [Reviewed module semantics](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## i_weight
+
+Head weights × ReLU scores
+
+- [Indexer.forward: relu scores times weights before sum](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## i_reduce
+
+TP all-reduce · if TP>1
+
+- [Indexer.forward: conditional distributed all_reduce](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## i_offset
+
+Valid: +TL (local KV length)
+invalid: -1
+
+- [Indexer.forward: final torch.where on sorted positions](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## index_config
+
+HF text_config
+index_n_heads = 32
+index_head_dim = 128
+index_topk = 512
+
+- [/text_config/index_n_heads; /text_config/index_head_dim; /text_config/index_topk](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/config.json)
+
+## read_title
+
+CSA2 main attention — read local + global
+
+- [Reviewed module semantics](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_h
+
+Current-layer input h
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_qdown
+
+Linear Q down
+5120→1280
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_qnorm
+
+RMSNorm1280
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_qup
+
+Linear Q up
+1280→64×512
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_qrope
+
+RoPE tail64
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_q
+
+Q [B,S,64,512]
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_kv
+
+Linear KV
+5120→512
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_knorm
+
+RMSNorm512
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_krope
+
+RoPE tail64
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_fp8
+
+FP8 Q/DQ · all512
+including RoPE tail
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_local
+
+Local SWA KV
+prefill:S /decode:128
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_global
+
+G [B,Tg,512]
+from active Full owner
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_concat
+
+Concat local + global KV
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_window
+
+SWA positions
+[B,S,≤128]
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_j
+
+J [B,S,≤512]
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_indices
+
+Concat indices
+SWA IDs + J
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_gather
+
+Gather selected K=V
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_scores
+
+QKᵀ /sqrt(512)
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_sink
+
+Sink [64]
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_softmax
+
+Softmax · sink in denominator
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_value
+
+Attention weights × V
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_inverse
+
+Inverse RoPE tail64
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_groups
+
+Reshape to8 head groups
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_oquant
+
+FP8 Q/DQ
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_oa
+
+Grouped Oa
+8 ×(4096→1024)
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_flatten
+
+Flatten groups: 8×1024
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_ob
+
+Linear Ob
+8192→5120
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_out
+
+Attention output
+
+- [Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py)
+
+## a_invalid
+
+Mask invalid slots (index = -1)
+
+- [sparse_attn_kernel: invalid selected positions get -inf scores before softmax](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/kernel.py)
+
+## attention_config
+
+HF text_config
+num_attention_heads = 64
+head_dim = 512
+q_lora_rank = 1280
+o_groups = 8
+o_lora_rank = 1024
+sliding_window = 128
+
+- [/text_config/num_attention_heads; /text_config/head_dim; /text_config/q_lora_rank; /text_config/o_groups; /text_config/o_lora_rank; /text_config/sliding_window](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/config.json)
 
 ## 核验边界
 
@@ -1262,6 +1491,8 @@ Official minimal implementation loops through all 40 layers; optimized CED prefi
 Reference quantizers simulate quantize/dequantize in floating cache buffers; packed cache bytes are official claims.
 Weight index verifies names, not tensor shapes/values. No full weights, GPU inference, benchmark, numerical equivalence or Feishu import test.
 Technical-report PDF download blocked by proxy; card and pinned reference sources were read.
+Selected KV gather is a logical tensor contract; the sparse kernel may stream reads without materializing it.
+Local SWA storage during full prefill is S positions even though each query reads only its causal window.
 
 # DeepSeek-V4.1-Flash — expanded Block and expert paths
 

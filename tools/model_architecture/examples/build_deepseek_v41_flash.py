@@ -20,7 +20,7 @@ SOURCES={k:HF+v for k,v in dict(config='config.json',model='inference/model.py',
 LIMITS=['Official unsuffixed checkpoint, not -1017.','Shapes are logical global dimensions; tensor-parallel ranks may shard heads/experts.','Official minimal implementation loops through all 40 layers; optimized CED prefill, bounded replay and DSpark verification scheduler are model-card designs, not locally executed paths.','Reference quantizers simulate quantize/dequantize in floating cache buffers; packed cache bytes are official claims.','Weight index verifies names, not tensor shapes/values. No full weights, GPU inference, benchmark, numerical equivalence or Feishu import test.','Technical-report PDF download blocked by proxy; card and pinned reference sources were read.']
 class Diagram:
  def __init__(self,title,w,h):
-  self.g=dict(version=1,title=title,width=w,height=h,background='#ffffff',sources=SOURCES,nodes=[],edges=[],limitations=LIMITS,checkpoint=dict(revision=REV,text_layers=40,mtp_layers=3,vision_layers=32),repetition_groups=[])
+  self.g=dict(version=1,title=title,width=w,height=h,background='#ffffff',sources=dict(SOURCES),nodes=[],edges=[],limitations=list(LIMITS),checkpoint=dict(revision=REV,text_layers=40,mtp_layers=3,vision_layers=32),repetition_groups=[])
   self.ns={}
  def node(self,key,text,cx,y,w=260,h=None,role='tensor',source='model',locator='Attention / Block / Transformer.forward',kind='operation',font=20):
   if h is None:h=64 if '\n' in text else 46
@@ -66,7 +66,7 @@ def overview():
  d=Diagram('DeepSeek-V4.1-Flash — CED + CSA2 + Engram + vision',3000,3740)
  d.note('title','DeepSeek-V4.1-Flash  |  CED · CSA2 · Engram · native vision',30,10,2940,70,40)
  d.note('facts','40 layers =20 encoder +20 decoder · hidden5120 · 384 experts /top6 +1 shared · context1M',30,85,2940,52,26,source='config')
- d.note('symbols','B=batch · S=query length · T=history length · Tg=floor(T/r) · N=B×S · all layer IDs are 0-based',30,143,2940,34,17)
+ d.note('symbols','B=batch · S=query length · T=history length · Tg=floor(T/r) · N=B×S · TL=S prefill /128 decode · all layer IDs are 0-based',30,143,2940,34,17)
  d.panel('attention','CSA2 — local SWA + shared global K=V',30,190,1040,1600,'#a7773e')
  d.panel('backbone','Causal encoder → decoder',1100,190,650,2450)
  d.panel('indexer','CSA2 Indexer — Full / Reindex layers',1780,190,1190,1040,'#527d5d')
@@ -93,12 +93,12 @@ def overview():
  # Main attention, explicitly one shared K=V head (no MLA KV-up reconstruction).
  for key,text,cx,y,w,role in [
  ('a_h','h [5120]',550,1640,920,'tensor'),('a_qa','Linear Q↓\n5120→1280',300,1525,260,'projection'),('a_qn','RMSNorm1280',300,1410,210,'normalization'),('a_qb','Linear Q↑\n1280→64×512',300,1290,270,'projection'),('a_qr','RoPE tail64',300,1160,220,'position'),
- ('a_kv','Linear KV\n5120→512',860,1525,260,'projection'),('a_kn','RMSNorm512',860,1410,210,'normalization'),('a_kr','RoPE tail64',860,1290,220,'position'),('a_fp8','FP8 Q/DQ\nall512 incl. RoPE',860,1170,260,'cache'),('a_ring','Local SWA ring\n128 ×512',860,1045,260,'cache'),
+ ('a_kv','Linear KV\n5120→512',860,1525,260,'projection'),('a_kn','RMSNorm512',860,1410,210,'normalization'),('a_kr','RoPE tail64',860,1290,220,'position'),('a_fp8','FP8 Q/DQ\nall512 incl. RoPE',860,1170,260,'cache'),('a_ring','Local SWA KV\nprefill:S /decode:128',860,1045,260,'cache'),
  ('a_global','Global KV · source\nr=2 encoder /1 decoder',520,900,240,'cache'),('a_concat','Concat SWA + global KV',900,900,260,'tensor'),('a_j','Window IDs + J',140,865,190,'selection'),
  ('a_core','Sparse gather → Attention\nshared K=V · attention sink',580,730,600,'attention'),('a_inverse','Inverse RoPE tail64',580,620,310,'position'),('a_oa','Grouped Oa\n8 ×(4096→1024)',580,500,320,'projection'),('a_ob','Linear Ob\n8192→5120',580,390,270,'projection'),('a_output','Attention output',580,290,300,'tensor')]:
   d.node(key,text,cx,y,w,role=role,locator='Attention 614–791; sparse_attn kernel 311–404')
  d.chain(['a_h','a_qa','a_qn','a_qb','a_qr','a_core','a_inverse','a_oa','a_ob','a_output'],['[B,S,5120]','[B,S,1280]','[B,S,1280]','[B,S,64,512]','Q [B,S,64,512]','[B,S,64,512]','[B,S,8,4096]','[B,S,8,1024]','[B,S,5120]'])
- d.chain(['a_h','a_kv','a_kn','a_kr','a_fp8','a_ring','a_concat','a_core'],['[B,S,5120]','[B,S,512]','[B,S,512]','[B,S,512]','','[B,128,512]','KV [B,128+Tg,512]'])
+ d.chain(['a_h','a_kv','a_kn','a_kr','a_fp8','a_ring','a_concat','a_core'],['[B,S,5120]','[B,S,512]','[B,S,512]','[B,S,512]','','[B,TL,512]','KV [B,TL+Tg,512]'])
  d.edge('a_global','a_concat','[B,Tg,512]',[1,.5,0,.5]);d.edge('a_j','a_core','[B,S,≤128+512]',[.5,0,0,.5],[[140,770]])
  d.params('attention_params','HF text_config',['/text_config/q_lora_rank','/text_config/head_dim','/text_config/qk_rope_head_dim','/text_config/o_groups','/text_config/o_lora_rank','/text_config/sliding_window','/text_config/compress_rope_theta'],60,300,360,345)
  # Full/Reindex indexer. The reference scores globally and masks candidates afterwards.

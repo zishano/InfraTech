@@ -1,8 +1,8 @@
 {
   "version": 1,
   "title": "DeepSeek-V4.1-Flash — CSA2 detailed dataflow",
-  "width": 3000,
-  "height": 2690,
+  "width": 3600,
+  "height": 2930,
   "background": "#ffffff",
   "sources": {
     "config": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/config.json",
@@ -17,11 +17,11 @@
   "nodes": [
     {
       "id": "title",
-      "label": "DeepSeek-V4.1-Flash  |  CSA2: compressor · hierarchical indexer · cross-layer reuse",
+      "label": "DeepSeek-V4.1-Flash  |  CSA2: write global KV · select positions · read local + global",
       "box": [
         30.0,
         10,
-        2940,
+        3540,
         75
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=36;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;",
@@ -37,12 +37,12 @@
     },
     {
       "id": "symbols",
-      "label": "B=batch · S=query length · Tg=floor(T/r) · r=2 at sources2/8/14, r=1 at source20 · I=shared index K · C=candidates",
+      "label": "B=batch · S=query · T=history · Tg=floor(T/r) · TL=S prefill /128 decode · M≤128+512 slots\nG=shared global KV · I=shared index K · J=global positions · C=candidate mask · named ports refer to the same tensor",
       "box": [
         30.0,
         100,
-        2940,
-        50
+        3540,
+        65
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;",
       "kind": "decoration",
@@ -60,9 +60,9 @@
       "label": "",
       "box": [
         30.0,
-        180,
-        880,
-        1760
+        190,
+        1000,
+        1940
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;strokeColor=#c3cedb;dashed=1;dashPattern=6 4;",
       "kind": "decoration",
@@ -77,11 +77,11 @@
     },
     {
       "id": "compressor_title",
-      "label": "Full mode — main KV compressor",
+      "label": "Global KV producer — Full layers only",
       "box": [
         40.0,
-        190,
-        860,
+        200,
+        980,
         48
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=26;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;fillColor=#a7773e;fontColor=#ffffff;fontStyle=1;",
@@ -99,10 +99,10 @@
       "id": "indexer",
       "label": "",
       "box": [
-        940.0,
-        180,
-        1280,
-        1760
+        2310.0,
+        190,
+        1260,
+        1940
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;strokeColor=#c3cedb;dashed=1;dashPattern=6 4;",
       "kind": "decoration",
@@ -117,11 +117,11 @@
     },
     {
       "id": "indexer_title",
-      "label": "Full / Reindex — three-path indexer",
+      "label": "Indexer — Full / Reindex layers",
       "box": [
-        950.0,
-        190,
-        1260,
+        2320.0,
+        200,
+        1240,
         48
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=26;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;fillColor=#527d5d;fontColor=#ffffff;fontStyle=1;",
@@ -139,10 +139,10 @@
       "id": "modes",
       "label": "",
       "box": [
-        2250.0,
-        180,
-        720,
-        1760
+        30.0,
+        2170,
+        1600,
+        670
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;strokeColor=#c3cedb;dashed=1;dashPattern=6 4;",
       "kind": "decoration",
@@ -157,11 +157,11 @@
     },
     {
       "id": "modes_title",
-      "label": "Source ownership / reuse",
+      "label": "Cross-layer sharing: write / refresh / reuse",
       "box": [
-        2260.0,
-        190,
-        700,
+        40.0,
+        2180,
+        1580,
         48
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=26;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;fillColor=#59718f;fontColor=#ffffff;fontStyle=1;",
@@ -179,10 +179,10 @@
       "id": "candidates",
       "label": "",
       "box": [
-        30.0,
-        1980,
-        2940,
-        660
+        1670.0,
+        2170,
+        1900,
+        670
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;strokeColor=#c3cedb;dashed=1;dashPattern=6 4;",
       "kind": "decoration",
@@ -197,11 +197,11 @@
     },
     {
       "id": "candidates_title",
-      "label": "Hierarchical candidate blocks — decoder L20 → L24 /28 /32 /36",
+      "label": "Candidate blocks — create at L20, filter at later Reindex",
       "box": [
-        40.0,
-        1990,
-        2920,
+        1680.0,
+        2180,
+        1880,
         48
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=26;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;fillColor=#527d5d;fontColor=#ffffff;fontStyle=1;",
@@ -219,9 +219,9 @@
       "id": "c_input",
       "label": "Source-layer attention input h",
       "box": [
-        85.0,
-        1830,
-        730,
+        80.0,
+        2040,
+        900,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
@@ -239,9 +239,9 @@
       "id": "c_wkv",
       "label": "Linear Wkv\n5120→512",
       "box": [
-        105.0,
-        1710,
-        270,
+        150.0,
+        1920,
+        300,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#294f80;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf2ff;strokeColor=#6c91c9;strokeWidth=1;",
@@ -259,9 +259,9 @@
       "id": "c_wgate",
       "label": "Linear Wgate · r=2 only\n5120→512",
       "box": [
-        495.0,
-        1710,
-        330,
+        590.0,
+        1920,
+        380,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#294f80;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf2ff;strokeColor=#6c91c9;strokeWidth=1;",
@@ -279,9 +279,9 @@
       "id": "c_values",
       "label": "Group values: r=2 slots",
       "box": [
-        90.0,
-        1590,
-        300,
+        140.0,
+        1800,
+        320,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
@@ -299,9 +299,9 @@
       "id": "c_scores",
       "label": "Group gate scores: r=2 slots",
       "box": [
-        485.0,
-        1590,
-        350,
+        590.0,
+        1800,
+        380,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
@@ -319,9 +319,9 @@
       "id": "c_softmax",
       "label": "Softmax over token slots\nindependent per channel",
       "box": [
-        485.0,
-        1470,
-        350,
+        590.0,
+        1680,
+        380,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
@@ -339,9 +339,9 @@
       "id": "c_product",
       "label": "gate × KV values",
       "box": [
-        280.0,
-        1350,
-        340,
+        330.0,
+        1560,
+        400,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#805b77;align=center;verticalAlign=middle;spacing=6;fillColor=#f8ebf5;strokeColor=#b18da9;strokeWidth=1;",
@@ -359,8 +359,8 @@
       "id": "c_sum",
       "label": "Sum over2 token slots",
       "box": [
-        275.0,
-        1230,
+        355.0,
+        1440,
         350,
         46
       ],
@@ -379,9 +379,9 @@
       "id": "c_norm",
       "label": "RMSNorm512",
       "box": [
-        325.0,
-        1110,
-        250,
+        395.0,
+        1320,
+        270,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#604780;align=center;verticalAlign=middle;spacing=6;fillColor=#f1eafb;strokeColor=#9b82be;strokeWidth=1;",
@@ -399,9 +399,9 @@
       "id": "c_latent",
       "label": "Pre-RoPE latent L\nindex K is generated first",
       "box": [
-        255.0,
-        990,
-        390,
+        320.0,
+        1200,
+        420,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
@@ -419,8 +419,8 @@
       "id": "c_rope",
       "label": "RoPE tail64\ngroup position = j×r",
       "box": [
-        285.0,
-        870,
+        365.0,
+        1080,
         330,
         64
       ],
@@ -439,8 +439,8 @@
       "id": "c_fp4",
       "label": "FP4 Q/DQ · E2M1\nblock16, E4M3 scale",
       "box": [
-        275.0,
-        750,
+        355.0,
+        960,
         350,
         64
       ],
@@ -457,11 +457,11 @@
     },
     {
       "id": "c_cache",
-      "label": "Shared global KV cache\n[B,Tg,512]",
+      "label": "G · shared global KV\n[B,Tg,512]",
       "box": [
-        270.0,
-        630,
-        360,
+        340.0,
+        840,
+        380,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#895a67;align=center;verticalAlign=middle;spacing=6;fillColor=#fbecef;strokeColor=#c28a96;strokeWidth=1;",
@@ -479,10 +479,10 @@
       "id": "compressor_params",
       "label": "HF text_config\nkv_source_layer_ids = [2,8,14,20]\nhead_dim = 512\nrms_norm_eps = 1e-20\ncompress_rope_theta = 160000",
       "box": [
-        65.0,
-        270,
-        780,
-        205
+        80.0,
+        280,
+        900,
+        250
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;align=left;",
       "kind": "decoration",
@@ -522,10 +522,10 @@
       "id": "compressor_state",
       "label": "r=2 decode: keep partial group; emit only on completion\nr=1: no Wgate / pooling · plain projection + RMSNorm",
       "box": [
-        65.0,
-        490,
-        780,
-        85
+        80.0,
+        580,
+        900,
+        130
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;",
       "kind": "decoration",
@@ -542,9 +542,9 @@
       "id": "i_qr",
       "label": "Qr [1280]",
       "box": [
-        1000.0,
-        1830,
-        260,
+        2360.0,
+        2040,
+        280,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
@@ -562,8 +562,8 @@
       "id": "i_latent",
       "label": "L [512] · Full only",
       "box": [
-        1410.0,
-        1830,
+        2760.0,
+        2040,
         320,
         46
       ],
@@ -582,9 +582,9 @@
       "id": "i_h",
       "label": "h [5120]",
       "box": [
-        1880.0,
-        1830,
-        280,
+        3215.0,
+        2040,
+        290,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
@@ -602,9 +602,9 @@
       "id": "i_wq",
       "label": "Linear Qi\n1280→32×128",
       "box": [
-        980.0,
-        1710,
-        300,
+        2345.0,
+        1920,
+        310,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#294f80;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf2ff;strokeColor=#6c91c9;strokeWidth=1;",
@@ -622,9 +622,9 @@
       "id": "i_wk",
       "label": "Linear Ki\n512→128",
       "box": [
-        1420.0,
-        1710,
-        300,
+        2765.0,
+        1920,
+        310,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#294f80;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf2ff;strokeColor=#6c91c9;strokeWidth=1;",
@@ -642,9 +642,9 @@
       "id": "i_ww",
       "label": "Linear head weights\n5120→32",
       "box": [
-        1855.0,
-        1710,
-        330,
+        3185.0,
+        1920,
+        350,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#294f80;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf2ff;strokeColor=#6c91c9;strokeWidth=1;",
@@ -662,8 +662,8 @@
       "id": "i_ropeq",
       "label": "RoPE tail64",
       "box": [
-        990.0,
-        1590,
+        2360.0,
+        1800,
         280,
         46
       ],
@@ -682,9 +682,9 @@
       "id": "i_normk",
       "label": "RMSNorm128",
       "box": [
-        1435.0,
-        1590,
-        270,
+        2780.0,
+        1800,
+        280,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#604780;align=center;verticalAlign=middle;spacing=6;fillColor=#f1eafb;strokeColor=#9b82be;strokeWidth=1;",
@@ -702,9 +702,9 @@
       "id": "i_scale",
       "label": "Scale 1 /sqrt(32×128)\n=1/64",
       "box": [
-        1855.0,
-        1590,
-        330,
+        3185.0,
+        1800,
+        350,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#805b77;align=center;verticalAlign=middle;spacing=6;fillColor=#f8ebf5;strokeColor=#b18da9;strokeWidth=1;",
@@ -722,9 +722,9 @@
       "id": "i_fp4q",
       "label": "FP4 Q/DQ\nblock32, E8M0 scale",
       "box": [
-        975.0,
-        1470,
-        310,
+        2340.0,
+        1680,
+        320,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#895a67;align=center;verticalAlign=middle;spacing=6;fillColor=#fbecef;strokeColor=#c28a96;strokeWidth=1;",
@@ -742,9 +742,9 @@
       "id": "i_ropek",
       "label": "RoPE tail64\ngroup position = j×r",
       "box": [
-        1405.0,
-        1470,
-        330,
+        2745.0,
+        1680,
+        350,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#326a7d;align=center;verticalAlign=middle;spacing=6;fillColor=#e6f6fb;strokeColor=#6aa6b9;strokeWidth=1;",
@@ -762,9 +762,9 @@
       "id": "i_fp4k",
       "label": "FP4 Q/DQ\nblock32, E8M0 scale",
       "box": [
-        1415.0,
-        1350,
-        310,
+        2760.0,
+        1560,
+        320,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#895a67;align=center;verticalAlign=middle;spacing=6;fillColor=#fbecef;strokeColor=#c28a96;strokeWidth=1;",
@@ -782,8 +782,8 @@
       "id": "i_q",
       "label": "Qi [B,S,32,128]",
       "box": [
-        980.0,
-        1350,
+        2350.0,
+        1560,
         300,
         46
       ],
@@ -800,11 +800,11 @@
     },
     {
       "id": "i_cache",
-      "label": "Shared index K cache I\n[B,Tg,128]",
+      "label": "I · shared index K cache\n[B,Tg,128]",
       "box": [
-        1390.0,
-        1230,
-        360,
+        2730.0,
+        1440,
+        380,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#895a67;align=center;verticalAlign=middle;spacing=6;fillColor=#fbecef;strokeColor=#c28a96;strokeWidth=1;",
@@ -822,9 +822,9 @@
       "id": "i_dot",
       "label": "Dot(Qi,Iᵀ)",
       "box": [
-        1130.0,
-        1110,
-        760,
+        2460.0,
+        1300,
+        800,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
@@ -842,9 +842,9 @@
       "id": "i_relu",
       "label": "ReLU",
       "box": [
-        1410.0,
-        990,
-        200,
+        2755.0,
+        1190,
+        210,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#805b77;align=center;verticalAlign=middle;spacing=6;fillColor=#f8ebf5;strokeColor=#b18da9;strokeWidth=1;",
@@ -860,12 +860,12 @@
     },
     {
       "id": "i_sum",
-      "label": "Multiply head weights → sum\nTP all-reduce",
+      "label": "Sum over 32 index heads",
       "box": [
-        1205.0,
-        870,
-        610,
-        64
+        2640.0,
+        970,
+        440,
+        46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
       "kind": "operation",
@@ -882,9 +882,9 @@
       "id": "i_causal",
       "label": "Causal mask: completed groups only",
       "box": [
-        1200.0,
+        2535.0,
         750,
-        620,
+        650,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
@@ -900,11 +900,11 @@
     },
     {
       "id": "i_candidate",
-      "label": "L20: create C\nLater Reindex: apply shared C mask",
+      "label": "Mask by C\nReindex layers only",
       "box": [
-        1200.0,
-        630,
-        620,
+        2535.0,
+        640,
+        650,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
@@ -922,8 +922,8 @@
       "id": "i_top",
       "label": "TopK ≤512",
       "box": [
-        1335.0,
-        510,
+        2685.0,
+        530,
         350,
         46
       ],
@@ -940,12 +940,12 @@
     },
     {
       "id": "i_sort",
-      "label": "Sort positions → add KV offset\nunreachable positions → -1",
+      "label": "Sort selected positions",
       "box": [
-        1200.0,
-        390,
-        620,
-        64
+        2640.0,
+        430,
+        440,
+        46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
       "kind": "operation",
@@ -962,9 +962,9 @@
       "id": "i_j",
       "label": "Publish J for Reuse layers",
       "box": [
-        1260.0,
-        280,
-        500,
+        2580.0,
+        260,
+        560,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
@@ -982,10 +982,10 @@
       "id": "source_params",
       "label": "HF text_config\nkv_source_layer_ids = [2,8,14,20]\nindex_source_layer_ids = [2,8,14,20,24,28,32,36]\nindex_topk = 512",
       "box": [
-        2290.0,
-        265,
-        640,
-        260
+        80.0,
+        2240,
+        1500,
+        140
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;align=left;",
       "kind": "decoration",
@@ -1028,11 +1028,11 @@
     },
     {
       "id": "mode_full",
-      "label": "L20 · Full\nnew global KV, index K and J",
+      "label": "L20 · Full\nwrite G/I; compute J20",
       "box": [
-        2305.0,
-        1450,
-        610,
+        60.0,
+        2420,
+        450,
         90
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#895a67;align=center;verticalAlign=middle;spacing=6;fillColor=#fbecef;strokeColor=#c28a96;strokeWidth=1;",
@@ -1048,11 +1048,11 @@
     },
     {
       "id": "mode_reindex",
-      "label": "L24 · Reindex\nreuse KV/K; new Qi, weights and J",
+      "label": "L24 · Reindex\nread G/I; compute J24",
       "box": [
-        2305.0,
-        1150,
-        610,
+        600.0,
+        2420,
+        450,
         90
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
@@ -1068,11 +1068,11 @@
     },
     {
       "id": "mode_reuse",
-      "label": "L25 · Reuse\nno compressor / indexer; reuse KV,K,J",
+      "label": "L25 · Reuse\nread G/I/J24",
       "box": [
-        2305.0,
-        850,
-        610,
+        1140.0,
+        2420,
+        450,
         90
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
@@ -1088,12 +1088,12 @@
     },
     {
       "id": "mode_scope",
-      "label": "L0–1: pure SWA\nEncoder: Full L2/L8/L14, r=2\nDecoder: Full L20, r=1\nAll40 layers keep independent SWA128",
+      "label": "L0–1: SWA only\nEncoder KV owners L2/L8/L14: r=2\nDecoder KV owner L20: r=1\nL21–23 reuse J20",
       "box": [
-        2290.0,
-        560,
-        640,
-        190
+        70.0,
+        2570,
+        700,
+        180
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;",
       "kind": "decoration",
@@ -1108,12 +1108,12 @@
     },
     {
       "id": "kv_scope",
-      "label": "Global decoder KV is projected from\nthe final encoder state at L20 input.\nSWA KV remains layer-specific.\nTopK limits reads, not stored history.",
+      "label": "Full writes the shared G/I caches\nReindex refreshes J; Reuse reads it\nSharing is within the same forward query\nLocal SWA KV remains layer-specific",
       "box": [
-        2290.0,
-        1640,
-        640,
-        220
+        835.0,
+        2570,
+        730,
+        180
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;",
       "kind": "decoration",
@@ -1130,9 +1130,9 @@
       "id": "b_scores",
       "label": "L20 index scores",
       "box": [
-        190.0,
-        2500,
-        540,
+        1785.0,
+        2740,
+        650,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
@@ -1150,9 +1150,9 @@
       "id": "b_max",
       "label": "Pad -inf → blocks of8\nblock score = max(position scores)",
       "box": [
-        95.0,
-        2375,
-        730,
+        1730.0,
+        2620,
+        760,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
@@ -1170,9 +1170,9 @@
       "id": "b_newest",
       "label": "Pin newest visible block\nscore = +inf",
       "box": [
-        130.0,
-        2250,
-        660,
+        1750.0,
+        2500,
+        720,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
@@ -1190,9 +1190,9 @@
       "id": "b_top",
       "label": "Top ≤2048 reachable blocks\nexpand to position mask C",
       "box": [
-        95.0,
-        2110,
-        730,
+        1730.0,
+        2380,
+        760,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
@@ -1210,9 +1210,9 @@
       "id": "r_score",
       "label": "Current Reindex scores\nfrom own Qi / head weights",
       "box": [
-        2080.0,
-        2500,
-        780,
+        2960.0,
+        2740,
+        580,
         64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
@@ -1230,9 +1230,9 @@
       "id": "r_mask",
       "label": "Apply shared C + causal mask",
       "box": [
-        2105.0,
-        2375,
-        730,
+        2960.0,
+        2620,
+        580,
         46
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
@@ -1250,10 +1250,10 @@
       "id": "r_top",
       "label": "Top ≤512 positions → sort → J",
       "box": [
-        2080.0,
-        2250,
-        780,
-        46
+        2960.0,
+        2500,
+        580,
+        64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
       "kind": "operation",
@@ -1270,10 +1270,10 @@
       "id": "r_output",
       "label": "Fresh J for following Reuse layers",
       "box": [
-        2080.0,
-        2110,
-        780,
-        46
+        2960.0,
+        2380,
+        580,
+        64
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
       "kind": "operation",
@@ -1290,9 +1290,9 @@
       "id": "candidate_params",
       "label": "HF text_config\ncandidate_source_layer_id = 20\ncandidate_topk_blocks = 2048\ncandidate_block_size = 8\nindex_topk = 512",
       "box": [
-        1050.0,
-        2080,
-        760,
+        2505.0,
+        2250,
+        450,
         230
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;align=left;",
@@ -1326,12 +1326,12 @@
     },
     {
       "id": "candidate_scope",
-      "label": "Candidate cap ≤2048×8 =16384 positions\nCausal / partial blocks handled before selection\nReference: dense scoring → candidate mask",
+      "label": "Candidate cap: ≤2048×8 =16384\nReference uses dense scoring\nthen candidate masking",
       "box": [
-        1050.0,
-        2350,
-        760,
-        220
+        2505.0,
+        2530,
+        450,
+        230
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;",
       "kind": "decoration",
@@ -1346,11 +1346,11 @@
     },
     {
       "id": "footer",
-      "label": "Official HF @314113f · FP4 cache/index operations shown as reference Q/DQ · no executed GPU inference / packed cache benchmark",
+      "label": "Official @314113f · complete CSA2 read path + source ownership · logical gather shapes; reference Q/DQ is not packed-cache benchmarking",
       "box": [
         40.0,
-        2640,
-        2920,
+        2870,
+        3520,
         40
       ],
       "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;",
@@ -1361,6 +1361,766 @@
         {
           "source": "model",
           "locator": "Reviewed module semantics"
+        }
+      ]
+    },
+    {
+      "id": "i_weight",
+      "label": "Head weights × ReLU scores",
+      "box": [
+        2580.0,
+        1080,
+        560,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#805b77;align=center;verticalAlign=middle;spacing=6;fillColor=#f8ebf5;strokeColor=#b18da9;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "elementwise",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Indexer.forward: relu scores times weights before sum"
+        }
+      ]
+    },
+    {
+      "id": "i_reduce",
+      "label": "TP all-reduce · if TP>1",
+      "box": [
+        2595.0,
+        860,
+        530,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#805b77;align=center;verticalAlign=middle;spacing=6;fillColor=#f8ebf5;strokeColor=#b18da9;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "elementwise",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Indexer.forward: conditional distributed all_reduce"
+        }
+      ]
+    },
+    {
+      "id": "i_offset",
+      "label": "Valid: +TL (local KV length)\ninvalid: -1",
+      "box": [
+        2580.0,
+        340,
+        560,
+        64
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "selection",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Indexer.forward: final torch.where on sorted positions"
+        }
+      ]
+    },
+    {
+      "id": "index_config",
+      "label": "HF text_config\nindex_n_heads = 32\nindex_head_dim = 128\nindex_topk = 512",
+      "box": [
+        3200.0,
+        265,
+        330,
+        230
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;align=left;",
+      "kind": "decoration",
+      "status": "verified",
+      "functional_role": "tensor",
+      "evidence": [
+        {
+          "source": "config",
+          "locator": "/text_config/index_n_heads; /text_config/index_head_dim; /text_config/index_topk"
+        }
+      ],
+      "config_parameters": [
+        {
+          "path": "/text_config/index_n_heads",
+          "value": 32
+        },
+        {
+          "path": "/text_config/index_head_dim",
+          "value": 128
+        },
+        {
+          "path": "/text_config/index_topk",
+          "value": 512
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "label": "",
+      "box": [
+        1070.0,
+        190,
+        1200,
+        1940
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;strokeColor=#c3cedb;dashed=1;dashPattern=6 4;",
+      "kind": "decoration",
+      "status": "verified",
+      "functional_role": "tensor",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Reviewed module semantics"
+        }
+      ]
+    },
+    {
+      "id": "read_title",
+      "label": "CSA2 main attention — read local + global",
+      "box": [
+        1080.0,
+        200,
+        1180,
+        48
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=26;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;fillColor=#a7773e;fontColor=#ffffff;fontStyle=1;",
+      "kind": "decoration",
+      "status": "verified",
+      "functional_role": "tensor",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Reviewed module semantics"
+        }
+      ]
+    },
+    {
+      "id": "a_h",
+      "label": "Current-layer input h",
+      "box": [
+        1160.0,
+        2040,
+        1040,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "tensor",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_qdown",
+      "label": "Linear Q down\n5120→1280",
+      "box": [
+        1170.0,
+        1940,
+        300,
+        64
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#294f80;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf2ff;strokeColor=#6c91c9;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "projection",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_qnorm",
+      "label": "RMSNorm1280",
+      "box": [
+        1190.0,
+        1840,
+        260,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#604780;align=center;verticalAlign=middle;spacing=6;fillColor=#f1eafb;strokeColor=#9b82be;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "normalization",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_qup",
+      "label": "Linear Q up\n1280→64×512",
+      "box": [
+        1165.0,
+        1740,
+        310,
+        64
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#294f80;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf2ff;strokeColor=#6c91c9;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "projection",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_qrope",
+      "label": "RoPE tail64",
+      "box": [
+        1190.0,
+        1620,
+        260,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#326a7d;align=center;verticalAlign=middle;spacing=6;fillColor=#e6f6fb;strokeColor=#6aa6b9;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "position",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_q",
+      "label": "Q [B,S,64,512]",
+      "box": [
+        1175.0,
+        1500,
+        290,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "tensor",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_kv",
+      "label": "Linear KV\n5120→512",
+      "box": [
+        1780.0,
+        1940,
+        300,
+        64
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#294f80;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf2ff;strokeColor=#6c91c9;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "projection",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_knorm",
+      "label": "RMSNorm512",
+      "box": [
+        1800.0,
+        1840,
+        260,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#604780;align=center;verticalAlign=middle;spacing=6;fillColor=#f1eafb;strokeColor=#9b82be;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "normalization",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_krope",
+      "label": "RoPE tail64",
+      "box": [
+        1800.0,
+        1740,
+        260,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#326a7d;align=center;verticalAlign=middle;spacing=6;fillColor=#e6f6fb;strokeColor=#6aa6b9;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "position",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_fp8",
+      "label": "FP8 Q/DQ · all512\nincluding RoPE tail",
+      "box": [
+        1770.0,
+        1620,
+        320,
+        64
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#895a67;align=center;verticalAlign=middle;spacing=6;fillColor=#fbecef;strokeColor=#c28a96;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "cache",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_local",
+      "label": "Local SWA KV\nprefill:S /decode:128",
+      "box": [
+        1800.0,
+        1500,
+        260,
+        64
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#895a67;align=center;verticalAlign=middle;spacing=6;fillColor=#fbecef;strokeColor=#c28a96;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "cache",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_global",
+      "label": "G [B,Tg,512]\nfrom active Full owner",
+      "box": [
+        1440.0,
+        1380,
+        260,
+        64
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#895a67;align=center;verticalAlign=middle;spacing=6;fillColor=#fbecef;strokeColor=#c28a96;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "cache",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_concat",
+      "label": "Concat local + global KV",
+      "box": [
+        1720.0,
+        1380,
+        420,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "tensor",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_window",
+      "label": "SWA positions\n[B,S,≤128]",
+      "box": [
+        2120.0,
+        1860,
+        140,
+        64
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "selection",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_j",
+      "label": "J [B,S,≤512]",
+      "box": [
+        2120.0,
+        1740,
+        140,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "selection",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_indices",
+      "label": "Concat indices\nSWA IDs + J",
+      "box": [
+        2080.0,
+        1500,
+        180,
+        64
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "selection",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_gather",
+      "label": "Gather selected K=V",
+      "box": [
+        1720.0,
+        1260,
+        420,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "selection",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_scores",
+      "label": "QKᵀ /sqrt(512)",
+      "box": [
+        1280.0,
+        1160,
+        800,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#875c26;align=center;verticalAlign=middle;spacing=6;fillColor=#fff0df;strokeColor=#c49358;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "attention",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_sink",
+      "label": "Sink [64]",
+      "box": [
+        1210.0,
+        1050,
+        220,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "tensor",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_softmax",
+      "label": "Softmax · sink in denominator",
+      "box": [
+        1440.0,
+        1050,
+        480,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#875c26;align=center;verticalAlign=middle;spacing=6;fillColor=#fff0df;strokeColor=#c49358;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "attention",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_value",
+      "label": "Attention weights × V",
+      "box": [
+        1470.0,
+        950,
+        420,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#875c26;align=center;verticalAlign=middle;spacing=6;fillColor=#fff0df;strokeColor=#c49358;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "attention",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_inverse",
+      "label": "Inverse RoPE tail64",
+      "box": [
+        1520.0,
+        850,
+        320,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#326a7d;align=center;verticalAlign=middle;spacing=6;fillColor=#e6f6fb;strokeColor=#6aa6b9;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "position",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_groups",
+      "label": "Reshape to8 head groups",
+      "box": [
+        1505.0,
+        750,
+        350,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "tensor",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_oquant",
+      "label": "FP8 Q/DQ",
+      "box": [
+        1550.0,
+        650,
+        260,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#895a67;align=center;verticalAlign=middle;spacing=6;fillColor=#fbecef;strokeColor=#c28a96;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "cache",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_oa",
+      "label": "Grouped Oa\n8 ×(4096→1024)",
+      "box": [
+        1500.0,
+        550,
+        360,
+        64
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#294f80;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf2ff;strokeColor=#6c91c9;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "projection",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_flatten",
+      "label": "Flatten groups: 8×1024",
+      "box": [
+        1505.0,
+        460,
+        350,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "tensor",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_ob",
+      "label": "Linear Ob\n8192→5120",
+      "box": [
+        1530.0,
+        360,
+        300,
+        64
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#294f80;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf2ff;strokeColor=#6c91c9;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "projection",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_out",
+      "label": "Attention output",
+      "box": [
+        1520.0,
+        270,
+        320,
+        46
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "tensor",
+      "evidence": [
+        {
+          "source": "model",
+          "locator": "Attention._window_kv / _compress_kv / forward 701–791; sparse_attn kernel"
+        }
+      ]
+    },
+    {
+      "id": "a_invalid",
+      "label": "Mask invalid slots (index = -1)",
+      "box": [
+        1430.0,
+        1110,
+        500,
+        34
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#426b4e;align=center;verticalAlign=middle;spacing=6;fillColor=#eaf6ed;strokeColor=#78a485;strokeWidth=1;",
+      "kind": "operation",
+      "status": "verified",
+      "functional_role": "selection",
+      "evidence": [
+        {
+          "source": "kernel",
+          "locator": "sparse_attn_kernel: invalid selected positions get -inf scores before softmax"
+        }
+      ]
+    },
+    {
+      "id": "attention_config",
+      "label": "HF text_config\nnum_attention_heads = 64\nhead_dim = 512\nq_lora_rank = 1280\no_groups = 8\no_lora_rank = 1024\nsliding_window = 128",
+      "box": [
+        1100.0,
+        270,
+        380,
+        430
+      ],
+      "style": "rounded=1;arcSize=10;absoluteArcSize=1;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#526171;align=center;verticalAlign=middle;spacing=6;fillColor=#f2f4f7;strokeColor=#9aa6b4;strokeWidth=1;fillColor=none;strokeColor=none;fontColor=#526171;align=left;",
+      "kind": "decoration",
+      "status": "verified",
+      "functional_role": "tensor",
+      "evidence": [
+        {
+          "source": "config",
+          "locator": "/text_config/num_attention_heads; /text_config/head_dim; /text_config/q_lora_rank; /text_config/o_groups; /text_config/o_lora_rank; /text_config/sliding_window"
+        }
+      ],
+      "config_parameters": [
+        {
+          "path": "/text_config/num_attention_heads",
+          "value": 64
+        },
+        {
+          "path": "/text_config/head_dim",
+          "value": 512
+        },
+        {
+          "path": "/text_config/q_lora_rank",
+          "value": 1280
+        },
+        {
+          "path": "/text_config/o_groups",
+          "value": 8
+        },
+        {
+          "path": "/text_config/o_lora_rank",
+          "value": 1024
+        },
+        {
+          "path": "/text_config/sliding_window",
+          "value": 128
         }
       ]
     }
@@ -1375,7 +2135,7 @@
       "tensor_shape": "[B,S,5120]",
       "label_font_size": 17,
       "ports": [
-        0.21232876712328766,
+        0.24444444444444444,
         0,
         0.5,
         1
@@ -1389,8 +2149,9 @@
       "label": "[B,S,5120]",
       "tensor_shape": "[B,S,5120]",
       "label_font_size": 17,
+      "condition": "r=2",
       "ports": [
-        0.7876712328767124,
+        0.7777777777777778,
         0,
         0.5,
         1
@@ -1404,6 +2165,7 @@
       "label": "[B,S,512]",
       "tensor_shape": "[B,S,512]",
       "label_font_size": 17,
+      "condition": "r=2",
       "ports": [
         0.5,
         0,
@@ -1420,9 +2182,9 @@
       "tensor_shape": "[B,Tg,2,512]",
       "label_font_size": 17,
       "ports": [
-        0.6366666666666667,
+        0.596875,
         0,
-        0.0029411764705882353,
+        0.0025,
         1
       ]
     },
@@ -1555,9 +2317,9 @@
       "tensor_shape": "[B,Tg,2,512]",
       "label_font_size": 17,
       "ports": [
-        0.002857142857142857,
+        0.36578947368421055,
         0,
-        0.6058823529411764,
+        0.9975,
         1
       ]
     },
@@ -1577,14 +2339,15 @@
       ],
       "points": [
         [
-          65,
-          1742
+          60,
+          1952
         ],
         [
-          65,
-          1133
+          60,
+          1343
         ]
-      ]
+      ],
+      "condition": "r=1"
     },
     {
       "id": "e_i_qr__i_wq",
@@ -1652,9 +2415,9 @@
       "tensor_shape": "[B,S,32,128]",
       "label_font_size": 17,
       "ports": [
-        0.5033333333333333,
+        0.5,
         0,
-        0.0013157894736842105,
+        0.05,
         1
       ]
     },
@@ -1676,7 +2439,7 @@
     {
       "id": "e_i_relu__i_sum",
       "source": "i_relu",
-      "target": "i_sum",
+      "target": "i_weight",
       "routing": "straight",
       "label": "[B,S,32,Tg]",
       "tensor_shape": "[B,S,32,Tg]",
@@ -1690,7 +2453,7 @@
     },
     {
       "id": "e_i_sum__i_causal",
-      "source": "i_sum",
+      "source": "i_reduce",
       "target": "i_causal",
       "routing": "straight",
       "label": "[B,S,Tg]",
@@ -1708,9 +2471,10 @@
       "source": "i_causal",
       "target": "i_candidate",
       "routing": "straight",
-      "label": "[B,S,Tg]",
+      "label": "Reindex",
       "tensor_shape": "[B,S,Tg]",
       "label_font_size": 17,
+      "condition": "layer > candidate_source_layer_id",
       "ports": [
         0.5,
         0,
@@ -1750,7 +2514,7 @@
     },
     {
       "id": "e_i_sort__i_j",
-      "source": "i_sort",
+      "source": "i_offset",
       "target": "i_j",
       "routing": "straight",
       "label": "[B,S,≤512]",
@@ -1849,7 +2613,7 @@
       "ports": [
         0.5,
         0,
-        0.5789473684210527,
+        0.575,
         1
       ]
     },
@@ -1886,7 +2650,7 @@
     {
       "id": "e_i_scale__i_sum",
       "source": "i_scale",
-      "target": "i_sum",
+      "target": "i_weight",
       "routing": "straight",
       "label": "w [B,S,32]",
       "tensor_shape": "w [B,S,32]",
@@ -1899,8 +2663,8 @@
       ],
       "points": [
         [
-          2020.0,
-          902.0
+          3360.0,
+          1103.0
         ]
       ]
     },
@@ -1909,15 +2673,15 @@
       "source": "mode_full",
       "target": "mode_reindex",
       "routing": "straight",
-      "label": "L21–23 reuse J20",
+      "label": "G,I",
       "tensor_shape": "L21–23 reuse J20",
       "label_font_size": 17,
       "role": "mode_illustration",
       "ports": [
+        1,
         0.5,
         0,
-        0.5,
-        1
+        0.5
       ]
     },
     {
@@ -1925,15 +2689,15 @@
       "source": "mode_reindex",
       "target": "mode_reuse",
       "routing": "straight",
-      "label": "J24",
+      "label": "G,I,J24",
       "tensor_shape": "J24",
       "label_font_size": 17,
       "role": "mode_illustration",
       "ports": [
+        1,
         0.5,
         0,
-        0.5,
-        1
+        0.5
       ]
     },
     {
@@ -2025,6 +2789,533 @@
         0.5,
         1
       ]
+    },
+    {
+      "id": "e_i_weight__i_sum",
+      "source": "i_weight",
+      "target": "i_sum",
+      "routing": "straight",
+      "label": "[B,S,32,Tg]",
+      "tensor_shape": "[B,S,32,Tg]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_i_sum__i_reduce",
+      "source": "i_sum",
+      "target": "i_reduce",
+      "routing": "straight",
+      "label": "[B,S,Tg]",
+      "tensor_shape": "[B,S,Tg]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_i_sort__i_offset",
+      "source": "i_sort",
+      "target": "i_offset",
+      "routing": "straight",
+      "label": "[B,S,≤512]",
+      "tensor_shape": "[B,S,≤512]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_i_causal__i_top",
+      "source": "i_causal",
+      "target": "i_top",
+      "routing": "straight",
+      "label": "Full: skip C",
+      "tensor_shape": "Full: skip C",
+      "label_font_size": 17,
+      "ports": [
+        1,
+        0.5,
+        1,
+        0.5
+      ],
+      "points": [
+        [
+          3250,
+          773
+        ],
+        [
+          3250,
+          553
+        ]
+      ],
+      "role": "candidate_bypass",
+      "condition": "Full sources L2/L8/L14/L20"
+    },
+    {
+      "id": "e_a_h__a_qdown",
+      "source": "a_h",
+      "target": "a_qdown",
+      "routing": "straight",
+      "label": "[B,S,5120]",
+      "tensor_shape": "[B,S,5120]",
+      "label_font_size": 17,
+      "ports": [
+        0.15384615384615385,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_qdown__a_qnorm",
+      "source": "a_qdown",
+      "target": "a_qnorm",
+      "routing": "straight",
+      "label": "[B,S,1280]",
+      "tensor_shape": "[B,S,1280]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_qnorm__a_qup",
+      "source": "a_qnorm",
+      "target": "a_qup",
+      "routing": "straight",
+      "label": "[B,S,1280]",
+      "tensor_shape": "[B,S,1280]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_qup__a_qrope",
+      "source": "a_qup",
+      "target": "a_qrope",
+      "routing": "straight",
+      "label": "[B,S,64,512]",
+      "tensor_shape": "[B,S,64,512]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_qrope__a_q",
+      "source": "a_qrope",
+      "target": "a_q",
+      "routing": "straight",
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_q__a_scores",
+      "source": "a_q",
+      "target": "a_scores",
+      "routing": "straight",
+      "label": "Q [B,S,64,512]",
+      "tensor_shape": "Q [B,S,64,512]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.05,
+        1
+      ]
+    },
+    {
+      "id": "e_a_h__a_kv",
+      "source": "a_h",
+      "target": "a_kv",
+      "routing": "straight",
+      "label": "[B,S,5120]",
+      "tensor_shape": "[B,S,5120]",
+      "label_font_size": 17,
+      "ports": [
+        0.7403846153846154,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_kv__a_knorm",
+      "source": "a_kv",
+      "target": "a_knorm",
+      "routing": "straight",
+      "label": "[B,S,512]",
+      "tensor_shape": "[B,S,512]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_knorm__a_krope",
+      "source": "a_knorm",
+      "target": "a_krope",
+      "routing": "straight",
+      "label": "[B,S,512]",
+      "tensor_shape": "[B,S,512]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_krope__a_fp8",
+      "source": "a_krope",
+      "target": "a_fp8",
+      "routing": "straight",
+      "label": "[B,S,512]",
+      "tensor_shape": "[B,S,512]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_fp8__a_local",
+      "source": "a_fp8",
+      "target": "a_local",
+      "routing": "straight",
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_local__a_concat",
+      "source": "a_local",
+      "target": "a_concat",
+      "routing": "straight",
+      "label": "[B,TL,512]",
+      "tensor_shape": "[B,TL,512]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_concat__a_gather",
+      "source": "a_concat",
+      "target": "a_gather",
+      "routing": "straight",
+      "label": "[B,TL+Tg,512]",
+      "tensor_shape": "[B,TL+Tg,512]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_gather__a_scores",
+      "source": "a_gather",
+      "target": "a_scores",
+      "routing": "straight",
+      "label": "K [B,S,M,512]",
+      "tensor_shape": "K [B,S,M,512]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.8125,
+        1
+      ]
+    },
+    {
+      "id": "e_a_global__a_concat",
+      "source": "a_global",
+      "target": "a_concat",
+      "routing": "straight",
+      "ports": [
+        1,
+        0.359375,
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "e_a_window__a_indices",
+      "source": "a_window",
+      "target": "a_indices",
+      "routing": "straight",
+      "ports": [
+        1,
+        0.5,
+        1,
+        0.5
+      ],
+      "points": [
+        [
+          2265,
+          1892
+        ],
+        [
+          2265,
+          1532
+        ]
+      ]
+    },
+    {
+      "id": "e_a_j__a_indices",
+      "source": "a_j",
+      "target": "a_indices",
+      "routing": "straight",
+      "ports": [
+        0.5,
+        0,
+        0.6111111111111112,
+        1
+      ]
+    },
+    {
+      "id": "e_a_indices__a_gather",
+      "source": "a_indices",
+      "target": "a_gather",
+      "routing": "straight",
+      "label": "[B,S,M]",
+      "tensor_shape": "[B,S,M]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        1,
+        0.5
+      ],
+      "points": [
+        [
+          2170.0,
+          1283.0
+        ]
+      ]
+    },
+    {
+      "id": "e_a_scores__a_softmax",
+      "source": "a_scores",
+      "target": "a_invalid",
+      "routing": "straight",
+      "label": "",
+      "tensor_shape": "[B,S,64,M]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_softmax__a_value",
+      "source": "a_softmax",
+      "target": "a_value",
+      "routing": "straight",
+      "label": "[B,S,64,M]",
+      "tensor_shape": "[B,S,64,M]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_value__a_inverse",
+      "source": "a_value",
+      "target": "a_inverse",
+      "routing": "straight",
+      "label": "[B,S,64,512]",
+      "tensor_shape": "[B,S,64,512]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_inverse__a_groups",
+      "source": "a_inverse",
+      "target": "a_groups",
+      "routing": "straight",
+      "label": "[B,S,64,512]",
+      "tensor_shape": "[B,S,64,512]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_groups__a_oquant",
+      "source": "a_groups",
+      "target": "a_oquant",
+      "routing": "straight",
+      "label": "[B,S,8,4096]",
+      "tensor_shape": "[B,S,8,4096]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_oquant__a_oa",
+      "source": "a_oquant",
+      "target": "a_oa",
+      "routing": "straight",
+      "label": "[B,S,8,4096]",
+      "tensor_shape": "[B,S,8,4096]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_oa__a_flatten",
+      "source": "a_oa",
+      "target": "a_flatten",
+      "routing": "straight",
+      "label": "[B,S,8,1024]",
+      "tensor_shape": "[B,S,8,1024]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_flatten__a_ob",
+      "source": "a_flatten",
+      "target": "a_ob",
+      "routing": "straight",
+      "label": "[B,S,8192]",
+      "tensor_shape": "[B,S,8192]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_ob__a_out",
+      "source": "a_ob",
+      "target": "a_out",
+      "routing": "straight",
+      "label": "[B,S,5120]",
+      "tensor_shape": "[B,S,5120]",
+      "label_font_size": 17,
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "e_a_sink__a_softmax",
+      "source": "a_sink",
+      "target": "a_softmax",
+      "routing": "straight",
+      "ports": [
+        1,
+        0.5,
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "e_a_gather__a_value",
+      "source": "a_gather",
+      "target": "a_value",
+      "routing": "straight",
+      "label": "V [B,S,M,512]",
+      "tensor_shape": "V [B,S,M,512]",
+      "label_font_size": 17,
+      "ports": [
+        1,
+        0.5,
+        1,
+        0.5
+      ],
+      "points": [
+        [
+          2225,
+          1283
+        ],
+        [
+          2225,
+          973
+        ]
+      ]
+    },
+    {
+      "id": "e_a_invalid__a_softmax",
+      "source": "a_invalid",
+      "target": "a_softmax",
+      "routing": "straight",
+      "ports": [
+        0.5,
+        0,
+        0.5,
+        1
+      ]
     }
   ],
   "limitations": [
@@ -2033,7 +3324,9 @@
     "Official minimal implementation loops through all 40 layers; optimized CED prefill, bounded replay and DSpark verification scheduler are model-card designs, not locally executed paths.",
     "Reference quantizers simulate quantize/dequantize in floating cache buffers; packed cache bytes are official claims.",
     "Weight index verifies names, not tensor shapes/values. No full weights, GPU inference, benchmark, numerical equivalence or Feishu import test.",
-    "Technical-report PDF download blocked by proxy; card and pinned reference sources were read."
+    "Technical-report PDF download blocked by proxy; card and pinned reference sources were read.",
+    "Selected KV gather is a logical tensor contract; the sparse kernel may stream reads without materializing it.",
+    "Local SWA storage during full prefill is S positions even though each query reads only its causal window."
   ],
   "checkpoint": {
     "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
@@ -2055,12 +3348,13 @@
     },
     "C": {
       "source": "b_top",
-      "target": "r_mask",
+      "target": "i_candidate",
       "shape": [
         "B",
         "S",
         "Tg"
-      ]
+      ],
+      "condition": "Produced only by L20; applied only at Reindex L24/L28/L32/L36"
     },
     "I": {
       "source": "i_cache",
@@ -2070,12 +3364,93 @@
         "Tg",
         128
       ]
+    },
+    "G": {
+      "source": "c_cache",
+      "target": "a_global",
+      "shape": [
+        "B",
+        "Tg",
+        512
+      ],
+      "meaning": "Same active KV owner cache; an alias, not a second projection"
+    },
+    "J": {
+      "source": "i_j",
+      "target": "a_j",
+      "shape": [
+        "B",
+        "S",
+        "≤512"
+      ],
+      "meaning": "Fresh at Full/Reindex, otherwise shared"
+    },
+    "Qr": {
+      "source": "a_qnorm",
+      "target": "i_qr",
+      "shape": [
+        "B",
+        "S",
+        1280
+      ]
+    },
+    "L20_scores": {
+      "source": "i_causal",
+      "target": "b_scores",
+      "shape": [
+        "B",
+        "S",
+        "Tg"
+      ],
+      "condition": "L20 only"
+    },
+    "Reindex_scores": {
+      "source": "i_causal",
+      "target": "r_score",
+      "shape": [
+        "B",
+        "S",
+        "Tg"
+      ],
+      "condition": "Later Reindex layers only"
+    },
+    "C_detail": {
+      "source": "b_top",
+      "target": "r_mask",
+      "shape": [
+        "B",
+        "S",
+        "Tg"
+      ],
+      "meaning": "Same C mask shown in its candidate-level expansion"
     }
   },
+  "diagram_level": "csa2_detail",
+  "tensor_contracts": {
+    "TL": "S during full prefill, 128 ring capacity during decode",
+    "M": "SWA slots plus selected global slots, at most 128+512; invalid slots ignored",
+    "selected_kv": [
+      "B",
+      "S",
+      "M",
+      512
+    ],
+    "attention_scores": [
+      "B",
+      "S",
+      64,
+      "M"
+    ],
+    "output": [
+      "B",
+      "S",
+      5120
+    ]
+  },
   "routing_summary": {
-    "straight": 41,
-    "one_bend": 1,
-    "kept": 1
+    "straight": 71,
+    "one_bend": 2,
+    "kept": 4
   },
   "presentation_policy": {
     "reference": "GLM-5.3 d8dc8ea confirmed workflow",

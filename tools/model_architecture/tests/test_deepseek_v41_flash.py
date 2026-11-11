@@ -61,9 +61,32 @@ class DeepseekV41Tests(unittest.TestCase):
   self.assertIn('generated first',ns['c_latent']['label'])
  def test_candidate_mask_after_scoring_and_block_selection(self):
   g=self.graph(True);pairs={(e['source'],e['target']) for e in g['edges']};ns={n['id']:n for n in g['nodes']}
-  for pair in [('i_dot','i_relu'),('i_sum','i_causal'),('i_causal','i_candidate'),('i_candidate','i_top'),('b_max','b_newest'),('b_newest','b_top'),('r_score','r_mask'),('r_mask','r_top')]:self.assertIn(pair,pairs)
+  for pair in [('i_dot','i_relu'),('i_sum','i_reduce'),('i_reduce','i_causal'),('i_causal','i_candidate'),('i_candidate','i_top'),('b_max','b_newest'),('b_newest','b_top'),('r_score','r_mask'),('r_mask','r_top')]:self.assertIn(pair,pairs)
   self.assertIn('16384',ns['candidate_scope']['label']);self.assertIn('dense scoring',ns['candidate_scope']['label'])
   self.assertFalse(any('Hadamard' in n['label'] for n in g['nodes']))
+ def test_csa2_complete_attention_read_path_and_sink(self):
+  g=self.graph(True);pairs={(e['source'],e['target']) for e in g['edges']}
+  order=['a_h','a_qdown','a_qnorm','a_qup','a_qrope','a_q','a_scores','a_invalid','a_softmax','a_value','a_inverse','a_groups','a_oquant','a_oa','a_flatten','a_ob','a_out']
+  for pair in zip(order,order[1:]):self.assertIn(pair,pairs)
+  for pair in [('a_local','a_concat'),('a_global','a_concat'),('a_concat','a_gather'),('a_window','a_indices'),('a_j','a_indices'),('a_indices','a_gather'),('a_gather','a_scores'),('a_gather','a_value'),('a_sink','a_softmax')]:self.assertIn(pair,pairs)
+  self.assertNotIn(('a_sink','a_value'),pairs)
+  self.assertEqual(g['port_bindings']['G']['source'],'c_cache');self.assertEqual(g['port_bindings']['J']['source'],'i_j')
+  self.assertEqual(g['tensor_contracts']['selected_kv'],['B','S','M',512])
+ def test_csa2_full_bypass_and_prefill_storage_contract(self):
+  g=self.graph(True);edges={(e['source'],e['target']):e for e in g['edges']}
+  self.assertIn('Full',edges['i_causal','i_top']['condition'])
+  self.assertIn('layer >',edges['i_causal','i_candidate']['condition'])
+  self.assertIn('prefill',g['tensor_contracts']['TL'])
+  self.assertEqual(g['port_bindings']['C']['target'],'i_candidate')
+  main=self.graph();ns={n['id']:n for n in main['nodes']}
+  self.assertIn('prefill:S /decode:128',ns['a_ring']['label'])
+  self.assertIn('[B,TL,512]',next(e['label'] for e in main['edges'] if (e['source'],e['target'])==('a_ring','a_concat')))
+ def test_diagram_limitations_are_independent(self):
+  sys.path.insert(0,str(BASE/'examples'))
+  from build_deepseek_v41_flash import Diagram,LIMITS
+  first=Diagram('one',100,100);second=Diagram('two',100,100)
+  first.g['limitations'].append('Only for one view')
+  self.assertNotIn('Only for one view',second.g['limitations']);self.assertNotIn('Only for one view',LIMITS)
  def test_expanded_block_preserves_order_and_residual_dependencies(self):
   g=a.read(BASE/'examples/deepseek_v41_flash_expanded.graph.json');pairs={(e['source'],e['target']) for e in g['edges']}
   order=['b_pre_a','b_norm_a','b_attention','b_post_a','b_add_a','b_pre_f','b_norm_f','b_moe','b_post_f','b_add_f']

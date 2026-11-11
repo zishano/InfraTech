@@ -2,7 +2,7 @@
 
 - **[PNG 总览图](deepseek_v41_flash_architecture.png)** / [同源可编辑 draw.io](deepseek_v41_flash_architecture.drawio)：137个原生图元、98条连接。
 - **[算子展开图](deepseek_v41_flash_expanded.png)** / [同源可编辑 draw.io](deepseek_v41_flash_expanded.drawio)：93个原生图元、82条连接；拆开主干mHC、Norm、注意力、MoE和专家内部路径。
-- 补充：**[CSA2 详细图](deepseek_v41_flash_csa2.png)** / [同源可编辑 draw.io](deepseek_v41_flash_csa2.drawio)：64个原生图元、43条连接。
+- 补充：**[CSA2 详细图](deepseek_v41_flash_csa2.png)** / [同源可编辑 draw.io](deepseek_v41_flash_csa2.drawio)：100个原生图元、77条连接。
 - [逐节点证据](evidence.md)、[官方配置](official_config.json)、[配套推理配置](official_inference_config.json)。
 - [权重索引核对摘要](checkpoint_summary.json)、[来源清单](sources.json)、[下载结果与哈希](source_inventory.json)、[审阅记录](review.json)。
 
@@ -105,3 +105,16 @@ python tools/model_architecture/model_architecture.py verify-png models/deepseek
 python tools/model_architecture/model_architecture.py export-png models/deepseek_v4_1/flash/deepseek_v41_flash_expanded.drawio --out models/deepseek_v4_1/flash/deepseek_v41_flash_expanded.png --scale 2
 python tools/model_architecture/model_architecture.py verify-png models/deepseek_v4_1/flash/deepseek_v41_flash_expanded.drawio models/deepseek_v4_1/flash/deepseek_v41_flash_expanded.png models/deepseek_v4_1/flash/deepseek_v41_flash_expanded.export.json
 ```
+
+## CSA2 重绘版：生成、读取、索引三条主线
+
+CSA2专项图改为三列：左侧Full层生成全局KV；中间完整展开主注意力；右侧Full/Reindex索引器。下方分别展示层间共享与两级候选筛选。
+
+中间不再缺少读取环节：当前h分出Q路径及本层KV路径，局部KV与共享G拼接，滑窗位置与全局J拼接，然后gather选中的K=V，计算QK分数、屏蔽-1无效槽、Softmax（sink只进入分母）、按V加权、逆RoPE、分组输出投影和最终Linear。G、I、J、C及旋转前L使用明确的同名端口映射，不表示额外投影或缓存副本。
+
+同时补充两个容易混淆的条件：
+
+- 局部注意力的存储长度TL在完整prefill时可为S，decode时为128槽环形缓冲；每个查询读取的局部位置仍不超过128。M为局部及全局选择槽数，最多128+512，非法槽由kernel屏蔽。
+- Full索引源L2/L8/L14/L20绕过候选过滤；仅L20生成C，后续Reindex L24/L28/L32/L36才施加该mask。层间共享按G/I/J分别标注，不能把刷新J误解为重建KV。
+
+新版由`build_deepseek_v41_csa2.py`与`deepseek_v41_csa2_redraw.py`构造，仍使用原固定revision的官方配置和源码。主总览同步修正TL标注，算子展开图继续引用此CSA2专项图。
