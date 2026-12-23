@@ -1,16 +1,293 @@
 {
   "scope": "report-level logical architecture",
   "baseline": "M3 MSA as documented in MSA2 §2.1",
-  "introduced": ["shared KV and shared block selection", "learned index-key pooling + max across heads and windows", "two-layer lookahead"],
-  "inherited": ["main and index branches", "exact causal attention over selected positions"],
-  "backend_specific": ["asynchronous offloaded KV prefetch"],
-  "unverified": ["released checkpoint fields", "weight shapes and counts", "full implementation", "runtime equivalence"],
+  "introduced": [
+    "shared KV and shared block selection",
+    "learned index-key pooling + max across heads and windows",
+    "two-layer lookahead"
+  ],
+  "inherited": [
+    "main and index branches",
+    "exact causal attention over selected positions"
+  ],
+  "backend_specific": [
+    "asynchronous offloaded KV prefetch"
+  ],
+  "unverified": [
+    "released checkpoint fields",
+    "weight shapes and counts",
+    "full implementation",
+    "runtime equivalence"
+  ],
   "drawing_checks": [
-    "repetition frames including residuals", "dimensions on edges", "declared symbols and omitted axes",
-    "thumbnail and detail review", "variable node sizes", "white canvas and functional palette",
-    "orthogonal routing", "bottom-up with marked selection order", "logical model separated from optional serving",
-    "report-level baseline only", "three native export pairs", "layout and file integrity verified"
+    "repetition frames including residuals",
+    "dimensions on edges",
+    "declared symbols and omitted axes",
+    "thumbnail and detail review",
+    "variable node sizes",
+    "white canvas and functional palette",
+    "orthogonal routing",
+    "bottom-up with marked selection order",
+    "logical model separated from optional serving",
+    "report-level baseline only",
+    "three native export pairs",
+    "layout and file integrity verified"
   ],
   "checks": "verify.py",
-  "review": "architecture_review.md"
+  "review": "architecture_review.md",
+  "design_review": {
+    "comparison": "M3 MSA → M4 MSA2，对照 GLM-5.2 IndexShare 与 DeepSeek V4.1 Flash CSA2。报告级比较。",
+    "mechanisms": [
+      {
+        "name": "共享 KV",
+        "change": "按组选块 → 128 头共用 KV 和块编号",
+        "reason": "需要展开 K/V 通道和主缓存读取",
+        "evidence": "MSA2 §2.1–2.2，M4 §2.1",
+        "triggers": [
+          "new_core",
+          "complex",
+          "requested"
+        ],
+        "view": "msa2",
+        "node": "m4_write",
+        "marker": "新 1"
+      },
+      {
+        "name": "索引键压缩",
+        "change": "逐键打分 → 窗口池化后跨头取最大值",
+        "reason": "必须区分打分与主分支读取",
+        "evidence": "MSA2 §2.1–2.2，M4 §2.1",
+        "triggers": [
+          "new_core",
+          "complex",
+          "requested"
+        ],
+        "view": "msa2",
+        "node": "m4_pool",
+        "marker": "新 2"
+      },
+      {
+        "name": "提前索引",
+        "change": "本层输入 → 前两层前馈前的状态",
+        "reason": "必须交代例外层与跨层取源",
+        "evidence": "MSA2 §2.1–2.2，M4 §2.1",
+        "triggers": [
+          "new_core",
+          "complex",
+          "requested"
+        ],
+        "view": "msa2",
+        "node": "m4_tap",
+        "marker": "新 3"
+      },
+      {
+        "name": "多模态 MoE",
+        "change": "文本和视觉采用不同的选择方向，未判定首创",
+        "reason": "算子展开右栏已分别追踪选择、权重、专家输出和残差",
+        "evidence": "M4 式 9–10",
+        "triggers": [],
+        "view": "operator_expansion"
+      }
+    ],
+    "tips": [
+      {
+        "marker": "巧思 A",
+        "view": "msa2",
+        "node": "m4_note64",
+        "constraint": "低精度逆旋转有误差",
+        "method": "V 只取非旋转维度",
+        "benefit": "避免逆旋转",
+        "scope": "V 宽度 192",
+        "evidence": "M4 式 1"
+      },
+      {
+        "marker": "巧思 B",
+        "view": "msa2",
+        "node": "m4_note5",
+        "constraint": "全序列索引成本高",
+        "method": "只压缩索引键",
+        "benefit": "减少索引打分量",
+        "scope": "主 KV 未压缩",
+        "evidence": "M4 式 4–5"
+      },
+      {
+        "marker": "巧思 C",
+        "view": "operator_expansion",
+        "node": "m4_note96",
+        "constraint": "视觉 token 路由集中",
+        "method": "按视觉块由专家选择 token",
+        "benefit": "限制单个专家的视觉负载",
+        "scope": "单个视觉 token 的入选数可变",
+        "evidence": "M4 式 9–10"
+      }
+    ]
+  },
+  "delivery": {
+    "required_views": [
+      "overview",
+      "operator_expansion",
+      "msa2"
+    ],
+    "views": {
+      "overview": {
+        "graph": "minimax_m_4_architecture.graph.json",
+        "drawio": "minimax_m_4_architecture.drawio",
+        "png": "minimax_m_4_architecture.png",
+        "layout_report": "minimax_m_4_architecture.layout.json",
+        "export_manifest": "minimax_m_4_architecture.export.json",
+        "status": "verified",
+        "paths": [
+          [
+            "m4_x",
+            "m4_res0",
+            "m4_out0",
+            "m4_stream0",
+            "m4_res1",
+            "m4_out1",
+            "m4_stream1",
+            "m4_res2",
+            "m4_out2",
+            "m4_final",
+            "m4_head",
+            "m4_logits"
+          ],
+          [
+            "m4_post",
+            "m4_i5",
+            "m4_pick",
+            "m4_load",
+            "m4_l5"
+          ]
+        ]
+      },
+      "operator_expansion": {
+        "graph": "minimax_m_4_expanded.graph.json",
+        "drawio": "minimax_m_4_expanded.drawio",
+        "png": "minimax_m_4_expanded.png",
+        "layout_report": "minimax_m_4_expanded.layout.json",
+        "export_manifest": "minimax_m_4_expanded.export.json",
+        "status": "verified",
+        "paths": [
+          [
+            "m4_s",
+            "m4_text",
+            "m4_bias",
+            "m4_tk",
+            "m4_list",
+            "m4_pairs",
+            "m4_raw",
+            "m4_renorm",
+            "m4_scale",
+            "m4_g",
+            "m4_weighted",
+            "m4_reduce",
+            "m4_plus",
+            "m4_y"
+          ],
+          [
+            "m4_s",
+            "m4_image",
+            "m4_block",
+            "m4_ec",
+            "m4_rev",
+            "m4_pairs",
+            "m4_selected",
+            "m4_experts",
+            "m4_out",
+            "m4_weighted"
+          ],
+          [
+            "m4_s",
+            "m4_raw"
+          ],
+          [
+            "m4_v",
+            "m4_va",
+            "m4_vb"
+          ],
+          [
+            "m4_state",
+            "m4_add1",
+            "m4_add2"
+          ]
+        ]
+      },
+      "msa2": {
+        "graph": "minimax_m_4_msa2.graph.json",
+        "drawio": "minimax_m_4_msa2.drawio",
+        "png": "minimax_m_4_msa2.png",
+        "layout_report": "minimax_m_4_msa2.layout.json",
+        "export_manifest": "minimax_m_4_msa2.export.json",
+        "status": "verified",
+        "paths": [
+          [
+            "m4_in",
+            "m4_xi",
+            "m4_ik",
+            "m4_ikn",
+            "m4_ikr",
+            "m4_win",
+            "m4_dot",
+            "m4_scaled",
+            "m4_sm",
+            "m4_mul",
+            "m4_reduce",
+            "m4_pool",
+            "m4_icache",
+            "m4_read",
+            "m4_bank",
+            "m4_score",
+            "m4_maxw",
+            "m4_maxh",
+            "m4_rank",
+            "m4_allow",
+            "m4_force",
+            "m4_pick",
+            "m4_ids",
+            "m4_gather"
+          ],
+          [
+            "m4_in",
+            "m4_iq",
+            "m4_iqview",
+            "m4_iqn",
+            "m4_iqr",
+            "m4_iqready",
+            "m4_score"
+          ],
+          [
+            "m4_win",
+            "m4_mul"
+          ],
+          [
+            "m4_kvstore",
+            "m4_gather",
+            "m4_key",
+            "m4_qk",
+            "m4_mask",
+            "m4_prob",
+            "m4_pv",
+            "m4_cat",
+            "m4_wo"
+          ],
+          [
+            "m4_gather",
+            "m4_val",
+            "m4_pv"
+          ],
+          [
+            "m4_before",
+            "m4_post",
+            "m4_tap",
+            "m4_choice",
+            "m4_resin"
+          ],
+          [
+            "m4_same",
+            "m4_choice"
+          ]
+        ]
+      }
+    }
+  }
 }

@@ -357,6 +357,7 @@ def main():
     a=sub.add_parser('draft');a.add_argument('facts');a.add_argument('--out',required=True)
     a=sub.add_parser('render');a.add_argument('graph');a.add_argument('--out',required=True)
     a=sub.add_parser('export-png');a.add_argument('drawio');a.add_argument('--out',required=True);a.add_argument('--mxgraph',default='/workspace/.cache/model-architecture-renderer/node_modules/mxgraph/javascript/src');a.add_argument('--scale',type=float,default=2);a.add_argument('--browser',default='/usr/bin/chromium')
+    a=sub.add_parser('verify-study');a.add_argument('review')
     a=sub.add_parser('verify-png');a.add_argument('drawio');a.add_argument('png');a.add_argument('manifest')
     a=p.parse_args()
     try:
@@ -378,6 +379,9 @@ def main():
         elif a.command=='export-png':
             from png_export import export
             print(json.dumps(export(a.drawio,a.out,mxgraph=a.mxgraph,scale=a.scale,browser=a.browser)))
+        elif a.command=='verify-study':
+            from study_check import verify_study
+            print('Verified declared paths and view files:', ', '.join(verify_study(a.review)))
         elif a.command=='verify-png':
             from png_export import verify
             verify(a.drawio,a.png,a.manifest);print('PNG and draw.io hashes match export manifest')

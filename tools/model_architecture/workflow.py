@@ -15,6 +15,10 @@ CHECKS={
     'visual_expression':'Short operator labels, readable type hierarchy, adjacent panels, tensor-state insets.',
     'routing_and_layout':'Aligned straight edges first; required branches preserved; actual renderer checks.',
     'native_delivery':'Direct draw.io→PNG export, paired manifests and detailed-page consistency.',
+    'mechanism_review':'对照同系列前代和架构索引，逐条说明来源、旧路径、新路径与变化类别。',
+    'detail_decision':'核心新增、复杂路径、用户点名的机制必须专项展开，其他记录沿用理由。',
+    'design_tips':'逐项核对巧思字母、图中位置、约束、做法、收益、代价和证据，无则说明。',
+    'semantic_paths':'逐图核对真实边、重复框、残差、分支、跨图接口、维度与边界条件，附验证记录。',
     'two_level_views':'Deliver overview plus operator_expansion, each native XML/PNG pair; preserve critical edges, residuals and view mappings.',
     'delivery_summary':'Brief overall composition/dataflow and module roles; total/active parameters with component scope, source and uncertainty.',
     'validation_and_sync':'Relevant checks, honest limitations, user-authorized branch commit/push.'
@@ -48,6 +52,7 @@ def create_study(manifest,out,baseline=None):
       version_diff=dict(themes=dict(added='red',removed='green',parameter_changed='yellow',unchanged='neutral'),
                         additions=[],removals=[],parameter_changes=[],baseline_clarifications=[]),
       parameter_summary=dict(total=None,total_scope=None,active_prefill=None,active_decode=None,components=[],source=None,verification_scope='pending'),
+      design_review=dict(comparison=None, mechanisms=[], tips=[], no_tips_reason=None),
       optimization_claims=[],
       claim_fields=['claim','classification: introduced/inherited/backend_specific/unverified','source_id','locator','applicable_backend_or_hardware','measurement_scope'],
       presentation=dict(style_reference=dict(model='GLM-5.3',commit='d8dc8ea',diagram='models/glm_5_3/glm_5_3_architecture.drawio'),
@@ -68,7 +73,7 @@ def create_study(manifest,out,baseline=None):
       checks={key:dict(status='pending',question=value,evidence=[],notes='') for key,value in
               {**CHECKS,**{'drawing_'+key:value for key,value in DRAWING_RULES.items()}}.items()},
       delivery=dict(required_views=['overview','operator_expansion'],
-                    views={name:dict(graph=None,drawio=None,png=None,export_manifest=None,layout_report=None,status='pending') for name in ['overview','operator_expansion']},
+                    views={name:dict(graph=None,drawio=None,png=None,export_manifest=None,layout_report=None,paths=[],status='pending') for name in ['overview','operator_expansion']},
                     graph=None,drawio=None,png=None,export_manifest=None,layout_report=None,authorized_branch=None),
       limitations=['Scaffold only: no sources collected, topology reviewed, renderer run or model inference executed.'])
     lines=['# '+model+' 架构审阅记录','',
@@ -90,6 +95,12 @@ def create_study(manifest,out,baseline=None):
        '## 模型版本差异','',
        '| 旧内容 | 新内容 | 红新增／绿退役／黄参数／中性澄清 | 来源 | 是否接入当前推理 |',
        '| --- | --- | --- | --- | --- |','| 待审阅 | | | | |','',
+       '## 专项图决策与巧思（WORKFLOW §12）','',
+       '- 前代与库内近似机制：待查。按实际计算路径判断，记录未确认项。',
+       '| 模块 | 核心新增／复杂／点名 | 专项视图或沿用理由 | 关键节点路径与接口 |',
+       '|---|---|---|---|','| 待审阅 | | | |','',
+       '| 巧思字母 | 视图与节点 | 约束 → 做法 → 收益 | 代价或适用条件 | 证据 |',
+       '|---|---|---|---|---|','| 待审阅 | | | | |','',
        '## 训练与软硬协同声明','',
        '| 声明 | 新增／沿用／后端实现／待核实 | 来源 | 适用硬件和后端 | 实测或资料声明 |',
        '| --- | --- | --- | --- | --- |','| 待审阅 | | | | |','',
@@ -102,7 +113,7 @@ def create_study(manifest,out,baseline=None):
        '## 交付','',
        '- 架构总览图 overview：允许适度合并；原生draw.io /同源PNG /layout /export待生成。',
        '- 算子展开图 operator_expansion：关键算子独立、顺序／分支／残差完整；独立配对文件待生成。',
-       '- 两图模块映射与参数口径一致；专项细节图另作补充。',
+       '- 两图模块映射与参数口径一致；按触发条件增加独立专项图。填写 review.json 后运行 verify-study，另附模型语义检查。',
        '- GPU推理、数值等价、完整权重形状与飞书导入：未执行，不得声称通过。',
        '- 用户已授权的提交分支：待按会话填写。',''])
     files={

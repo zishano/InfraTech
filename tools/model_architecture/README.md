@@ -206,4 +206,8 @@ python tools/model_architecture/model_architecture.py export-png \
 
 交付PNG/draw.io后，按[WORKFLOW第10节](WORKFLOW.md#10-画完图后的简短架构介绍)简述整体构成、主数据流、主要模块，以及总参／激活参数的来源和范围；简介与模型README同步。新任务模板保留parameter_summary待核对字段。
 
-默认正式交付为[总览＋算子展开两张图](WORKFLOW.md#11-默认交付两种层级的图)，每张各配draw.io/PNG。总览可适度合并，展开图保留关键算子顺序、分支及残差；专项详细图为补充。`init-study`的delivery.required_views及views字段会创建两项待完成交付。
+默认正式交付为[总览＋算子展开两张图](WORKFLOW.md#11-默认交付两种层级的图)，每张各配draw.io/PNG。总览可适度合并，展开图保留关键算子顺序、分支及残差；专项详细图按第 12 节的触发条件交付。`init-study`的delivery.required_views及views字段会创建两项待完成交付。
+
+## 新架构交付要求
+
+新绘与重绘按[工作流第 12 节](WORKFLOW.md#12-新架构识别专项展开与巧思标注)执行。先对照前代和库内近似机制。核心新增、主图无法完整追踪的复杂路径或用户点名的模块，必须在总览与主干展开之外单独画专项图。用“新 1”和“巧思 A”等标记定位实际变化及实现细节。交付前运行模型专属语义检查与 `verify-study`，不得只凭布局通过交付。
