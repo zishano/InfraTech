@@ -13,7 +13,7 @@
 | DSA、Gated DSA | [V3.2](../deepseek_v3_2/)、[GLM-5](../glm_5/)、[K3.1 Pro](../kimi_k_3_1_pro/) | 索引器选哪些位置？门控作用于哪个输出？ |
 | IndexShare DSA | [GLM-5.1](../glm_5_1/) → [5.2](../glm_5_2/) → [5.3](../glm_5_3/) | 分清产生索引的层和复用索引的层。5.3 沿用 5.2 基座，后训练提升单独记录。 |
 | CSA、HCA、CSA2 | [V4](../deepseek_v4/)、[V4.1 Flash](../deepseek_v4_1/flash/) | 沿压缩、缓存写入、选取、读取分别检查，注意跨层生产和消费关系。 |
-| MSA2 | [M4](../minimax_m_4/) | 索引键池化、提前两层选块、共享 KV。区分压缩索引与主分支读取的原始 token。 |
+| MSA2 | [M4 专项图](../minimax_m_4/minimax_m_4_msa2.png) · [算子说明](../minimax_m_4/) | 索引键池化、提前两层选块、共享 KV。区分压缩索引与主分支读取的原始 token。 |
 | 线性与全注意力混合 | [Qwen3.5](../qwen3_5/)、[Kimi K3](../kimi_k_3/) | Gated DeltaNet 或 KDA 更新什么状态？如何与普通或潜在注意力交替？ |
 | 跨层残差 | [V4 的 mHC](../deepseek_v4/)、[K3 的 AttnRes](../kimi_k_3/) | 比较残差流数量、混合位置和历史层的加权方式。 |
 | MoE、Stable LatentMoE | [V3](../deepseek_v3/)、[K3](../kimi_k_3/)、[M4](../minimax_m_4/) | 谁选择谁？有无共享专家、潜空间投影？选择分数和加权分数是否相同？ |

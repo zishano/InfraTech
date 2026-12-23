@@ -1,0 +1,10 @@
+{
+  "model": "MiniMax-M4",
+  "scope": "Official reports, not checkpoint inspection",
+  "m4 abstract": {"total": "2.74T", "active_per_token": "66B", "context": "1M"},
+  "m4 §4.2": {"layers": 68, "hidden": 7168, "dense_first": 4, "lookahead_exceptions": 2, "routed": 384, "shared": 1, "text_topk": 4, "expert_intermediate": 5120},
+  "m4 §2.1 eq.1-2": {"heads": 128, "kv_heads": 1, "key": 256, "rope": 64, "value": 192, "block": 16, "blocks": 128, "mandatory": ["first","local"]},
+  "m4 §2.1 eq.3-6": {"index_heads":16,"index_keys":1,"index_dim":128,"rope":64,"window":4,"lookahead":2},
+  "m4 §2.2 fig.4": {"patch":[2,14,14],"layers":32,"head_dim":80,"rope_axes":[26,26,26],"merge":[2,2],"max_frame_pairs":4},
+  "derived": {"moe_layers":64,"full_block_budget":2048,"compressed_keys_per_full_block":4,"concat_heads":24576,"patch_concat":28672}
+}

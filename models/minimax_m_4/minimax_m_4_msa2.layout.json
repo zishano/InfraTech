@@ -1,0 +1,1561 @@
+{
+  "text_overflow": [],
+  "tight_text": [],
+  "nonorthogonal_segments": [],
+  "edge_node_crossings": [],
+  "edge_label_node_overlaps": [],
+  "edge_label_overlaps": [],
+  "edge_labels": [
+    {
+      "id": "m4_xi__ik",
+      "text": "H",
+      "x": 432,
+      "y": 1953,
+      "width": 15,
+      "height": 19.5
+    },
+    {
+      "id": "m4_ik__ikn",
+      "text": "1 × 128",
+      "x": 410,
+      "y": 1847,
+      "width": 60,
+      "height": 19.5
+    },
+    {
+      "id": "m4_ikn__ikr",
+      "text": "128",
+      "x": 424,
+      "y": 1741,
+      "width": 31,
+      "height": 19.5
+    },
+    {
+      "id": "m4_ikr__win",
+      "text": "T × 128",
+      "x": 410,
+      "y": 1635,
+      "width": 60,
+      "height": 19.5
+    },
+    {
+      "id": "m4_win__dot",
+      "text": "4 × 128",
+      "x": 410,
+      "y": 1529,
+      "width": 60,
+      "height": 19.5
+    },
+    {
+      "id": "m4_dot__scaled",
+      "text": "4",
+      "x": 434,
+      "y": 1423,
+      "width": 12,
+      "height": 19.5
+    },
+    {
+      "id": "m4_scaled__sm",
+      "text": "4",
+      "x": 434,
+      "y": 1317,
+      "width": 12,
+      "height": 19.5
+    },
+    {
+      "id": "m4_sm__mul",
+      "text": "4 个权重",
+      "x": 406,
+      "y": 1210,
+      "width": 68,
+      "height": 19.5
+    },
+    {
+      "id": "m4_mul__reduce",
+      "text": "4 × 128",
+      "x": 410,
+      "y": 1106,
+      "width": 60,
+      "height": 19.5
+    },
+    {
+      "id": "m4_reduce__pool",
+      "text": "128",
+      "x": 424,
+      "y": 999,
+      "width": 31,
+      "height": 19.5
+    },
+    {
+      "id": "m4_pool__icache",
+      "text": "每窗口 128",
+      "x": 396,
+      "y": 893,
+      "width": 87,
+      "height": 19.5
+    },
+    {
+      "id": "m4_icache__read",
+      "text": "每完整块 4 × 128",
+      "x": 374,
+      "y": 787,
+      "width": 132,
+      "height": 19.5
+    },
+    {
+      "id": "m4_read__bank",
+      "text": "D × 4 × 128",
+      "x": 394,
+      "y": 681,
+      "width": 91,
+      "height": 19.5
+    },
+    {
+      "id": "m4_probe__dot",
+      "text": "128",
+      "x": 280,
+      "y": 1476,
+      "width": 31,
+      "height": 19.5
+    },
+    {
+      "id": "m4_win__mul",
+      "text": "4 × 128",
+      "x": 713,
+      "y": 1306,
+      "width": 60,
+      "height": 19
+    },
+    {
+      "id": "m4_isrc__inorm",
+      "text": "H",
+      "x": 1262,
+      "y": 1953,
+      "width": 15,
+      "height": 19.5
+    },
+    {
+      "id": "m4_inorm__in",
+      "text": "H",
+      "x": 1262,
+      "y": 1847,
+      "width": 15,
+      "height": 19.5
+    },
+    {
+      "id": "m4_in__iq",
+      "text": "H",
+      "x": 1262,
+      "y": 1741,
+      "width": 15,
+      "height": 19.5
+    },
+    {
+      "id": "m4_iq__iqview",
+      "text": "2048",
+      "x": 1250,
+      "y": 1635,
+      "width": 40,
+      "height": 19.5
+    },
+    {
+      "id": "m4_iqview__iqn",
+      "text": "16 × 128",
+      "x": 1235,
+      "y": 1529,
+      "width": 69,
+      "height": 19.5
+    },
+    {
+      "id": "m4_iqn__iqr",
+      "text": "16 × 128",
+      "x": 1235,
+      "y": 1423,
+      "width": 69,
+      "height": 19.5
+    },
+    {
+      "id": "m4_iqr__iqready",
+      "text": "16 × 128",
+      "x": 1235,
+      "y": 1317,
+      "width": 69,
+      "height": 19.5
+    },
+    {
+      "id": "m4_iqready__score",
+      "text": "16 × 128",
+      "x": 1235,
+      "y": 946,
+      "width": 69,
+      "height": 19.5
+    },
+    {
+      "id": "m4_bank__score",
+      "text": "D × 4 × 128",
+      "x": 784,
+      "y": 628,
+      "width": 91,
+      "height": 19.5
+    },
+    {
+      "id": "m4_score__maxw",
+      "text": "16 × D × 4",
+      "x": 1229,
+      "y": 575,
+      "width": 82,
+      "height": 19.5
+    },
+    {
+      "id": "m4_maxw__maxh",
+      "text": "16 × D",
+      "x": 1243,
+      "y": 469,
+      "width": 53,
+      "height": 19.5
+    },
+    {
+      "id": "m4_maxh__rank",
+      "text": "D",
+      "x": 1262,
+      "y": 363,
+      "width": 15,
+      "height": 19.5
+    },
+    {
+      "id": "m4_in__xi",
+      "text": "H",
+      "x": 854,
+      "y": 1907,
+      "width": 15,
+      "height": 19.5
+    },
+    {
+      "id": "m4_x__norm",
+      "text": "H",
+      "x": 2092,
+      "y": 1953,
+      "width": 15,
+      "height": 19.5
+    },
+    {
+      "id": "m4_q__qh",
+      "text": "32768",
+      "x": 2270,
+      "y": 1741,
+      "width": 50,
+      "height": 19.5
+    },
+    {
+      "id": "m4_qh__qn",
+      "text": "128 × 256",
+      "x": 2255,
+      "y": 1635,
+      "width": 79,
+      "height": 19.5
+    },
+    {
+      "id": "m4_qn__qr",
+      "text": "128 × 256",
+      "x": 2255,
+      "y": 1529,
+      "width": 79,
+      "height": 19.5
+    },
+    {
+      "id": "m4_qr__ready",
+      "text": "128 × 256",
+      "x": 2255,
+      "y": 1423,
+      "width": 79,
+      "height": 19.5
+    },
+    {
+      "id": "m4_kv__kn",
+      "text": "256",
+      "x": 1894,
+      "y": 1741,
+      "width": 31,
+      "height": 19.5
+    },
+    {
+      "id": "m4_kn__kr",
+      "text": "256",
+      "x": 1894,
+      "y": 1635,
+      "width": 31,
+      "height": 19.5
+    },
+    {
+      "id": "m4_kr__write",
+      "text": "1 × 256",
+      "x": 1880,
+      "y": 1529,
+      "width": 60,
+      "height": 19.5
+    },
+    {
+      "id": "m4_write__kvstore",
+      "text": "T × 256",
+      "x": 1880,
+      "y": 1423,
+      "width": 60,
+      "height": 19.5
+    },
+    {
+      "id": "m4_kvstore__gather",
+      "text": "T × 256",
+      "x": 1880,
+      "y": 1232,
+      "width": 60,
+      "height": 19.5
+    },
+    {
+      "id": "m4_ids__gather",
+      "text": "K 个编号",
+      "x": 1648,
+      "y": 1094,
+      "width": 70,
+      "height": 19.9000244140625
+    },
+    {
+      "id": "m4_gather__key",
+      "text": "M × 256",
+      "x": 1878,
+      "y": 1033,
+      "width": 64,
+      "height": 19.9000244140625
+    },
+    {
+      "id": "m4_key__qk",
+      "text": "M × 256",
+      "x": 1919,
+      "y": 861,
+      "width": 64,
+      "height": 19.70001220703125
+    },
+    {
+      "id": "m4_ready__qk",
+      "text": "128 × 256",
+      "x": 2255,
+      "y": 1063,
+      "width": 79,
+      "height": 19.5
+    },
+    {
+      "id": "m4_qk__mask",
+      "text": "128 × M",
+      "x": 2158,
+      "y": 805,
+      "width": 64,
+      "height": 19.70001220703125
+    },
+    {
+      "id": "m4_mask__prob",
+      "text": "128 × M",
+      "x": 2158,
+      "y": 694,
+      "width": 64,
+      "height": 19.4000244140625
+    },
+    {
+      "id": "m4_prob__pv",
+      "text": "128 × M",
+      "x": 2158,
+      "y": 581,
+      "width": 64,
+      "height": 19.0999755859375
+    },
+    {
+      "id": "m4_pv__cat",
+      "text": "128 × 192",
+      "x": 2150,
+      "y": 469,
+      "width": 79,
+      "height": 19.5
+    },
+    {
+      "id": "m4_cat__wo",
+      "text": "24576",
+      "x": 2165,
+      "y": 363,
+      "width": 50,
+      "height": 19.5
+    },
+    {
+      "id": "m4_val__pv",
+      "text": "M × 192",
+      "x": 2025,
+      "y": 522,
+      "width": 64,
+      "height": 19.5
+    }
+  ],
+  "routes": [
+    {
+      "id": "m4_xi__ik",
+      "source": "m4_xi",
+      "target": "m4_ik",
+      "points": [
+        [
+          440,
+          1987
+        ],
+        [
+          440,
+          1935
+        ]
+      ]
+    },
+    {
+      "id": "m4_ik__ikn",
+      "source": "m4_ik",
+      "target": "m4_ikn",
+      "points": [
+        [
+          440,
+          1881
+        ],
+        [
+          440,
+          1829
+        ]
+      ]
+    },
+    {
+      "id": "m4_ikn__ikr",
+      "source": "m4_ikn",
+      "target": "m4_ikr",
+      "points": [
+        [
+          440,
+          1775
+        ],
+        [
+          440,
+          1723
+        ]
+      ]
+    },
+    {
+      "id": "m4_ikr__win",
+      "source": "m4_ikr",
+      "target": "m4_win",
+      "points": [
+        [
+          440,
+          1669
+        ],
+        [
+          440,
+          1617
+        ]
+      ]
+    },
+    {
+      "id": "m4_win__dot",
+      "source": "m4_win",
+      "target": "m4_dot",
+      "points": [
+        [
+          440,
+          1563
+        ],
+        [
+          440,
+          1511
+        ]
+      ]
+    },
+    {
+      "id": "m4_dot__scaled",
+      "source": "m4_dot",
+      "target": "m4_scaled",
+      "points": [
+        [
+          440,
+          1457
+        ],
+        [
+          440,
+          1405
+        ]
+      ]
+    },
+    {
+      "id": "m4_scaled__sm",
+      "source": "m4_scaled",
+      "target": "m4_sm",
+      "points": [
+        [
+          440,
+          1351
+        ],
+        [
+          440,
+          1299
+        ]
+      ]
+    },
+    {
+      "id": "m4_sm__mul",
+      "source": "m4_sm",
+      "target": "m4_mul",
+      "points": [
+        [
+          440,
+          1245
+        ],
+        [
+          440,
+          1191
+        ]
+      ]
+    },
+    {
+      "id": "m4_mul__reduce",
+      "source": "m4_mul",
+      "target": "m4_reduce",
+      "points": [
+        [
+          440,
+          1141
+        ],
+        [
+          440,
+          1087
+        ]
+      ]
+    },
+    {
+      "id": "m4_reduce__pool",
+      "source": "m4_reduce",
+      "target": "m4_pool",
+      "points": [
+        [
+          440,
+          1033
+        ],
+        [
+          440,
+          981
+        ]
+      ]
+    },
+    {
+      "id": "m4_pool__icache",
+      "source": "m4_pool",
+      "target": "m4_icache",
+      "points": [
+        [
+          440,
+          927
+        ],
+        [
+          440,
+          875
+        ]
+      ]
+    },
+    {
+      "id": "m4_icache__read",
+      "source": "m4_icache",
+      "target": "m4_read",
+      "points": [
+        [
+          440,
+          821
+        ],
+        [
+          440,
+          769
+        ]
+      ]
+    },
+    {
+      "id": "m4_read__bank",
+      "source": "m4_read",
+      "target": "m4_bank",
+      "points": [
+        [
+          440,
+          715
+        ],
+        [
+          440,
+          663
+        ]
+      ]
+    },
+    {
+      "id": "m4_probe__dot",
+      "source": "m4_probe",
+      "target": "m4_dot",
+      "points": [
+        [
+          264,
+          1484
+        ],
+        [
+          328,
+          1484
+        ]
+      ]
+    },
+    {
+      "id": "m4_win__mul",
+      "source": "m4_win",
+      "target": "m4_mul",
+      "points": [
+        [
+          594.5,
+          1590
+        ],
+        [
+          743,
+          1590
+        ],
+        [
+          743,
+          1166
+        ],
+        [
+          465,
+          1166
+        ]
+      ]
+    },
+    {
+      "id": "m4_isrc__inorm",
+      "source": "m4_isrc",
+      "target": "m4_inorm",
+      "points": [
+        [
+          1270,
+          1987
+        ],
+        [
+          1270,
+          1935
+        ]
+      ]
+    },
+    {
+      "id": "m4_inorm__in",
+      "source": "m4_inorm",
+      "target": "m4_in",
+      "points": [
+        [
+          1270,
+          1881
+        ],
+        [
+          1270,
+          1829
+        ]
+      ]
+    },
+    {
+      "id": "m4_in__iq",
+      "source": "m4_in",
+      "target": "m4_iq",
+      "points": [
+        [
+          1270,
+          1775
+        ],
+        [
+          1270,
+          1723
+        ]
+      ]
+    },
+    {
+      "id": "m4_iq__iqview",
+      "source": "m4_iq",
+      "target": "m4_iqview",
+      "points": [
+        [
+          1270,
+          1669
+        ],
+        [
+          1270,
+          1617
+        ]
+      ]
+    },
+    {
+      "id": "m4_iqview__iqn",
+      "source": "m4_iqview",
+      "target": "m4_iqn",
+      "points": [
+        [
+          1270,
+          1563
+        ],
+        [
+          1270,
+          1511
+        ]
+      ]
+    },
+    {
+      "id": "m4_iqn__iqr",
+      "source": "m4_iqn",
+      "target": "m4_iqr",
+      "points": [
+        [
+          1270,
+          1457
+        ],
+        [
+          1270,
+          1405
+        ]
+      ]
+    },
+    {
+      "id": "m4_iqr__iqready",
+      "source": "m4_iqr",
+      "target": "m4_iqready",
+      "points": [
+        [
+          1270,
+          1351
+        ],
+        [
+          1270,
+          1299
+        ]
+      ]
+    },
+    {
+      "id": "m4_iqready__score",
+      "source": "m4_iqready",
+      "target": "m4_score",
+      "points": [
+        [
+          1270,
+          1245
+        ],
+        [
+          1270,
+          663
+        ]
+      ]
+    },
+    {
+      "id": "m4_bank__score",
+      "source": "m4_bank",
+      "target": "m4_score",
+      "points": [
+        [
+          520,
+          636
+        ],
+        [
+          1139,
+          636
+        ]
+      ]
+    },
+    {
+      "id": "m4_score__maxw",
+      "source": "m4_score",
+      "target": "m4_maxw",
+      "points": [
+        [
+          1270,
+          609
+        ],
+        [
+          1270,
+          557
+        ]
+      ]
+    },
+    {
+      "id": "m4_maxw__maxh",
+      "source": "m4_maxw",
+      "target": "m4_maxh",
+      "points": [
+        [
+          1270,
+          503
+        ],
+        [
+          1270,
+          451
+        ]
+      ]
+    },
+    {
+      "id": "m4_maxh__rank",
+      "source": "m4_maxh",
+      "target": "m4_rank",
+      "points": [
+        [
+          1270,
+          397
+        ],
+        [
+          1270,
+          345
+        ]
+      ]
+    },
+    {
+      "id": "m4_rank__allow",
+      "source": "m4_rank",
+      "target": "m4_allow",
+      "points": [
+        [
+          1392.5,
+          318
+        ],
+        [
+          1637,
+          318
+        ],
+        [
+          1637,
+          752.5999999999999
+        ],
+        [
+          1573.5,
+          752.5999999999999
+        ]
+      ]
+    },
+    {
+      "id": "m4_allow__force",
+      "source": "m4_allow",
+      "target": "m4_force",
+      "points": [
+        [
+          1472,
+          779.5999999999999
+        ],
+        [
+          1472,
+          842.2
+        ]
+      ]
+    },
+    {
+      "id": "m4_force__pick",
+      "source": "m4_force",
+      "target": "m4_pick",
+      "points": [
+        [
+          1472,
+          896.2
+        ],
+        [
+          1472,
+          958.8
+        ]
+      ]
+    },
+    {
+      "id": "m4_pick__ids",
+      "source": "m4_pick",
+      "target": "m4_ids",
+      "points": [
+        [
+          1472,
+          1012.8
+        ],
+        [
+          1472,
+          1075.4
+        ]
+      ]
+    },
+    {
+      "id": "m4_in__xi",
+      "source": "m4_in",
+      "target": "m4_xi",
+      "points": [
+        [
+          1181,
+          1802
+        ],
+        [
+          862,
+          1802
+        ],
+        [
+          862,
+          2014
+        ],
+        [
+          529,
+          2014
+        ]
+      ]
+    },
+    {
+      "id": "m4_x__norm",
+      "source": "m4_x",
+      "target": "m4_norm",
+      "points": [
+        [
+          2100,
+          1987
+        ],
+        [
+          2100,
+          1935
+        ]
+      ]
+    },
+    {
+      "id": "m4_q__qh",
+      "source": "m4_q",
+      "target": "m4_qh",
+      "points": [
+        [
+          2295,
+          1775
+        ],
+        [
+          2295,
+          1723
+        ]
+      ]
+    },
+    {
+      "id": "m4_qh__qn",
+      "source": "m4_qh",
+      "target": "m4_qn",
+      "points": [
+        [
+          2295,
+          1669
+        ],
+        [
+          2295,
+          1617
+        ]
+      ]
+    },
+    {
+      "id": "m4_qn__qr",
+      "source": "m4_qn",
+      "target": "m4_qr",
+      "points": [
+        [
+          2295,
+          1563
+        ],
+        [
+          2295,
+          1511
+        ]
+      ]
+    },
+    {
+      "id": "m4_qr__ready",
+      "source": "m4_qr",
+      "target": "m4_ready",
+      "points": [
+        [
+          2295,
+          1457
+        ],
+        [
+          2295,
+          1405
+        ]
+      ]
+    },
+    {
+      "id": "m4_kv__kn",
+      "source": "m4_kv",
+      "target": "m4_kn",
+      "points": [
+        [
+          1910,
+          1775
+        ],
+        [
+          1910,
+          1723
+        ]
+      ]
+    },
+    {
+      "id": "m4_kn__kr",
+      "source": "m4_kn",
+      "target": "m4_kr",
+      "points": [
+        [
+          1910,
+          1669
+        ],
+        [
+          1910,
+          1617
+        ]
+      ]
+    },
+    {
+      "id": "m4_kr__write",
+      "source": "m4_kr",
+      "target": "m4_write",
+      "points": [
+        [
+          1910,
+          1563
+        ],
+        [
+          1910,
+          1511
+        ]
+      ]
+    },
+    {
+      "id": "m4_write__kvstore",
+      "source": "m4_write",
+      "target": "m4_kvstore",
+      "points": [
+        [
+          1910,
+          1457
+        ],
+        [
+          1910,
+          1405
+        ]
+      ]
+    },
+    {
+      "id": "m4_norm__q",
+      "source": "m4_norm",
+      "target": "m4_q",
+      "points": [
+        [
+          2100,
+          1881
+        ],
+        [
+          2100,
+          1855
+        ],
+        [
+          2295,
+          1855
+        ],
+        [
+          2295,
+          1829
+        ]
+      ]
+    },
+    {
+      "id": "m4_norm__kv",
+      "source": "m4_norm",
+      "target": "m4_kv",
+      "points": [
+        [
+          2100,
+          1881
+        ],
+        [
+          2100,
+          1855
+        ],
+        [
+          1910,
+          1855
+        ],
+        [
+          1910,
+          1829
+        ]
+      ]
+    },
+    {
+      "id": "m4_kvstore__gather",
+      "source": "m4_kvstore",
+      "target": "m4_gather",
+      "points": [
+        [
+          1910,
+          1351
+        ],
+        [
+          1910,
+          1129.4
+        ]
+      ]
+    },
+    {
+      "id": "m4_ids__gather",
+      "source": "m4_ids",
+      "target": "m4_gather",
+      "points": [
+        [
+          1597.5,
+          1102.4
+        ],
+        [
+          1769,
+          1102.4
+        ]
+      ]
+    },
+    {
+      "id": "m4_gather__key",
+      "source": "m4_gather",
+      "target": "m4_key",
+      "points": [
+        [
+          1910,
+          1075.4
+        ],
+        [
+          1910,
+          1007.5
+        ]
+      ]
+    },
+    {
+      "id": "m4_gather__val",
+      "source": "m4_gather",
+      "target": "m4_val",
+      "points": [
+        [
+          1769,
+          1102.4
+        ],
+        [
+          1731,
+          1102.4
+        ],
+        [
+          1731,
+          530
+        ],
+        [
+          1756,
+          530
+        ]
+      ]
+    },
+    {
+      "id": "m4_key__qk",
+      "source": "m4_key",
+      "target": "m4_qk",
+      "points": [
+        [
+          1910,
+          953.5
+        ],
+        [
+          1910,
+          869.2
+        ],
+        [
+          2078.5,
+          869.2
+        ]
+      ]
+    },
+    {
+      "id": "m4_ready__qk",
+      "source": "m4_ready",
+      "target": "m4_qk",
+      "points": [
+        [
+          2295,
+          1351
+        ],
+        [
+          2295,
+          975.2
+        ],
+        [
+          2190,
+          975.2
+        ],
+        [
+          2190,
+          896.2
+        ]
+      ]
+    },
+    {
+      "id": "m4_qk__mask",
+      "source": "m4_qk",
+      "target": "m4_mask",
+      "points": [
+        [
+          2190,
+          842.2
+        ],
+        [
+          2190,
+          784.9000000000001
+        ]
+      ]
+    },
+    {
+      "id": "m4_mask__prob",
+      "source": "m4_mask",
+      "target": "m4_prob",
+      "points": [
+        [
+          2190,
+          730.9000000000001
+        ],
+        [
+          2190,
+          673.5999999999999
+        ]
+      ]
+    },
+    {
+      "id": "m4_prob__pv",
+      "source": "m4_prob",
+      "target": "m4_pv",
+      "points": [
+        [
+          2190,
+          619.5999999999999
+        ],
+        [
+          2190,
+          557
+        ]
+      ]
+    },
+    {
+      "id": "m4_pv__cat",
+      "source": "m4_pv",
+      "target": "m4_cat",
+      "points": [
+        [
+          2190,
+          503
+        ],
+        [
+          2190,
+          451
+        ]
+      ]
+    },
+    {
+      "id": "m4_cat__wo",
+      "source": "m4_cat",
+      "target": "m4_wo",
+      "points": [
+        [
+          2190,
+          397
+        ],
+        [
+          2190,
+          345
+        ]
+      ]
+    },
+    {
+      "id": "m4_val__pv",
+      "source": "m4_val",
+      "target": "m4_pv",
+      "points": [
+        [
+          1994,
+          530
+        ],
+        [
+          2120,
+          530
+        ]
+      ]
+    },
+    {
+      "id": "m4_before__prev",
+      "source": "m4_before",
+      "target": "m4_prev",
+      "points": [
+        [
+          440,
+          2941
+        ],
+        [
+          440,
+          2889
+        ]
+      ]
+    },
+    {
+      "id": "m4_prev__post",
+      "source": "m4_prev",
+      "target": "m4_post",
+      "points": [
+        [
+          440,
+          2835
+        ],
+        [
+          440,
+          2781
+        ]
+      ]
+    },
+    {
+      "id": "m4_post__tap",
+      "source": "m4_post",
+      "target": "m4_tap",
+      "points": [
+        [
+          440,
+          2731
+        ],
+        [
+          440,
+          2677
+        ]
+      ]
+    },
+    {
+      "id": "m4_tap__choice",
+      "source": "m4_tap",
+      "target": "m4_choice",
+      "points": [
+        [
+          440,
+          2623
+        ],
+        [
+          440,
+          2571
+        ]
+      ]
+    },
+    {
+      "id": "m4_choice__resin",
+      "source": "m4_choice",
+      "target": "m4_resin",
+      "points": [
+        [
+          440,
+          2517
+        ],
+        [
+          440,
+          2465
+        ]
+      ]
+    },
+    {
+      "id": "m4_before__post",
+      "source": "m4_before",
+      "target": "m4_post",
+      "points": [
+        [
+          338,
+          2968
+        ],
+        [
+          194,
+          2968
+        ],
+        [
+          194,
+          2756
+        ],
+        [
+          415,
+          2756
+        ]
+      ]
+    },
+    {
+      "id": "m4_same__choice",
+      "source": "m4_same",
+      "target": "m4_choice",
+      "points": [
+        [
+          594,
+          2544
+        ],
+        [
+          510,
+          2544
+        ]
+      ]
+    },
+    {
+      "id": "m4_t0__t1",
+      "source": "m4_t0",
+      "target": "m4_t1",
+      "points": [
+        [
+          1105,
+          2941
+        ],
+        [
+          1105,
+          2889
+        ]
+      ]
+    },
+    {
+      "id": "m4_t1__t2",
+      "source": "m4_t1",
+      "target": "m4_t2",
+      "points": [
+        [
+          1105,
+          2835
+        ],
+        [
+          1105,
+          2783
+        ]
+      ]
+    },
+    {
+      "id": "m4_t2__t3",
+      "source": "m4_t2",
+      "target": "m4_t3",
+      "points": [
+        [
+          1105,
+          2729
+        ],
+        [
+          1105,
+          2677
+        ]
+      ]
+    },
+    {
+      "id": "m4_t3__t4",
+      "source": "m4_t3",
+      "target": "m4_t4",
+      "points": [
+        [
+          1105,
+          2623
+        ],
+        [
+          1105,
+          2571
+        ]
+      ]
+    },
+    {
+      "id": "m4_t4__t5",
+      "source": "m4_t4",
+      "target": "m4_t5",
+      "points": [
+        [
+          1105,
+          2517
+        ],
+        [
+          1105,
+          2465
+        ]
+      ]
+    },
+    {
+      "id": "m4_dispatch__select",
+      "source": "m4_dispatch",
+      "target": "m4_select",
+      "points": [
+        [
+          1440,
+          2835
+        ],
+        [
+          1440,
+          2783
+        ]
+      ]
+    },
+    {
+      "id": "m4_select__prefetch",
+      "source": "m4_select",
+      "target": "m4_prefetch",
+      "points": [
+        [
+          1440,
+          2729
+        ],
+        [
+          1440,
+          2677
+        ]
+      ]
+    },
+    {
+      "id": "m4_prefetch__wait",
+      "source": "m4_prefetch",
+      "target": "m4_wait",
+      "points": [
+        [
+          1440,
+          2623
+        ],
+        [
+          1440,
+          2571
+        ]
+      ]
+    },
+    {
+      "id": "m4_t0__dispatch",
+      "source": "m4_t0",
+      "target": "m4_dispatch",
+      "points": [
+        [
+          1105,
+          2941
+        ],
+        [
+          1105,
+          2915
+        ],
+        [
+          1440,
+          2915
+        ],
+        [
+          1440,
+          2889
+        ]
+      ]
+    },
+    {
+      "id": "m4_wait__t5",
+      "source": "m4_wait",
+      "target": "m4_t5",
+      "points": [
+        [
+          1440,
+          2517
+        ],
+        [
+          1440,
+          2491
+        ],
+        [
+          1105,
+          2491
+        ],
+        [
+          1105,
+          2465
+        ]
+      ]
+    }
+  ],
+  "drawio_sha256": "5014bb35bdb8dc06df6c831657fa7d603d190341236214d00c5cbd4a4421c020"
+}

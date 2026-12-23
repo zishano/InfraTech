@@ -1,0 +1,11 @@
+{
+  "m4": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf",
+  "msa": "https://raw.githubusercontent.com/MiniMax-AI/MSA/3418b9cf6811c501b75efb6a399c42713d65a8f8/docs/MiniMax_Sparse_Attention_v2.pdf",
+  "card": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/d9eb072eccf724f68ad96c53d0a57cd887d4843c/README.md",
+  "tree": "https://api.github.com/repos/MiniMax-AI/MiniMax-M4/git/trees/d9eb072eccf724f68ad96c53d0a57cd887d4843c?recursive=1",
+  "config": "https://huggingface.co/MiniMaxAI/MiniMax-M4/resolve/main/config.json",
+  "model": "https://huggingface.co/MiniMaxAI/MiniMax-M4/resolve/main/modeling_minimax_m4.py",
+  "weights": "https://huggingface.co/MiniMaxAI/MiniMax-M4/resolve/main/model.safetensors.index.json",
+  "hf": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M4",
+  "kernel": "https://api.github.com/repos/MiniMax-AI/MSA/git/trees/6cf16657b22e7bf9fdaf9e8f6dc9b07b09027a6b?recursive=1"
+}

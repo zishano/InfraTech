@@ -7,699 +7,1926 @@
   "edge_label_overlaps": [],
   "edge_labels": [
     {
-      "id": "past_inorm",
+      "id": "m4_pair__patch",
+      "text": "2 × 高 × 宽 × 3",
+      "x": 383,
+      "y": 2801,
+      "width": 114,
+      "height": 19.5
+    },
+    {
+      "id": "m4_patch__flat",
+      "text": "2 × 14 × 14 × 3",
+      "x": 381,
+      "y": 2695,
+      "width": 117,
+      "height": 19.5
+    },
+    {
+      "id": "m4_flat__embed",
+      "text": "1176",
+      "x": 420,
+      "y": 2589,
+      "width": 39,
+      "height": 19.5
+    },
+    {
+      "id": "m4_embed__pack",
+      "text": "dᵥ",
+      "x": 431,
+      "y": 2483,
+      "width": 18,
+      "height": 19.5
+    },
+    {
+      "id": "m4_pack__v",
+      "text": "P × dᵥ",
+      "x": 416,
+      "y": 2377,
+      "width": 48,
+      "height": 19.5
+    },
+    {
+      "id": "m4_v__ln",
+      "text": "P × dᵥ",
+      "x": 416,
+      "y": 2271,
+      "width": 48,
+      "height": 19.5
+    },
+    {
+      "id": "m4_vQ__rotQ",
+      "text": "80 / 头",
+      "x": 195,
+      "y": 2059,
+      "width": 53,
+      "height": 19.5
+    },
+    {
+      "id": "m4_vK__rotK",
+      "text": "80 / 头",
+      "x": 413,
+      "y": 2059,
+      "width": 53,
+      "height": 19.5
+    },
+    {
+      "id": "m4_sim__scope",
+      "text": "每头 P × P",
+      "x": 398,
+      "y": 1847,
+      "width": 83,
+      "height": 19.5
+    },
+    {
+      "id": "m4_vV__av",
+      "text": "80 / 头",
+      "x": 631,
+      "y": 1737,
+      "width": 53,
+      "height": 19.5
+    },
+    {
+      "id": "m4_vo__va",
+      "text": "P × dᵥ",
+      "x": 416,
+      "y": 1422,
+      "width": 48,
+      "height": 19.5
+    },
+    {
+      "id": "m4_fc2__vb",
+      "text": "P × dᵥ",
+      "x": 416,
+      "y": 892,
+      "width": 48,
+      "height": 19.5
+    },
+    {
+      "id": "m4_vb__proj",
+      "text": "P × dᵥ",
+      "x": 416,
+      "y": 788,
+      "width": 48,
+      "height": 19.5
+    },
+    {
+      "id": "m4_proj__group",
+      "text": "P × 7168",
+      "x": 404,
+      "y": 681,
+      "width": 71,
+      "height": 19.5
+    },
+    {
+      "id": "m4_group__concat",
+      "text": "4 × 7168",
+      "x": 405,
+      "y": 575,
+      "width": 69,
+      "height": 19.5
+    },
+    {
+      "id": "m4_concat__merge",
+      "text": "28672",
+      "x": 415,
+      "y": 469,
+      "width": 50,
+      "height": 19.5
+    },
+    {
+      "id": "m4_merge__visual",
+      "text": "P/4 × 7168",
+      "x": 397,
+      "y": 363,
+      "width": 85,
+      "height": 19.5
+    },
+    {
+      "id": "m4_av__vo",
+      "text": "80 / 头",
+      "x": 413,
+      "y": 1530,
+      "width": 53,
+      "height": 19.5
+    },
+    {
+      "id": "m4_tok__state",
       "text": "H",
-      "x": 278,
-      "y": 1229,
-      "width": 14,
-      "height": 17
+      "x": 1262,
+      "y": 1847,
+      "width": 15,
+      "height": 19.5
     },
     {
-      "id": "ik_pool",
-      "text": "T × 128",
-      "x": 391,
-      "y": 952,
-      "width": 57,
-      "height": 17
-    },
-    {
-      "id": "iq_dot",
-      "text": "16 × 128",
-      "x": 117,
-      "y": 869,
-      "width": 65,
-      "height": 17
-    },
-    {
-      "id": "pool_dot",
-      "text": "每块 4 × 128",
-      "x": 373,
-      "y": 794,
-      "width": 93,
-      "height": 18
-    },
-    {
-      "id": "x_norm",
+      "id": "m4_state__norm",
       "text": "H",
-      "x": 868,
-      "y": 1229,
-      "width": 14,
-      "height": 17
+      "x": 1262,
+      "y": 1741,
+      "width": 15,
+      "height": 19.5
     },
     {
-      "id": "c_cache",
-      "text": "T × 256",
-      "x": 691,
-      "y": 944,
-      "width": 57,
-      "height": 17
+      "id": "m4_norm__main",
+      "text": "H",
+      "x": 1262,
+      "y": 1635,
+      "width": 15,
+      "height": 19.5
     },
     {
-      "id": "top_gather",
-      "text": "块编号",
-      "x": 500,
-      "y": 479,
-      "width": 51,
-      "height": 18
+      "id": "m4_main__attn",
+      "text": "Q 128 × 256  /  KV 256",
+      "x": 1187,
+      "y": 1529,
+      "width": 166,
+      "height": 19.5
     },
     {
-      "id": "gather_soft",
-      "text": "K / V",
-      "x": 701,
-      "y": 417,
-      "width": 38,
-      "height": 17
-    },
-    {
-      "id": "q_soft",
-      "text": "128 × 256",
-      "x": 993,
-      "y": 683,
-      "width": 74,
-      "height": 17
-    },
-    {
-      "id": "soft_out",
+      "id": "m4_attn__cat",
       "text": "128 × 192",
-      "x": 838,
-      "y": 298,
-      "width": 74,
-      "height": 17
+      "x": 1230,
+      "y": 1423,
+      "width": 79,
+      "height": 19.5
     },
     {
-      "id": "out_add",
+      "id": "m4_cat__projout",
+      "text": "24576",
+      "x": 1245,
+      "y": 1317,
+      "width": 50,
+      "height": 19.5
+    },
+    {
+      "id": "m4_projout__add1",
       "text": "H",
-      "x": 1089,
-      "y": 243,
-      "width": 14,
-      "height": 17
+      "x": 1262,
+      "y": 1210,
+      "width": 15,
+      "height": 19.5
     },
     {
-      "id": "add_res",
-      "text": "R",
-      "x": 1243,
-      "y": 802,
-      "width": 14,
-      "height": 17
-    },
-    {
-      "id": "res_ffnorm",
+      "id": "m4_add1__ff",
       "text": "H",
-      "x": 1483,
-      "y": 1224,
-      "width": 14,
-      "height": 17
+      "x": 1262,
+      "y": 1106,
+      "width": 15,
+      "height": 19.5
     },
     {
-      "id": "route_choose",
-      "text": "384 个分数",
-      "x": 1389,
-      "y": 942,
-      "width": 82,
-      "height": 18
+      "id": "m4_choose__add2",
+      "text": "H",
+      "x": 1262,
+      "y": 786,
+      "width": 15,
+      "height": 19.5
     },
     {
-      "id": "choose_run",
-      "text": "专家编号",
-      "x": 1396,
-      "y": 762,
-      "width": 67,
-      "height": 18
+      "id": "m4_add2__next",
+      "text": "H",
+      "x": 1262,
+      "y": 682,
+      "width": 15,
+      "height": 19.5
     },
     {
-      "id": "run_sum",
-      "text": "每专家 7168",
-      "x": 1384,
-      "y": 585,
-      "width": 91,
-      "height": 18
+      "id": "m4_next__head",
+      "text": "第 68 层后 · H",
+      "x": 1215,
+      "y": 556,
+      "width": 109,
+      "height": 19.5
+    },
+    {
+      "id": "m4_head__logits",
+      "text": "B × S × 词表大小",
+      "x": 1204,
+      "y": 421,
+      "width": 132,
+      "height": 19.399993896484375
+    },
+    {
+      "id": "m4_gate__act",
+      "text": "Nₑ × 5120",
+      "x": 1058,
+      "y": 2907,
+      "width": 78,
+      "height": 19.5
+    },
+    {
+      "id": "m4_up__product",
+      "text": "Nₑ × 5120",
+      "x": 1404,
+      "y": 2766,
+      "width": 78,
+      "height": 19.5
+    },
+    {
+      "id": "m4_down__eo",
+      "text": "Nₑ × 7168",
+      "x": 1231,
+      "y": 2589,
+      "width": 78,
+      "height": 19.5
+    },
+    {
+      "id": "m4_eo__scatter",
+      "text": "Nₑ × 7168",
+      "x": 1231,
+      "y": 2483,
+      "width": 78,
+      "height": 19.5
+    },
+    {
+      "id": "m4_product__down",
+      "text": "Nₑ × 5120",
+      "x": 1231,
+      "y": 2696,
+      "width": 78,
+      "height": 19.5
+    },
+    {
+      "id": "m4_f__route",
+      "text": "H",
+      "x": 2092,
+      "y": 3013,
+      "width": 15,
+      "height": 19.5
+    },
+    {
+      "id": "m4_route__sig",
+      "text": "384 logits",
+      "x": 2062,
+      "y": 2907,
+      "width": 75,
+      "height": 19.5
+    },
+    {
+      "id": "m4_sig__s",
+      "text": "384",
+      "x": 2084,
+      "y": 2801,
+      "width": 31,
+      "height": 19.5
+    },
+    {
+      "id": "m4_text__bias",
+      "text": "384",
+      "x": 1919,
+      "y": 2589,
+      "width": 31,
+      "height": 19.5
+    },
+    {
+      "id": "m4_bias__tk",
+      "text": "s + b",
+      "x": 1915,
+      "y": 2483,
+      "width": 40,
+      "height": 19.5
+    },
+    {
+      "id": "m4_tk__list",
+      "text": "4",
+      "x": 1929,
+      "y": 2377,
+      "width": 12,
+      "height": 19.5
+    },
+    {
+      "id": "m4_image__block",
+      "text": "L × 384",
+      "x": 2235,
+      "y": 2589,
+      "width": 59,
+      "height": 19.5
+    },
+    {
+      "id": "m4_block__ec",
+      "text": "384 × L",
+      "x": 2235,
+      "y": 2483,
+      "width": 60,
+      "height": 19.5
+    },
+    {
+      "id": "m4_ec__rev",
+      "text": "384 × c",
+      "x": 2235,
+      "y": 2377,
+      "width": 59,
+      "height": 19.5
+    },
+    {
+      "id": "m4_scale__g",
+      "text": "未选项为 0",
+      "x": 2057,
+      "y": 1847,
+      "width": 85,
+      "height": 19.5
+    },
+    {
+      "id": "m4_selected__experts",
+      "text": "Nₑ × 7168",
+      "x": 2224,
+      "y": 1529,
+      "width": 78,
+      "height": 19.5
+    },
+    {
+      "id": "m4_experts__out",
+      "text": "Nₑ × 7168",
+      "x": 2224,
+      "y": 1423,
+      "width": 78,
+      "height": 19.5
+    },
+    {
+      "id": "m4_weighted__reduce",
+      "text": "g × Eₑ",
+      "x": 2075,
+      "y": 1212,
+      "width": 49,
+      "height": 19.5
+    },
+    {
+      "id": "m4_reduce__plus",
+      "text": "H",
+      "x": 2092,
+      "y": 1104,
+      "width": 15,
+      "height": 19.5
+    },
+    {
+      "id": "m4_plus__y",
+      "text": "H",
+      "x": 2092,
+      "y": 1000,
+      "width": 15,
+      "height": 19.5
     }
   ],
   "routes": [
     {
-      "id": "past_inorm",
-      "source": "past",
-      "target": "inorm",
+      "id": "m4_pixels__resize",
+      "source": "m4_pixels",
+      "target": "m4_resize",
       "points": [
         [
-          285,
-          1270
+          440,
+          3047
         ],
         [
-          285,
-          1200
+          440,
+          2995
         ]
       ]
     },
     {
-      "id": "inorm_iq",
-      "source": "inorm",
-      "target": "iq",
+      "id": "m4_resize__pair",
+      "source": "m4_resize",
+      "target": "m4_pair",
       "points": [
         [
-          285,
-          1140
+          440,
+          2941
         ],
         [
-          285,
-          1110
-        ],
-        [
-          150,
-          1110
-        ],
-        [
-          150,
-          1070
+          440,
+          2889
         ]
       ]
     },
     {
-      "id": "inorm_ik",
-      "source": "inorm",
-      "target": "ik",
+      "id": "m4_pair__patch",
+      "source": "m4_pair",
+      "target": "m4_patch",
       "points": [
         [
-          285,
-          1140
+          440,
+          2835
         ],
         [
-          285,
-          1110
-        ],
-        [
-          420,
-          1110
-        ],
-        [
-          420,
-          1070
+          440,
+          2783
         ]
       ]
     },
     {
-      "id": "ik_pool",
-      "source": "ik",
-      "target": "pool",
+      "id": "m4_patch__flat",
+      "source": "m4_patch",
+      "target": "m4_flat",
       "points": [
         [
-          420,
-          990
+          440,
+          2729
         ],
         [
-          420,
-          926
+          440,
+          2677
         ]
       ]
     },
     {
-      "id": "iq_dot",
-      "source": "iq",
-      "target": "dot",
+      "id": "m4_flat__embed",
+      "source": "m4_flat",
+      "target": "m4_embed",
       "points": [
         [
-          150,
-          990
+          440,
+          2623
         ],
         [
-          150.00000000000003,
-          760
+          440,
+          2571
         ]
       ]
     },
     {
-      "id": "pool_dot",
-      "source": "pool",
-      "target": "dot",
+      "id": "m4_embed__pack",
+      "source": "m4_embed",
+      "target": "m4_pack",
       "points": [
         [
-          420,
-          842
+          440,
+          2517
         ],
         [
-          420,
-          760
+          440,
+          2465
         ]
       ]
     },
     {
-      "id": "dot_max",
-      "source": "dot",
-      "target": "max",
+      "id": "m4_pack__v",
+      "source": "m4_pack",
+      "target": "m4_v",
       "points": [
         [
-          285,
-          700
+          440,
+          2411
         ],
         [
-          285,
-          638
+          440,
+          2359
         ]
       ]
     },
     {
-      "id": "max_top",
-      "source": "max",
-      "target": "top",
+      "id": "m4_v__ln",
+      "source": "m4_v",
+      "target": "m4_ln",
       "points": [
         [
-          285,
-          578
+          440,
+          2305
         ],
         [
-          285,
-          516
+          440,
+          2253
         ]
       ]
     },
     {
-      "id": "x_norm",
-      "source": "x",
-      "target": "norm",
+      "id": "m4_ln__vQ",
+      "source": "m4_ln",
+      "target": "m4_vQ",
       "points": [
         [
-          875,
-          1270
+          440,
+          2199
         ],
         [
-          875,
-          1200
+          440,
+          2173
+        ],
+        [
+          222,
+          2173
+        ],
+        [
+          222,
+          2147
         ]
       ]
     },
     {
-      "id": "norm_q",
-      "source": "norm",
-      "target": "q",
+      "id": "m4_vQ__rotQ",
+      "source": "m4_vQ",
+      "target": "m4_rotQ",
       "points": [
         [
-          875,
-          1140
+          222,
+          2093
         ],
         [
-          875,
-          1110
-        ],
-        [
-          1030,
-          1110
-        ],
-        [
-          1030,
-          1072
+          222,
+          2041
         ]
       ]
     },
     {
-      "id": "norm_c",
-      "source": "norm",
-      "target": "c",
+      "id": "m4_ln__vK",
+      "source": "m4_ln",
+      "target": "m4_vK",
       "points": [
         [
-          875,
-          1140
+          440,
+          2199
         ],
         [
-          875,
-          1110
-        ],
-        [
-          720,
-          1110
-        ],
-        [
-          720,
-          1072
+          440,
+          2147
         ]
       ]
     },
     {
-      "id": "c_cache",
-      "source": "c",
-      "target": "cache",
+      "id": "m4_vK__rotK",
+      "source": "m4_vK",
+      "target": "m4_rotK",
       "points": [
         [
-          720,
-          988
+          440,
+          2093
         ],
         [
-          720,
-          912
+          440,
+          2041
         ]
       ]
     },
     {
-      "id": "cache_gather",
-      "source": "cache",
-      "target": "gather",
+      "id": "m4_ln__vV",
+      "source": "m4_ln",
+      "target": "m4_vV",
       "points": [
         [
-          720,
-          852
+          440,
+          2199
         ],
         [
-          720,
-          516
+          440,
+          2173
+        ],
+        [
+          658,
+          2173
+        ],
+        [
+          658,
+          2147
         ]
       ]
     },
     {
-      "id": "top_gather",
-      "source": "top",
-      "target": "gather",
+      "id": "m4_rotK__sim",
+      "source": "m4_rotK",
+      "target": "m4_sim",
       "points": [
         [
-          455,
-          486
+          440,
+          1987
         ],
         [
-          597.5,
-          486
+          440,
+          1935
         ]
       ]
     },
     {
-      "id": "gather_soft",
-      "source": "gather",
-      "target": "soft",
+      "id": "m4_rotQ__sim",
+      "source": "m4_rotQ",
+      "target": "m4_sim",
       "points": [
         [
-          720,
-          456
+          222,
+          1987
         ],
         [
-          720,
-          390
+          222,
+          1908
+        ],
+        [
+          335,
+          1908
         ]
       ]
     },
     {
-      "id": "q_soft",
-      "source": "q",
-      "target": "soft",
+      "id": "m4_sim__scope",
+      "source": "m4_sim",
+      "target": "m4_scope",
       "points": [
         [
-          1030,
-          988
+          440,
+          1881
         ],
         [
-          1030,
-          390
+          440,
+          1829
         ]
       ]
     },
     {
-      "id": "soft_out",
-      "source": "soft",
-      "target": "out",
+      "id": "m4_scope__vs",
+      "source": "m4_scope",
+      "target": "m4_vs",
       "points": [
         [
-          875,
-          330
+          440,
+          1775
         ],
         [
-          875,
-          279
+          440,
+          1723
         ]
       ]
     },
     {
-      "id": "out_add",
-      "source": "out",
-      "target": "add",
+      "id": "m4_vs__av",
+      "source": "m4_vs",
+      "target": "m4_av",
       "points": [
         [
-          1016,
-          249
+          440,
+          1669
         ],
         [
-          1176,
-          249
+          440,
+          1615
         ]
       ]
     },
     {
-      "id": "x_add",
-      "source": "x",
-      "target": "add",
+      "id": "m4_vV__av",
+      "source": "m4_vV",
+      "target": "m4_av",
       "points": [
         [
-          1005,
-          1300
+          658,
+          2093
         ],
         [
-          1205,
-          1300
+          658,
+          1590
         ],
         [
-          1205,
-          279
+          465,
+          1590
         ]
       ]
     },
     {
-      "id": "add_res",
-      "source": "add",
-      "target": "res",
+      "id": "m4_vo__va",
+      "source": "m4_vo",
+      "target": "m4_va",
       "points": [
         [
-          1234,
-          249
+          440,
+          1457
         ],
         [
-          1250,
-          249
-        ],
-        [
-          1250,
-          1300
-        ],
-        [
-          1332.5,
-          1300
+          440,
+          1403
         ]
       ]
     },
     {
-      "id": "res_ffnorm",
-      "source": "res",
-      "target": "ffnorm",
+      "id": "m4_va__vl",
+      "source": "m4_va",
+      "target": "m4_vl",
       "points": [
         [
-          1490,
-          1270
+          440,
+          1353
         ],
         [
-          1490,
-          1190
+          440,
+          1299
         ]
       ]
     },
     {
-      "id": "ffnorm_route",
-      "source": "ffnorm",
-      "target": "route",
+      "id": "m4_vl__fc1",
+      "source": "m4_vl",
+      "target": "m4_fc1",
       "points": [
         [
-          1490,
-          1130
+          440,
+          1245
         ],
         [
-          1490,
-          1094
-        ],
-        [
-          1430,
-          1094
-        ],
-        [
-          1430,
-          1050
+          440,
+          1193
         ]
       ]
     },
     {
-      "id": "route_choose",
-      "source": "route",
-      "target": "choose",
+      "id": "m4_fc1__gelu",
+      "source": "m4_fc1",
+      "target": "m4_gelu",
       "points": [
         [
-          1430,
-          990
+          440,
+          1139
         ],
         [
-          1430,
-          908
+          440,
+          1087
         ]
       ]
     },
     {
-      "id": "choose_run",
-      "source": "choose",
-      "target": "run",
+      "id": "m4_gelu__fc2",
+      "source": "m4_gelu",
+      "target": "m4_fc2",
       "points": [
         [
-          1430,
-          812
+          440,
+          1033
         ],
         [
-          1430,
-          726
+          440,
+          981
         ]
       ]
     },
     {
-      "id": "run_sum",
-      "source": "run",
-      "target": "sum",
+      "id": "m4_fc2__vb",
+      "source": "m4_fc2",
+      "target": "m4_vb",
       "points": [
         [
-          1430,
-          644
+          440,
+          927
         ],
         [
-          1430,
-          540
+          440,
+          873
         ]
       ]
     },
     {
-      "id": "ffnorm_shared",
-      "source": "ffnorm",
-      "target": "shared",
+      "id": "m4_vb__proj",
+      "source": "m4_vb",
+      "target": "m4_proj",
       "points": [
         [
-          1605,
-          1160
+          440,
+          823
         ],
         [
-          1680,
-          1160
-        ],
-        [
-          1680,
-          726
+          440,
+          769
         ]
       ]
     },
     {
-      "id": "ffnorm_run",
-      "source": "ffnorm",
-      "target": "run",
+      "id": "m4_proj__group",
+      "source": "m4_proj",
+      "target": "m4_group",
       "points": [
         [
-          1375,
-          1160
+          440,
+          715
         ],
         [
-          1265,
-          1160
-        ],
-        [
-          1265,
-          685
-        ],
-        [
-          1302.5,
-          685
+          440,
+          663
         ]
       ]
     },
     {
-      "id": "choose_sum",
-      "source": "choose",
-      "target": "sum",
+      "id": "m4_group__concat",
+      "source": "m4_group",
+      "target": "m4_concat",
       "points": [
         [
-          1585,
-          860
+          440,
+          609
         ],
         [
-          1595,
-          860
-        ],
-        [
-          1595,
-          510
-        ],
-        [
-          1558,
-          510
+          440,
+          557
         ]
       ]
     },
     {
-      "id": "sum_combine",
-      "source": "sum",
-      "target": "combine",
+      "id": "m4_concat__merge",
+      "source": "m4_concat",
+      "target": "m4_merge",
       "points": [
         [
-          1430,
-          480
+          440,
+          503
         ],
         [
-          1430,
-          395
+          440,
+          451
         ]
       ]
     },
     {
-      "id": "shared_combine",
-      "source": "shared",
-      "target": "combine",
+      "id": "m4_merge__visual",
+      "source": "m4_merge",
+      "target": "m4_visual",
       "points": [
         [
-          1680,
-          644
+          440,
+          397
         ],
         [
-          1680,
-          365
-        ],
-        [
-          1459,
-          365
+          440,
+          345
         ]
       ]
     },
     {
-      "id": "combine_last",
-      "source": "combine",
-      "target": "last",
+      "id": "m4_av__vo",
+      "source": "m4_av",
+      "target": "m4_vo",
       "points": [
         [
-          1430,
-          335
+          440,
+          1565
         ],
         [
-          1430,
-          266
+          440,
+          1511
         ]
       ]
     },
     {
-      "id": "res_last",
-      "source": "res",
-      "target": "last",
+      "id": "m4_v__va",
+      "source": "m4_v",
+      "target": "m4_va",
       "points": [
         [
-          1647.5,
-          1300
+          360,
+          2332
         ],
         [
-          1775,
-          1300
+          97,
+          2332
         ],
         [
-          1775,
-          236
+          97,
+          1378
         ],
         [
-          1459,
-          236
+          415,
+          1378
+        ]
+      ]
+    },
+    {
+      "id": "m4_va__vb",
+      "source": "m4_va",
+      "target": "m4_vb",
+      "points": [
+        [
+          465,
+          1378
+        ],
+        [
+          744,
+          1378
+        ],
+        [
+          744,
+          848
+        ],
+        [
+          465,
+          848
+        ]
+      ]
+    },
+    {
+      "id": "m4_tok__state",
+      "source": "m4_tok",
+      "target": "m4_state",
+      "points": [
+        [
+          1270,
+          1881
+        ],
+        [
+          1270,
+          1829
+        ]
+      ]
+    },
+    {
+      "id": "m4_state__norm",
+      "source": "m4_state",
+      "target": "m4_norm",
+      "points": [
+        [
+          1270,
+          1775
+        ],
+        [
+          1270,
+          1723
+        ]
+      ]
+    },
+    {
+      "id": "m4_norm__main",
+      "source": "m4_norm",
+      "target": "m4_main",
+      "points": [
+        [
+          1270,
+          1669
+        ],
+        [
+          1270,
+          1617
+        ]
+      ]
+    },
+    {
+      "id": "m4_main__attn",
+      "source": "m4_main",
+      "target": "m4_attn",
+      "points": [
+        [
+          1270,
+          1563
+        ],
+        [
+          1270,
+          1511
+        ]
+      ]
+    },
+    {
+      "id": "m4_attn__cat",
+      "source": "m4_attn",
+      "target": "m4_cat",
+      "points": [
+        [
+          1270,
+          1457
+        ],
+        [
+          1270,
+          1405
+        ]
+      ]
+    },
+    {
+      "id": "m4_cat__projout",
+      "source": "m4_cat",
+      "target": "m4_projout",
+      "points": [
+        [
+          1270,
+          1351
+        ],
+        [
+          1270,
+          1299
+        ]
+      ]
+    },
+    {
+      "id": "m4_projout__add1",
+      "source": "m4_projout",
+      "target": "m4_add1",
+      "points": [
+        [
+          1270,
+          1245
+        ],
+        [
+          1270,
+          1191
+        ]
+      ]
+    },
+    {
+      "id": "m4_add1__ff",
+      "source": "m4_add1",
+      "target": "m4_ff",
+      "points": [
+        [
+          1270,
+          1141
+        ],
+        [
+          1270,
+          1087
+        ]
+      ]
+    },
+    {
+      "id": "m4_ff__d",
+      "source": "m4_ff",
+      "target": "m4_d",
+      "points": [
+        [
+          1270,
+          1033
+        ],
+        [
+          1270,
+          1007
+        ],
+        [
+          1108,
+          1007
+        ],
+        [
+          1108,
+          981
+        ]
+      ]
+    },
+    {
+      "id": "m4_ff__m",
+      "source": "m4_ff",
+      "target": "m4_m",
+      "points": [
+        [
+          1270,
+          1033
+        ],
+        [
+          1270,
+          1007
+        ],
+        [
+          1432,
+          1007
+        ],
+        [
+          1432,
+          981
+        ]
+      ]
+    },
+    {
+      "id": "m4_d__choose",
+      "source": "m4_d",
+      "target": "m4_choose",
+      "points": [
+        [
+          1108,
+          927
+        ],
+        [
+          1108,
+          901
+        ],
+        [
+          1270,
+          901
+        ],
+        [
+          1270,
+          875
+        ]
+      ]
+    },
+    {
+      "id": "m4_m__choose",
+      "source": "m4_m",
+      "target": "m4_choose",
+      "points": [
+        [
+          1432,
+          927
+        ],
+        [
+          1432,
+          901
+        ],
+        [
+          1270,
+          901
+        ],
+        [
+          1270,
+          875
+        ]
+      ]
+    },
+    {
+      "id": "m4_choose__add2",
+      "source": "m4_choose",
+      "target": "m4_add2",
+      "points": [
+        [
+          1270,
+          821
+        ],
+        [
+          1270,
+          767
+        ]
+      ]
+    },
+    {
+      "id": "m4_add2__next",
+      "source": "m4_add2",
+      "target": "m4_next",
+      "points": [
+        [
+          1270,
+          717
+        ],
+        [
+          1270,
+          663
+        ]
+      ]
+    },
+    {
+      "id": "m4_state__add1",
+      "source": "m4_state",
+      "target": "m4_add1",
+      "points": [
+        [
+          1161.5,
+          1802
+        ],
+        [
+          928,
+          1802
+        ],
+        [
+          928,
+          1166
+        ],
+        [
+          1245,
+          1166
+        ]
+      ]
+    },
+    {
+      "id": "m4_add1__add2",
+      "source": "m4_add1",
+      "target": "m4_add2",
+      "points": [
+        [
+          1295,
+          1166
+        ],
+        [
+          1615,
+          1166
+        ],
+        [
+          1615,
+          742
+        ],
+        [
+          1295,
+          742
+        ]
+      ]
+    },
+    {
+      "id": "m4_next__head",
+      "source": "m4_next",
+      "target": "m4_head",
+      "points": [
+        [
+          1270,
+          609
+        ],
+        [
+          1270,
+          519.9
+        ]
+      ]
+    },
+    {
+      "id": "m4_head__logits",
+      "source": "m4_head",
+      "target": "m4_logits",
+      "points": [
+        [
+          1270,
+          465.9
+        ],
+        [
+          1270,
+          392.7
+        ]
+      ]
+    },
+    {
+      "id": "m4_ctrl__attn",
+      "source": "m4_ctrl",
+      "target": "m4_attn",
+      "points": [
+        [
+          1518,
+          1484
+        ],
+        [
+          1462,
+          1484
+        ]
+      ]
+    },
+    {
+      "id": "m4_dispatch__gate",
+      "source": "m4_dispatch",
+      "target": "m4_gate",
+      "points": [
+        [
+          1270,
+          3047
+        ],
+        [
+          1270,
+          3021
+        ],
+        [
+          1097,
+          3021
+        ],
+        [
+          1097,
+          2995
+        ]
+      ]
+    },
+    {
+      "id": "m4_dispatch__up",
+      "source": "m4_dispatch",
+      "target": "m4_up",
+      "points": [
+        [
+          1270,
+          3047
+        ],
+        [
+          1270,
+          3021
+        ],
+        [
+          1443,
+          3021
+        ],
+        [
+          1443,
+          2995
+        ]
+      ]
+    },
+    {
+      "id": "m4_gate__act",
+      "source": "m4_gate",
+      "target": "m4_act",
+      "points": [
+        [
+          1097,
+          2941
+        ],
+        [
+          1097,
+          2889
+        ]
+      ]
+    },
+    {
+      "id": "m4_act__product",
+      "source": "m4_act",
+      "target": "m4_product",
+      "points": [
+        [
+          1097,
+          2835
+        ],
+        [
+          1097,
+          2756
+        ],
+        [
+          1245,
+          2756
+        ]
+      ]
+    },
+    {
+      "id": "m4_up__product",
+      "source": "m4_up",
+      "target": "m4_product",
+      "points": [
+        [
+          1443,
+          2941
+        ],
+        [
+          1443,
+          2756
+        ],
+        [
+          1295,
+          2756
+        ]
+      ]
+    },
+    {
+      "id": "m4_down__eo",
+      "source": "m4_down",
+      "target": "m4_eo",
+      "points": [
+        [
+          1270,
+          2623
+        ],
+        [
+          1270,
+          2571
+        ]
+      ]
+    },
+    {
+      "id": "m4_eo__scatter",
+      "source": "m4_eo",
+      "target": "m4_scatter",
+      "points": [
+        [
+          1270,
+          2517
+        ],
+        [
+          1270,
+          2465
+        ]
+      ]
+    },
+    {
+      "id": "m4_product__down",
+      "source": "m4_product",
+      "target": "m4_down",
+      "points": [
+        [
+          1270,
+          2731
+        ],
+        [
+          1270,
+          2677
+        ]
+      ]
+    },
+    {
+      "id": "m4_f__route",
+      "source": "m4_f",
+      "target": "m4_route",
+      "points": [
+        [
+          2100,
+          3047
+        ],
+        [
+          2100,
+          2995
+        ]
+      ]
+    },
+    {
+      "id": "m4_route__sig",
+      "source": "m4_route",
+      "target": "m4_sig",
+      "points": [
+        [
+          2100,
+          2941
+        ],
+        [
+          2100,
+          2889
+        ]
+      ]
+    },
+    {
+      "id": "m4_sig__s",
+      "source": "m4_sig",
+      "target": "m4_s",
+      "points": [
+        [
+          2100,
+          2835
+        ],
+        [
+          2100,
+          2783
+        ]
+      ]
+    },
+    {
+      "id": "m4_text__bias",
+      "source": "m4_text",
+      "target": "m4_bias",
+      "points": [
+        [
+          1935,
+          2623
+        ],
+        [
+          1935,
+          2571
+        ]
+      ]
+    },
+    {
+      "id": "m4_bias__tk",
+      "source": "m4_bias",
+      "target": "m4_tk",
+      "points": [
+        [
+          1935,
+          2517
+        ],
+        [
+          1935,
+          2465
+        ]
+      ]
+    },
+    {
+      "id": "m4_tk__list",
+      "source": "m4_tk",
+      "target": "m4_list",
+      "points": [
+        [
+          1935,
+          2411
+        ],
+        [
+          1935,
+          2359
+        ]
+      ]
+    },
+    {
+      "id": "m4_image__block",
+      "source": "m4_image",
+      "target": "m4_block",
+      "points": [
+        [
+          2265,
+          2623
+        ],
+        [
+          2265,
+          2571
+        ]
+      ]
+    },
+    {
+      "id": "m4_block__ec",
+      "source": "m4_block",
+      "target": "m4_ec",
+      "points": [
+        [
+          2265,
+          2517
+        ],
+        [
+          2265,
+          2465
+        ]
+      ]
+    },
+    {
+      "id": "m4_ec__rev",
+      "source": "m4_ec",
+      "target": "m4_rev",
+      "points": [
+        [
+          2265,
+          2411
+        ],
+        [
+          2265,
+          2359
+        ]
+      ]
+    },
+    {
+      "id": "m4_s__text",
+      "source": "m4_s",
+      "target": "m4_text",
+      "points": [
+        [
+          2100,
+          2729
+        ],
+        [
+          2100,
+          2703
+        ],
+        [
+          1935,
+          2703
+        ],
+        [
+          1935,
+          2677
+        ]
+      ]
+    },
+    {
+      "id": "m4_s__image",
+      "source": "m4_s",
+      "target": "m4_image",
+      "points": [
+        [
+          2100,
+          2729
+        ],
+        [
+          2100,
+          2703
+        ],
+        [
+          2265,
+          2703
+        ],
+        [
+          2265,
+          2677
+        ]
+      ]
+    },
+    {
+      "id": "m4_list__pairs",
+      "source": "m4_list",
+      "target": "m4_pairs",
+      "points": [
+        [
+          1935,
+          2305
+        ],
+        [
+          1935,
+          2279
+        ],
+        [
+          2100,
+          2279
+        ],
+        [
+          2100,
+          2253
+        ]
+      ]
+    },
+    {
+      "id": "m4_rev__pairs",
+      "source": "m4_rev",
+      "target": "m4_pairs",
+      "points": [
+        [
+          2265,
+          2305
+        ],
+        [
+          2265,
+          2279
+        ],
+        [
+          2100,
+          2279
+        ],
+        [
+          2100,
+          2253
+        ]
+      ]
+    },
+    {
+      "id": "m4_raw__renorm",
+      "source": "m4_raw",
+      "target": "m4_renorm",
+      "points": [
+        [
+          2100,
+          2093
+        ],
+        [
+          2100,
+          2041
+        ]
+      ]
+    },
+    {
+      "id": "m4_renorm__scale",
+      "source": "m4_renorm",
+      "target": "m4_scale",
+      "points": [
+        [
+          2100,
+          1987
+        ],
+        [
+          2100,
+          1935
+        ]
+      ]
+    },
+    {
+      "id": "m4_scale__g",
+      "source": "m4_scale",
+      "target": "m4_g",
+      "points": [
+        [
+          2100,
+          1881
+        ],
+        [
+          2100,
+          1829
+        ]
+      ]
+    },
+    {
+      "id": "m4_pairs__raw",
+      "source": "m4_pairs",
+      "target": "m4_raw",
+      "points": [
+        [
+          2100,
+          2199
+        ],
+        [
+          2100,
+          2147
+        ]
+      ]
+    },
+    {
+      "id": "m4_s__raw",
+      "source": "m4_s",
+      "target": "m4_raw",
+      "points": [
+        [
+          1985.5,
+          2756
+        ],
+        [
+          1785,
+          2756
+        ],
+        [
+          1785,
+          2120
+        ],
+        [
+          2017.5,
+          2120
+        ]
+      ]
+    },
+    {
+      "id": "m4_pairs__selected",
+      "source": "m4_pairs",
+      "target": "m4_selected",
+      "points": [
+        [
+          2247,
+          2226
+        ],
+        [
+          2410,
+          2226
+        ],
+        [
+          2410,
+          1590
+        ],
+        [
+          2384,
+          1590
+        ]
+      ]
+    },
+    {
+      "id": "m4_f__selected",
+      "source": "m4_f",
+      "target": "m4_selected",
+      "points": [
+        [
+          2182.5,
+          3074
+        ],
+        [
+          2484,
+          3074
+        ],
+        [
+          2484,
+          1680.1
+        ],
+        [
+          2263,
+          1680.1
+        ],
+        [
+          2263,
+          1617
+        ]
+      ]
+    },
+    {
+      "id": "m4_selected__experts",
+      "source": "m4_selected",
+      "target": "m4_experts",
+      "points": [
+        [
+          2263,
+          1563
+        ],
+        [
+          2263,
+          1511
+        ]
+      ]
+    },
+    {
+      "id": "m4_experts__out",
+      "source": "m4_experts",
+      "target": "m4_out",
+      "points": [
+        [
+          2263,
+          1457
+        ],
+        [
+          2263,
+          1405
+        ]
+      ]
+    },
+    {
+      "id": "m4_out__weighted",
+      "source": "m4_out",
+      "target": "m4_weighted",
+      "points": [
+        [
+          2263,
+          1351
+        ],
+        [
+          2263,
+          1272
+        ],
+        [
+          2125,
+          1272
+        ]
+      ]
+    },
+    {
+      "id": "m4_g__weighted",
+      "source": "m4_g",
+      "target": "m4_weighted",
+      "points": [
+        [
+          2100,
+          1775
+        ],
+        [
+          2100,
+          1297
+        ]
+      ]
+    },
+    {
+      "id": "m4_weighted__reduce",
+      "source": "m4_weighted",
+      "target": "m4_reduce",
+      "points": [
+        [
+          2100,
+          1247
+        ],
+        [
+          2100,
+          1193
+        ]
+      ]
+    },
+    {
+      "id": "m4_f__share",
+      "source": "m4_f",
+      "target": "m4_share",
+      "points": [
+        [
+          2017.5,
+          3074
+        ],
+        [
+          1716,
+          3074
+        ],
+        [
+          1716,
+          1060
+        ],
+        [
+          1800.5,
+          1060
+        ]
+      ]
+    },
+    {
+      "id": "m4_share__plus",
+      "source": "m4_share",
+      "target": "m4_plus",
+      "points": [
+        [
+          1991.5,
+          1060
+        ],
+        [
+          2075,
+          1060
+        ]
+      ]
+    },
+    {
+      "id": "m4_reduce__plus",
+      "source": "m4_reduce",
+      "target": "m4_plus",
+      "points": [
+        [
+          2100,
+          1139
+        ],
+        [
+          2100,
+          1085
+        ]
+      ]
+    },
+    {
+      "id": "m4_plus__y",
+      "source": "m4_plus",
+      "target": "m4_y",
+      "points": [
+        [
+          2100,
+          1035
+        ],
+        [
+          2100,
+          981
         ]
       ]
     }
   ],
-  "drawio_sha256": "88de5560ee4987dd658674cc67aa82291c73ef2128dfea9c1dfe2a6754a4d8e2"
+  "drawio_sha256": "e42c7fd47341fc08a8f7055ad8d9a6b06ab3e8c860997260f205d26edfa30f5e"
 }

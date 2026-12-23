@@ -1,41 +1,50 @@
-# MiniMax-M4 模型架构
+# MiniMax-M4 架构图
 
-MiniMax-M4 是原生多模态混合专家模型，总参数量 2.74T，每个 token 激活约 66B 参数，上下文窗口为 1M tokens。
+MiniMax-M4 将文本和视觉向量交错送入 68 层解码器。**第 3 层开始提前索引，第 5 层开始使用 MoE**，全部注意力层都采用 MSA2。官方报告给出 **2.74T 总参数、每 token 激活 66B、1M 上下文**。这是整模声明，未独立清点权重。约 631M 的 ViT 单独描述，不能再加到官方总量上。
 
-## 先看相对 M3 的变化
+| 视图 | 看什么 | 原生源文件 | 图元 / 边 |
+|---|---|---|---|
+| [01 架构总览](minimax_m_4_architecture.png) | 中栏从下往上看 2 + 2 + 64 层，右下看第 5 层如何提前选块 | [draw.io](minimax_m_4_architecture.drawio) | 105 / 90 |
+| [02 算子展开](minimax_m_4_expanded.png) | 左侧 ViT，中间残差和 SwiGLU，右侧双模态路由 | [draw.io](minimax_m_4_expanded.drawio) | 101 / 89 |
+| [03 MSA2 专项](minimax_m_4_msa2.png) | 索引键压缩、跨头选块、共享 KV、精确注意力与预取 | [draw.io](minimax_m_4_msa2.drawio) | 94 / 72 |
 
-| 标记 | M3 的 MSA → M4 的 MSA2 | 影响 |
+## 从 M3 的 MSA 到 M4 的 MSA2
+
+红色编号表示相对前代的变化。专项图右下的绿色旧路径和黄色参数只作对照。字母标出值得复用的技巧。比较依据为 MSA2 论文 §2.1–2.2 与 M4 报告 §2.1。
+
+| 标记 | 计算路径怎么变 | 影响与限制 |
 |---|---|---|
-| 1 | GQA 分组独立选块 → 128 个查询头共用一组块编号与一个 KV 向量 | 官方报告的每 token 每层 KV 缓存降至原来的 1/4。块大小从 128 降至 16。 |
-| 2 | 逐个索引键打分 → 4 个键经可学习 Softmax 池化合成 1 个，再跨头、跨窗口取最大值 | 索引键缓存与打分开销约为原来的 1/4。主分支保留原始 token。 |
-| 3 | 本层开始选块 → 提前两层启动索引 | 可将打分和 KV 预取与前面层的计算重叠。SSD 卸载属于部署选择。 |
+| 新 1 | GQA 各组独立选块 → 128 个查询头读取同一份块编号和单头 KV | 官方报告的每 token 每层主 KV 缓存降至 M3 的 1/4。各头仍有自己的 Q 和注意力分布。 |
+| 参数 | 选 16 块 × 128 个位置 → 选 128 块 × 16 个位置 | 上限同为 2048 个位置，块粒度细化 8 倍。上下文长度、缓存长度与本次读取量是三个口径。 |
+| 新 2 | 逐位置索引 → 每 4 个索引键压成 1 个，再跨窗口和索引头取最大分数 | 索引键存储和打分量约为未池化时的 1/4。该比例和主 KV 的节省不能相乘。 |
+| 新 3 | 等待本层输入 → 读取前两层的注意力残差 | 为选块和预取留出时间，主分支仍按层顺序计算。首两层使用本层输入。 |
 
-双分支沿用 MSA。字母标注值得关注的技巧，不主张它们均为 M4 首创。A 让 V 避开旋转维度，B 让不同模态采用不同的路由方向，C 让图像和视频共用时空分块。
+双分支沿用 MSA。与 [GLM-5.2](../glm_5_2/) 的 IndexShare 对照时，注意 M4 提前读取的是**残差状态**，目标层用自己的参数重新打分。与 [DeepSeek V4.1 Flash](../deepseek_v4_1/flash/) 对照时，先区分索引数据与主分支读出的值。
 
-## 架构总览
+## 01 · 架构总览
 
-[可编辑 draw.io](minimax_m_4_architecture.drawio) · [高清 PNG](minimax_m_4_architecture.png) · [架构设计索引](../architecture_catalog/)
+![MiniMax-M4 总览](minimax_m_4_architecture.png)
 
-![M4 总览与 M3 对照](minimax_m_4_architecture.png)
+## 02 · 算子展开
 
-## 算子展开
+**巧思 C**　文本按带偏置的分数选择专家，混合输出时使用未加偏置的分数。视觉路径对每个连续视觉块单独选择 token。长度为 96 时，按报告式 (10)，每个专家选 ⌈4 × 96 / 384⌉ = 1 个位置，同一个位置可能被多个专家选中。共享专家独立覆盖全部 token。
 
-[可编辑 draw.io](minimax_m_4_expanded.drawio) · [高清 PNG](minimax_m_4_expanded.png)
+视觉输入复制静态图或补齐奇数帧的尾帧，复用两帧分块。ViT 的 80 维头中时间、高、宽各占 26 个旋转维度，余下 2 维直通。合并前每个 patch 已投影至 7168 维，四个相邻向量拼为 28672 维，再映射回 7168 维。
 
-![MSA2 双分支和 MoE 残差路径](minimax_m_4_expanded.png)
+![ViT、语言主干与专家路由](minimax_m_4_expanded.png)
 
-## 读图说明
+## 03 · MSA2 算子专项
 
-- **视觉输入**。图像复制成一对，视频按相邻两帧分组。32 层 ViT 在每个视觉片段内做双向注意力。输出经过投影后，每个 2 × 2 空间窗口合并成一个视觉 token。
-- **解码器**。按图中从 1 开始的层号，第 3 层开始提前索引，第 5 层开始使用 MoE。例如第 5 层的索引器读取第 3 层注意力之后、前馈之前的残差状态，主分支仍读取第 5 层输入。这样可以在中间层计算期间预取所选 KV 块。
-- **MSA2**。索引器每 4 个 token 池化出一个索引键，每 16 个 token 构成一个块。检索预算为 2,048 个 token，折合 128 块。128 个查询头共用选块结果，在选中块内对因果掩码允许的原始 token 做注意力计算。
-- **专家路由**。共享专家处理所有 token。文本 token 从 384 个路由专家中选 4 个。视觉输入则按块处理，每个专家在块内挑选 token，因此单个视觉 token 的路由专家数量可以变化。
+**巧思 A**　K 使用全部 256 维，V 只取未旋转的 192 维。这样省去逆旋转，也避开低精度下先旋转再还原的舍入误差。最终拼接宽度是 128 × 192 = 24576。
 
-## 官方资料
+**巧思 B**　以一个完整的 16-token 块为例，4 个窗口各产生一个池化键。16 个索引查询头与这 4 个键形成 64 个分数，取最大值得到块分数。选择时保留首块和查询局部块，其余按分数补齐。主分支在选中块的原始位置上执行因果 Softmax，跳过未来位置。图中左侧 Softmax 用来池化，右侧 Softmax 用来计算注意力，打分阶段只需点积与最大值归约。
 
-- [MiniMax-M4 技术报告](https://github.com/MiniMax-AI/MiniMax-M4/blob/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf) 第 2 节、图 3–4、第 4.2 节及路由训练说明
-- [MSA2 论文](https://github.com/MiniMax-AI/MSA/blob/3418b9cf6811c501b75efb6a399c42713d65a8f8/docs/MiniMax_Sparse_Attention_v2.pdf) 第 2 节和第 3.3 节
+![MSA2 压缩、选择与读取全路径](minimax_m_4_msa2.png)
 
-参数采用官方报告口径，未独立清点权重或实测推理。图为逻辑计算视图，主干前馈归一化按报告示意，未核验具体部署的融合顺序。运行 `python rebuild.py` 重建两份 XML，再按[绘图规范](../../tools/model_architecture/DRAWING_RULES.md)导出并验证。
+## 来源与核验范围
 
-早期简图留作对照（无改动标记） · [SVG](minimax_m_4_architecture.svg) · [JPG](minimax_m_4_architecture.jpg)
+- [MiniMax-M4 技术报告](https://github.com/MiniMax-AI/MiniMax-M4/blob/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf) 图 3–4，式 (1)–(10)，§4.2 以及 SwiGLU 专家计算量分析。
+- [MSA2 论文](https://github.com/MiniMax-AI/MSA/blob/3418b9cf6811c501b75efb6a399c42713d65a8f8/docs/MiniMax_Sparse_Attention_v2.pdf) 图 1、图 4、§2–3 和式 (14)。
+- [固定来源](sources.json) · [获取结果和 SHA-256](source_inventory.json) · [事实与推导](facts.json) · [逐节点证据](evidence.md) · [审阅记录](architecture_review.md) · [架构索引](../architecture_catalog/)
+
+官方 GitHub 快照仅含报告、说明与配图。Hugging Face 的仓库查询、配置、候选实现路径及权重索引均返回 HTTP 401。以上是报告级逻辑视图。未确认的稠密层中间宽度、共享专家内部实现、末端归一化位置、词表大小及物理缓存布局未作补猜。

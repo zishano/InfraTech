@@ -1,0 +1,55 @@
+[
+  {
+    "id": "m4",
+    "status": 200,
+    "sha256": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e",
+    "matches_reviewed_pdf": true
+  },
+  {
+    "id": "msa",
+    "status": 200,
+    "sha256": "b184ba0207f36a5eec822136d56f06cfd712ab135e20768fca8765b91cb1345e",
+    "matches_reviewed_pdf": true
+  },
+  {
+    "id": "card",
+    "status": 200,
+    "sha256": "cd39cb182d495db2d07fcc35500e880a8d8bd03df09a612838cc8c8698d39200"
+  },
+  {
+    "id": "tree",
+    "status": 200,
+    "sha256": "03c1968b73d4acf32f382695906c84939c1362c0f14af7089f2dd2e87393b86d",
+    "paths": [
+      "README.md",
+      "docs",
+      "docs/MiniMax_M4_Technical_Report.pdf",
+      "figures",
+      "figures/M4.png",
+      "figures/logo.jpeg",
+      "figures/logo.svg"
+    ]
+  },
+  {
+    "id": "config",
+    "status": 401
+  },
+  {
+    "id": "model",
+    "status": 401
+  },
+  {
+    "id": "weights",
+    "status": 401
+  },
+  {
+    "id": "hf",
+    "status": 401
+  },
+  {
+    "id": "kernel",
+    "status": 200,
+    "sha256": "e88534b9e2a913294a5f6a4ffa351f619811a1bd2b785df57d71d4f76e3f0cc1",
+    "v2_paths": []
+  }
+]

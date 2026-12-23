@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "drawio_file": "minimax_m_4_msa2.drawio",
+  "png_file": "minimax_m_4_msa2.png",
+  "drawio_sha256": "5014bb35bdb8dc06df6c831657fa7d603d190341236214d00c5cbd4a4421c020",
+  "png_sha256": "ca0139c79f17d8fea62f474c97114b448e74780ad3af573fcb5f40a41cbea05e",
+  "renderer": "mxGraph 4.2.2 / Chromium",
+  "browser_version": "155.0.8059.79",
+  "scale": 2,
+  "width": 2540,
+  "height": 3155,
+  "vertices": 94,
+  "edges": 72,
+  "layout_file": "minimax_m_4_msa2.layout.json",
+  "layout_sha256": "dc63e7967aeb0b09f05663e42909553eb15f8a389f110b6765638adb9da69c49",
+  "layout_check": {
+    "text_overflow": 0,
+    "tight_text": 0,
+    "nonorthogonal_segments": 0,
+    "edge_node_crossings": 0,
+    "edge_label_node_overlaps": 0,
+    "edge_label_overlaps": 0
+  }
+}

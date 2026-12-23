@@ -1,0 +1,16 @@
+{
+  "scope": "report-level logical architecture",
+  "baseline": "M3 MSA as documented in MSA2 §2.1",
+  "introduced": ["shared KV and shared block selection", "learned index-key pooling + max across heads and windows", "two-layer lookahead"],
+  "inherited": ["main and index branches", "exact causal attention over selected positions"],
+  "backend_specific": ["asynchronous offloaded KV prefetch"],
+  "unverified": ["released checkpoint fields", "weight shapes and counts", "full implementation", "runtime equivalence"],
+  "drawing_checks": [
+    "repetition frames including residuals", "dimensions on edges", "declared symbols and omitted axes",
+    "thumbnail and detail review", "variable node sizes", "white canvas and functional palette",
+    "orthogonal routing", "bottom-up with marked selection order", "logical model separated from optional serving",
+    "report-level baseline only", "three native export pairs", "layout and file integrity verified"
+  ],
+  "checks": "verify.py",
+  "review": "architecture_review.md"
+}

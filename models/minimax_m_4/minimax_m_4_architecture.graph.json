@@ -1,0 +1,3775 @@
+{
+ "version": 1,
+ "title": "MiniMax-M4    /    原生多模态 MoE     ·     架构总览",
+ "width": 2540,
+ "height": 3049,
+ "background": "#ffffff",
+ "nodes": [
+  {
+   "id": "m4_title",
+   "label": "MiniMax-M4    /    原生多模态 MoE     ·     架构总览",
+   "box": [
+    40.0,
+    14.0,
+    2460,
+    74
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=37;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_subtitle",
+   "label": "01     2.74T 总参数     /     66B 每 token 激活     /     1M 上下文     /     68 层     /     7168 隐藏维度     ·     官方报告口径",
+   "box": [
+    40.0,
+    92.0,
+    2460,
+    50
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_foot",
+   "label": "B 批量    ·    S 当前查询长度    ·    T 含历史的 KV 长度    ·    H = [B,S,7168]    ·    局部形状省略公共前缀轴    /    MiniMax-M4 Technical Report §§2, 4.2",
+   "box": [
+    40.0,
+    2970.5,
+    2460,
+    55
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=18;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=0;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_panel3",
+   "label": "语言主干    /    68 层，按索引与前馈划分",
+   "box": [
+    876.0,
+    185.5,
+    788,
+    53
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=23;fontColor=#ffffff;align=center;verticalAlign=middle;fillColor=#466581;strokeColor=#466581;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_text",
+   "label": "文本 token",
+   "box": [
+    1182.5,
+    2835.0,
+    175,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_emb",
+   "label": "词嵌入",
+   "box": [
+    1200.0,
+    2729.0,
+    140,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#294f80;align=center;verticalAlign=middle;fillColor=#eaf2ff;strokeColor=#6c91c9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_mix",
+   "label": "按原序交错视觉与文本向量",
+   "box": [
+    1115.5,
+    2623.0,
+    309,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_x",
+   "label": "输入残差流",
+   "box": [
+    1190.0,
+    2517.0,
+    160,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_group8",
+   "label": "",
+   "box": [
+    910.0,
+    2059.58,
+    720,
+    436.72000000000025
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=#6e879c;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_group8count",
+   "label": "×2",
+   "box": [
+    921.0,
+    2067.58,
+    108,
+    46
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=23;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_note10",
+   "label": "层 1–2",
+   "box": [
+    1386.0,
+    2137.2799999999997,
+    216,
+    46
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_att0",
+   "label": "MSA2  /  本层输入",
+   "box": [
+    1142.0,
+    2411.0,
+    256,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#875c26;align=center;verticalAlign=middle;fillColor=#fff0df;strokeColor=#c49358;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_res0",
+   "label": "+",
+   "box": [
+    1245.0,
+    2307.0,
+    50,
+    50
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;shape=ellipse;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_ff0",
+   "label": "稠密 FFN",
+   "box": [
+    1195.5,
+    2199.0,
+    149,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#386f69;align=center;verticalAlign=middle;fillColor=#e5f5f3;strokeColor=#6baba4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_out0",
+   "label": "+",
+   "box": [
+    1245.0,
+    2095.0,
+    50,
+    50
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;shape=ellipse;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_stream0",
+   "label": "层 1–2 输出",
+   "box": [
+    1178.5,
+    1881.0,
+    183,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_note16",
+   "label": "索引输入切换",
+   "box": [
+    934.0,
+    1987.82,
+    280,
+    46
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=0;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_group17",
+   "label": "",
+   "box": [
+    910.0,
+    1423.58,
+    720,
+    436.72000000000025
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=#6e879c;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_group17count",
+   "label": "×2",
+   "box": [
+    921.0,
+    1431.58,
+    108,
+    46
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=23;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_note19",
+   "label": "层 3–4",
+   "box": [
+    1386.0,
+    1501.28,
+    216,
+    46
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_att1",
+   "label": "MSA2  /  提前两层",
+   "box": [
+    1142.0,
+    1775.0,
+    256,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#875c26;align=center;verticalAlign=middle;fillColor=#fff0df;strokeColor=#c49358;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_res1",
+   "label": "+",
+   "box": [
+    1245.0,
+    1671.0,
+    50,
+    50
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;shape=ellipse;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_ff1",
+   "label": "稠密 FFN",
+   "box": [
+    1195.5,
+    1563.0,
+    149,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#386f69;align=center;verticalAlign=middle;fillColor=#e5f5f3;strokeColor=#6baba4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_out1",
+   "label": "+",
+   "box": [
+    1245.0,
+    1459.0,
+    50,
+    50
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;shape=ellipse;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_stream1",
+   "label": "层 3–4 输出",
+   "box": [
+    1178.5,
+    1245.0,
+    183,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_note25",
+   "label": "前馈切换",
+   "box": [
+    934.0,
+    1351.82,
+    280,
+    46
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=0;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_group26",
+   "label": "",
+   "box": [
+    910.0,
+    787.5799999999999,
+    720,
+    436.72000000000025
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=#6e879c;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_group26count",
+   "label": "×64",
+   "box": [
+    921.0,
+    795.5799999999999,
+    108,
+    46
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=23;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_note28",
+   "label": "层 5–68",
+   "box": [
+    1386.0,
+    865.28,
+    216,
+    46
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_att2",
+   "label": "MSA2  /  提前两层",
+   "box": [
+    1142.0,
+    1139.0,
+    256,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#875c26;align=center;verticalAlign=middle;fillColor=#fff0df;strokeColor=#c49358;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_res2",
+   "label": "+",
+   "box": [
+    1245.0,
+    1035.0,
+    50,
+    50
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;shape=ellipse;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_ff2",
+   "label": "MoE",
+   "box": [
+    1200.0,
+    927.0,
+    140,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#386f69;align=center;verticalAlign=middle;fillColor=#e5f5f3;strokeColor=#6baba4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_out2",
+   "label": "+",
+   "box": [
+    1245.0,
+    823.0,
+    50,
+    50
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;shape=ellipse;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_final",
+   "label": "最终隐藏状态",
+   "box": [
+    1179.0,
+    667.3,
+    182,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_head",
+   "label": "LM Head",
+   "box": [
+    1197.5,
+    545.4,
+    145,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#294f80;align=center;verticalAlign=middle;fillColor=#eaf2ff;strokeColor=#6c91c9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_logits",
+   "label": "词表 logits",
+   "box": [
+    1176.0,
+    439.4,
+    188,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_sample",
+   "label": "下一 token",
+   "box": [
+    1182.5,
+    333.4,
+    175,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §4.2 · decoder and layer ranges",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §4.2 · decoder and layer ranges"
+    }
+   ]
+  },
+  {
+   "id": "m4_panel37",
+   "label": "MSA2    /    全部 68 层    ·    详见图 03",
+   "box": [
+    46.0,
+    185.5,
+    788,
+    53
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=23;fontColor=#ffffff;align=center;verticalAlign=middle;fillColor=#a66729;strokeColor=#a66729;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_ix",
+   "label": "取索引源",
+   "box": [
+    185.0,
+    1563.0,
+    140,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.3–5 · compressed multi-head indexer",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.3–5 · compressed multi-head indexer"
+    }
+   ]
+  },
+  {
+   "id": "m4_inorm",
+   "label": "RMSNorm",
+   "box": [
+    182.5,
+    1457.0,
+    145,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#604780;align=center;verticalAlign=middle;fillColor=#f1eafb;strokeColor=#9b82be;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.3–5 · compressed multi-head indexer",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.3–5 · compressed multi-head indexer"
+    }
+   ]
+  },
+  {
+   "id": "m4_ikq",
+   "label": "索引 Q / K",
+   "box": [
+    167.5,
+    1351.0,
+    175,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#294f80;align=center;verticalAlign=middle;fillColor=#eaf2ff;strokeColor=#6c91c9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.3–5 · compressed multi-head indexer",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.3–5 · compressed multi-head indexer"
+    }
+   ]
+  },
+  {
+   "id": "m4_compress",
+   "label": "新 2   仅压缩索引键",
+   "box": [
+    121.0,
+    1245.0,
+    268,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#ae2230;align=center;verticalAlign=middle;fillColor=#fff0ef;strokeColor=#ce4850;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.3–5 · compressed multi-head indexer",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.3–5 · compressed multi-head indexer"
+    }
+   ]
+  },
+  {
+   "id": "m4_index",
+   "label": "点积与跨头、跨窗 Max",
+   "box": [
+    117.0,
+    1139.0,
+    276,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#426b4e;align=center;verticalAlign=middle;fillColor=#eaf6ed;strokeColor=#78a485;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.3–5 · compressed multi-head indexer",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.3–5 · compressed multi-head indexer"
+    }
+   ]
+  },
+  {
+   "id": "m4_choose",
+   "label": "首块与局部块必选",
+   "box": [
+    143.0,
+    1033.0,
+    224,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#426b4e;align=center;verticalAlign=middle;fillColor=#eaf6ed;strokeColor=#78a485;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.3–5 · compressed multi-head indexer",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.3–5 · compressed multi-head indexer"
+    }
+   ]
+  },
+  {
+   "id": "m4_blocks",
+   "label": "Top-128 块",
+   "box": [
+    165.5,
+    927.0,
+    179,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#426b4e;align=center;verticalAlign=middle;fillColor=#eaf6ed;strokeColor=#78a485;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.3–5 · compressed multi-head indexer",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.3–5 · compressed multi-head indexer"
+    }
+   ]
+  },
+  {
+   "id": "m4_local",
+   "label": "当前层输入",
+   "box": [
+    545.0,
+    1563.0,
+    160,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_norm",
+   "label": "RMSNorm",
+   "box": [
+    552.5,
+    1457.0,
+    145,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#604780;align=center;verticalAlign=middle;fillColor=#f1eafb;strokeColor=#9b82be;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_proj",
+   "label": "Q / KV 投影",
+   "box": [
+    531.0,
+    1351.0,
+    188,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#294f80;align=center;verticalAlign=middle;fillColor=#eaf2ff;strokeColor=#6c91c9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_rope",
+   "label": "逐头 Norm 与部分 RoPE",
+   "box": [
+    473.5,
+    1245.0,
+    303,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#326a7d;align=center;verticalAlign=middle;fillColor=#e6f6fb;strokeColor=#6aa6b9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_kv",
+   "label": "新 1   单向量 KV 缓存",
+   "box": [
+    475.5,
+    1139.0,
+    299,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#ae2230;align=center;verticalAlign=middle;fillColor=#fff0ef;strokeColor=#ce4850;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_available",
+   "label": "历史与当前 KV",
+   "box": [
+    525.5,
+    1033.0,
+    199,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#895a67;align=center;verticalAlign=middle;fillColor=#fbecef;strokeColor=#c28a96;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_selected",
+   "label": "Gather",
+   "box": [
+    555.0,
+    927.0,
+    140,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#895a67;align=center;verticalAlign=middle;fillColor=#fbecef;strokeColor=#c28a96;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_exact",
+   "label": "因果 Softmax 与 V 加权和",
+   "box": [
+    271.0,
+    821.0,
+    338,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#875c26;align=center;verticalAlign=middle;fillColor=#fff0df;strokeColor=#c49358;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_cat",
+   "label": "拼接",
+   "box": [
+    370.0,
+    715.0,
+    140,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_out",
+   "label": "输出投影",
+   "box": [
+    370.0,
+    609.0,
+    140,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#294f80;align=center;verticalAlign=middle;fillColor=#eaf2ff;strokeColor=#6c91c9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_result",
+   "label": "返回注意力残差加法",
+   "box": [
+    317.5,
+    503.0,
+    245,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_note56",
+   "label": "巧思 A    K 用全部 256 维，V 仅取 192 个非旋转维度。",
+   "box": [
+    70.0,
+    295.0,
+    740,
+    46
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#9b4d16;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_note57",
+   "label": "巧思 B    压缩只影响找块，主分支仍按原始 token 计算。",
+   "box": [
+    67.5,
+    401.0,
+    745,
+    46
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=19;fontColor=#9b4d16;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=0;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.1 Eq.1–2, §4.2 · shared KV attention",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.1 Eq.1–2, §4.2 · shared KV attention"
+    }
+   ]
+  },
+  {
+   "id": "m4_panel58",
+   "label": "MiniMax ViT    /    约 631M    ·    详见图 02",
+   "box": [
+    46.0,
+    1669.5,
+    788,
+    53
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=23;fontColor=#ffffff;align=center;verticalAlign=middle;fillColor=#28766f;strokeColor=#28766f;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_img",
+   "label": "静态图复制为两帧",
+   "box": [
+    143.0,
+    2835.0,
+    224,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_video",
+   "label": "视频逐对取帧",
+   "box": [
+    534.0,
+    2835.0,
+    182,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_pair",
+   "label": "分辨率对齐至 28 的倍数",
+   "box": [
+    291.5,
+    2729.0,
+    297,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_patch",
+   "label": "时空分块与线性投影",
+   "box": [
+    317.5,
+    2623.0,
+    245,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#294f80;align=center;verticalAlign=middle;fillColor=#eaf2ff;strokeColor=#6c91c9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_vt",
+   "label": "段内视觉序列",
+   "box": [
+    349.0,
+    2517.0,
+    182,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_att",
+   "label": "Pre-LN 与 3D RoPE 注意力",
+   "box": [
+    266.5,
+    2411.0,
+    347,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#875c26;align=center;verticalAlign=middle;fillColor=#fff0df;strokeColor=#c49358;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_va",
+   "label": "+",
+   "box": [
+    415.0,
+    2307.0,
+    50,
+    50
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;shape=ellipse;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_mlp",
+   "label": "Pre-LN 与 GELU FFN",
+   "box": [
+    298.5,
+    2199.0,
+    283,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#386f69;align=center;verticalAlign=middle;fillColor=#e5f5f3;strokeColor=#6baba4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_vb",
+   "label": "+",
+   "box": [
+    415.0,
+    2095.0,
+    50,
+    50
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;shape=ellipse;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_patchproj",
+   "label": "逐 patch 投影 MLP",
+   "box": [
+    309.5,
+    1987.0,
+    261,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#294f80;align=center;verticalAlign=middle;fillColor=#eaf2ff;strokeColor=#6c91c9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_merge",
+   "label": "2 × 2 合并与 MLP",
+   "box": [
+    316.0,
+    1881.0,
+    248,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#294f80;align=center;verticalAlign=middle;fillColor=#eaf2ff;strokeColor=#6c91c9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_z",
+   "label": "Z   /   视觉向量",
+   "box": [
+    318.5,
+    1775.0,
+    243,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_group71",
+   "label": "",
+   "box": [
+    65.0,
+    2072.3,
+    750,
+    418.6999999999998
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=#6e879c;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_group71count",
+   "label": "×32",
+   "box": [
+    76.0,
+    2080.3,
+    108,
+    46
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=23;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "§2.2 Fig.4, Eq.7–8 · ViT and projector",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "§2.2 Fig.4, Eq.7–8 · ViT and projector"
+    }
+   ]
+  },
+  {
+   "id": "m4_panel73",
+   "label": "MoE    /    后 64 层    ·    详见图 02",
+   "box": [
+    1706.0,
+    185.5,
+    788,
+    53
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=23;fontColor=#ffffff;align=center;verticalAlign=middle;fillColor=#28766f;strokeColor=#28766f;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_f",
+   "label": "前馈输入 F",
+   "box": [
+    2017.5,
+    1669.0,
+    165,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_logit",
+   "label": "路由投影",
+   "box": [
+    2030.0,
+    1563.0,
+    140,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#294f80;align=center;verticalAlign=middle;fillColor=#eaf2ff;strokeColor=#6c91c9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_s",
+   "label": "Sigmoid",
+   "box": [
+    2027.5,
+    1457.0,
+    145,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_textchoice",
+   "label": "文本  /  s + b",
+   "box": [
+    1825.0,
+    1351.0,
+    226,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#806a31;align=center;verticalAlign=middle;fillColor=#fff5d9;strokeColor=#bda05c;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_tk",
+   "label": "Token Choice",
+   "box": [
+    1833.0,
+    1245.0,
+    210,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#426b4e;align=center;verticalAlign=middle;fillColor=#eaf6ed;strokeColor=#78a485;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_ec",
+   "label": "视觉  /  分连续块",
+   "box": [
+    2138.5,
+    1351.0,
+    247,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#806a31;align=center;verticalAlign=middle;fillColor=#fff5d9;strokeColor=#bda05c;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_vk",
+   "label": "Expert Choice",
+   "box": [
+    2150.5,
+    1245.0,
+    223,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#426b4e;align=center;verticalAlign=middle;fillColor=#eaf6ed;strokeColor=#78a485;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_pairs",
+   "label": "已选 token–专家配对",
+   "box": [
+    1963.5,
+    1139.0,
+    273,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#426b4e;align=center;verticalAlign=middle;fillColor=#eaf6ed;strokeColor=#78a485;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_weights",
+   "label": "按原始 s 归一化 × γ",
+   "box": [
+    1801.5,
+    1033.0,
+    273,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#604780;align=center;verticalAlign=middle;fillColor=#f1eafb;strokeColor=#9b82be;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_dispatch",
+   "label": "分发至路由专家",
+   "box": [
+    2160.5,
+    1033.0,
+    203,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#386f69;align=center;verticalAlign=middle;fillColor=#e5f5f3;strokeColor=#6baba4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_ffn",
+   "label": "SwiGLU",
+   "box": [
+    2192.0,
+    927.0,
+    140,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#386f69;align=center;verticalAlign=middle;fillColor=#e5f5f3;strokeColor=#6baba4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "SwiGLU routed expert FLOP analysis, §4.2",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "SwiGLU routed expert FLOP analysis, §4.2"
+    }
+   ]
+  },
+  {
+   "id": "m4_return",
+   "label": "按 token 还原",
+   "box": [
+    2157.5,
+    821.0,
+    209,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_product",
+   "label": "×",
+   "box": [
+    2075.0,
+    717.0,
+    50,
+    50
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;shape=ellipse;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_sum",
+   "label": "按 token 求和",
+   "box": [
+    1995.5,
+    609.0,
+    209,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_shared",
+   "label": "共享专家 × 1",
+   "box": [
+    1800.5,
+    503.0,
+    191,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#386f69;align=center;verticalAlign=middle;fillColor=#e5f5f3;strokeColor=#6baba4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_combine",
+   "label": "+",
+   "box": [
+    2075.0,
+    505.0,
+    50,
+    50
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;shape=ellipse;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_y",
+   "label": "Y   /   返回前馈残差加法",
+   "box": [
+    1936.0,
+    397.0,
+    328,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_note91",
+   "label": "巧思 C    选择方向随模态改变，共享专家覆盖所有 token。",
+   "box": [
+    1722.5,
+    295.0,
+    755,
+    46
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=19;fontColor=#9b4d16;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=0;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Fig.3, §2.4.1 Eq.9–10, §4.2 · routing"
+    }
+   ]
+  },
+  {
+   "id": "m4_panel92",
+   "label": "跨层索引    /    以第 5 层为例",
+   "box": [
+    1706.0,
+    1775.5,
+    788,
+    53
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=23;fontColor=#ffffff;align=center;verticalAlign=middle;fillColor=#466581;strokeColor=#466581;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Eq.6, Fig.3 · pre-FFN lookahead",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Eq.6, Fig.3 · pre-FFN lookahead"
+    }
+   ]
+  },
+  {
+   "id": "m4_l3",
+   "label": "第 3 层注意力",
+   "box": [
+    1838.5,
+    2835.0,
+    199,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#875c26;align=center;verticalAlign=middle;fillColor=#fff0df;strokeColor=#c49358;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Eq.6, Fig.3 · pre-FFN lookahead",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Eq.6, Fig.3 · pre-FFN lookahead"
+    }
+   ]
+  },
+  {
+   "id": "m4_post",
+   "label": "注意力残差相加",
+   "box": [
+    1836.5,
+    2729.0,
+    203,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#805b77;align=center;verticalAlign=middle;fillColor=#f8ebf5;strokeColor=#b18da9;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Eq.6, Fig.3 · pre-FFN lookahead",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Eq.6, Fig.3 · pre-FFN lookahead"
+    }
+   ]
+  },
+  {
+   "id": "m4_d3",
+   "label": "第 3 层稠密 FFN 与残差",
+   "box": [
+    1784.5,
+    2623.0,
+    307,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#386f69;align=center;verticalAlign=middle;fillColor=#e5f5f3;strokeColor=#6baba4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Eq.6, Fig.3 · pre-FFN lookahead",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Eq.6, Fig.3 · pre-FFN lookahead"
+    }
+   ]
+  },
+  {
+   "id": "m4_l4",
+   "label": "第 4 层完整计算",
+   "box": [
+    1827.5,
+    2517.0,
+    221,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#526171;align=center;verticalAlign=middle;fillColor=#f2f4f7;strokeColor=#9aa6b4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Eq.6, Fig.3 · pre-FFN lookahead",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Eq.6, Fig.3 · pre-FFN lookahead"
+    }
+   ]
+  },
+  {
+   "id": "m4_l5",
+   "label": "第 5 层主分支",
+   "box": [
+    1838.5,
+    2411.0,
+    199,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#875c26;align=center;verticalAlign=middle;fillColor=#fff0df;strokeColor=#c49358;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Eq.6, Fig.3 · pre-FFN lookahead",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Eq.6, Fig.3 · pre-FFN lookahead"
+    }
+   ]
+  },
+  {
+   "id": "m4_m5",
+   "label": "第 5 层 MoE 与残差",
+   "box": [
+    1806.0,
+    2305.0,
+    264,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#386f69;align=center;verticalAlign=middle;fillColor=#e5f5f3;strokeColor=#6baba4;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Eq.6, Fig.3 · pre-FFN lookahead",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Eq.6, Fig.3 · pre-FFN lookahead"
+    }
+   ]
+  },
+  {
+   "id": "m4_i5",
+   "label": "新 3   第 5 层索引器",
+   "box": [
+    2119.0,
+    2623.0,
+    286,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#ae2230;align=center;verticalAlign=middle;fillColor=#fff0ef;strokeColor=#ce4850;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Eq.6, Fig.3 · pre-FFN lookahead",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Eq.6, Fig.3 · pre-FFN lookahead"
+    }
+   ]
+  },
+  {
+   "id": "m4_pick",
+   "label": "得到块编号",
+   "box": [
+    2182.0,
+    2517.0,
+    160,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#426b4e;align=center;verticalAlign=middle;fillColor=#eaf6ed;strokeColor=#78a485;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Eq.6, Fig.3 · pre-FFN lookahead",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Eq.6, Fig.3 · pre-FFN lookahead"
+    }
+   ]
+  },
+  {
+   "id": "m4_load",
+   "label": "选中 KV 就绪",
+   "box": [
+    2166.5,
+    2411.0,
+    191,
+    54
+   ],
+   "kind": "operation",
+   "style": "rounded=1;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=21;fontColor=#895a67;align=center;verticalAlign=middle;fillColor=#fbecef;strokeColor=#c28a96;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Eq.6, Fig.3 · pre-FFN lookahead",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Eq.6, Fig.3 · pre-FFN lookahead"
+    }
+   ]
+  },
+  {
+   "id": "m4_note102",
+   "label": "新 3    注意力之后、前馈之前取值，索引计算可以提前。",
+   "box": [
+    1730.0,
+    1922.1000000000001,
+    740,
+    46
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#ae2230;align=center;verticalAlign=middle;fillColor=#fff0ef;strokeColor=#ce4850;fontStyle=1;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Eq.6, Fig.3 · pre-FFN lookahead",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Eq.6, Fig.3 · pre-FFN lookahead"
+    }
+   ]
+  },
+  {
+   "id": "m4_note103",
+   "label": "第 5 层用自己的参数读取第 3 层残差状态。\n主分支仍等到第 4 层结束，再从当前输入生成 Q、KV。",
+   "box": [
+    1740.0,
+    2045.8999999999996,
+    720,
+    74
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=19;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=0;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Eq.6, Fig.3 · pre-FFN lookahead",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Eq.6, Fig.3 · pre-FFN lookahead"
+    }
+   ]
+  },
+  {
+   "id": "m4_note104",
+   "label": "Sₜ 为文本长度，P 为视觉段 patch 数，dᵥ 为视觉宽度。\nNₑ 为单个专家收到的 token 数，c 的计算见图 02。",
+   "box": [
+    1740.0,
+    2189.0,
+    720,
+    74
+   ],
+   "kind": "decoration",
+   "style": "rounded=0;arcSize=14;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=19;fontColor=#38516a;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=0;strokeWidth=1.4;",
+   "status": "verified",
+   "description": "Eq.6, Fig.3 · pre-FFN lookahead",
+   "evidence": [
+    {
+     "source": "m4",
+     "locator": "Eq.6, Fig.3 · pre-FFN lookahead"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "m4_text__emb",
+   "source": "m4_text",
+   "target": "m4_emb",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "B × Sₜ",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "B × Sₜ"
+  },
+  {
+   "id": "m4_emb__mix",
+   "source": "m4_emb",
+   "target": "m4_mix",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "Sₜ × 7168",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "Sₜ × 7168"
+  },
+  {
+   "id": "m4_mix__x",
+   "source": "m4_mix",
+   "target": "m4_x",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_att0__res0",
+   "source": "m4_att0",
+   "target": "m4_res0",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_res0__ff0",
+   "source": "m4_res0",
+   "target": "m4_ff0",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_ff0__out0",
+   "source": "m4_ff0",
+   "target": "m4_out0",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_x__att0",
+   "source": "m4_x",
+   "target": "m4_att0",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_x__res0",
+   "source": "m4_x",
+   "target": "m4_res0",
+   "routing": "straight",
+   "ports": [
+    0,
+    0.5,
+    0,
+    0.5
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     976,
+     2544
+    ],
+    [
+     976,
+     2332
+    ]
+   ]
+  },
+  {
+   "id": "m4_res0__out0",
+   "source": "m4_res0",
+   "target": "m4_out0",
+   "routing": "straight",
+   "ports": [
+    1,
+    0.5,
+    1,
+    0.5
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     1564,
+     2332
+    ],
+    [
+     1564,
+     2120
+    ]
+   ]
+  },
+  {
+   "id": "m4_out0__stream0",
+   "source": "m4_out0",
+   "target": "m4_stream0",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_att1__res1",
+   "source": "m4_att1",
+   "target": "m4_res1",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_res1__ff1",
+   "source": "m4_res1",
+   "target": "m4_ff1",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_ff1__out1",
+   "source": "m4_ff1",
+   "target": "m4_out1",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_stream0__att1",
+   "source": "m4_stream0",
+   "target": "m4_att1",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_stream0__res1",
+   "source": "m4_stream0",
+   "target": "m4_res1",
+   "routing": "straight",
+   "ports": [
+    0,
+    0.5,
+    0,
+    0.5
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     976,
+     1908
+    ],
+    [
+     976,
+     1696
+    ]
+   ]
+  },
+  {
+   "id": "m4_res1__out1",
+   "source": "m4_res1",
+   "target": "m4_out1",
+   "routing": "straight",
+   "ports": [
+    1,
+    0.5,
+    1,
+    0.5
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     1564,
+     1696
+    ],
+    [
+     1564,
+     1484
+    ]
+   ]
+  },
+  {
+   "id": "m4_out1__stream1",
+   "source": "m4_out1",
+   "target": "m4_stream1",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_att2__res2",
+   "source": "m4_att2",
+   "target": "m4_res2",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_res2__ff2",
+   "source": "m4_res2",
+   "target": "m4_ff2",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_ff2__out2",
+   "source": "m4_ff2",
+   "target": "m4_out2",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_stream1__att2",
+   "source": "m4_stream1",
+   "target": "m4_att2",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_stream1__res2",
+   "source": "m4_stream1",
+   "target": "m4_res2",
+   "routing": "straight",
+   "ports": [
+    0,
+    0.5,
+    0,
+    0.5
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     976,
+     1272
+    ],
+    [
+     976,
+     1060
+    ]
+   ]
+  },
+  {
+   "id": "m4_res2__out2",
+   "source": "m4_res2",
+   "target": "m4_out2",
+   "routing": "straight",
+   "ports": [
+    1,
+    0.5,
+    1,
+    0.5
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     1564,
+     1060
+    ],
+    [
+     1564,
+     848
+    ]
+   ]
+  },
+  {
+   "id": "m4_out2__final",
+   "source": "m4_out2",
+   "target": "m4_final",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_head__logits",
+   "source": "m4_head",
+   "target": "m4_logits",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "B × S × 词表大小",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "B × S × 词表大小"
+  },
+  {
+   "id": "m4_logits__sample",
+   "source": "m4_logits",
+   "target": "m4_sample",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "解码策略",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "解码策略"
+  },
+  {
+   "id": "m4_final__head",
+   "source": "m4_final",
+   "target": "m4_head",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_ix__inorm",
+   "source": "m4_ix",
+   "target": "m4_inorm",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_inorm__ikq",
+   "source": "m4_inorm",
+   "target": "m4_ikq",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_ikq__compress",
+   "source": "m4_ikq",
+   "target": "m4_compress",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "Kᵢ 128",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "Kᵢ 128"
+  },
+  {
+   "id": "m4_compress__index",
+   "source": "m4_compress",
+   "target": "m4_index",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "每块 4 个键",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "每块 4 个键"
+  },
+  {
+   "id": "m4_index__choose",
+   "source": "m4_index",
+   "target": "m4_choose",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "块分数",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "块分数"
+  },
+  {
+   "id": "m4_choose__blocks",
+   "source": "m4_choose",
+   "target": "m4_blocks",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "块预算含必选项",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "块预算含必选项"
+  },
+  {
+   "id": "m4_local__norm",
+   "source": "m4_local",
+   "target": "m4_norm",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_norm__proj",
+   "source": "m4_norm",
+   "target": "m4_proj",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_proj__rope",
+   "source": "m4_proj",
+   "target": "m4_rope",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "Q 128 头  /  KV 1 头",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "Q 128 头  /  KV 1 头"
+  },
+  {
+   "id": "m4_rope__kv",
+   "source": "m4_rope",
+   "target": "m4_kv",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "每位置 256",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "每位置 256"
+  },
+  {
+   "id": "m4_kv__available",
+   "source": "m4_kv",
+   "target": "m4_available",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "T × 256",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "T × 256"
+  },
+  {
+   "id": "m4_available__selected",
+   "source": "m4_available",
+   "target": "m4_selected",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "T × 256",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "T × 256"
+  },
+  {
+   "id": "m4_blocks__selected",
+   "source": "m4_blocks",
+   "target": "m4_selected",
+   "routing": "straight",
+   "ports": [
+    1,
+    0.5,
+    0,
+    0.5
+   ],
+   "label": "块编号",
+   "label_font_size": 17,
+   "color": "#287450",
+   "dashed": true,
+   "tensor_shape": "块编号"
+  },
+  {
+   "id": "m4_ikq__index",
+   "source": "m4_ikq",
+   "target": "m4_index",
+   "routing": "straight",
+   "ports": [
+    0,
+    0.5,
+    0,
+    0.5
+   ],
+   "label": "Qᵢ",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     79,
+     1378
+    ],
+    [
+     79,
+     1166
+    ]
+   ],
+   "tensor_shape": "Qᵢ"
+  },
+  {
+   "id": "m4_selected__exact",
+   "source": "m4_selected",
+   "target": "m4_exact",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     625,
+     901.0
+    ],
+    [
+     440,
+     901.0
+    ]
+   ]
+  },
+  {
+   "id": "m4_rope__exact",
+   "source": "m4_rope",
+   "target": "m4_exact",
+   "routing": "straight",
+   "ports": [
+    1,
+    0.5,
+    1,
+    0.5
+   ],
+   "label": "Q",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     810,
+     1272
+    ],
+    [
+     810,
+     848
+    ]
+   ],
+   "tensor_shape": "Q"
+  },
+  {
+   "id": "m4_cat__out",
+   "source": "m4_cat",
+   "target": "m4_out",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "24576",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "24576"
+  },
+  {
+   "id": "m4_out__result",
+   "source": "m4_out",
+   "target": "m4_result",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_exact__cat",
+   "source": "m4_exact",
+   "target": "m4_cat",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "128 × 192",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "128 × 192"
+  },
+  {
+   "id": "m4_pair__patch",
+   "source": "m4_pair",
+   "target": "m4_patch",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "2 × 14 × 14 × 3",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "2 × 14 × 14 × 3"
+  },
+  {
+   "id": "m4_patch__vt",
+   "source": "m4_patch",
+   "target": "m4_vt",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "P × dᵥ",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "P × dᵥ"
+  },
+  {
+   "id": "m4_vt__att",
+   "source": "m4_vt",
+   "target": "m4_att",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "P × dᵥ",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "P × dᵥ"
+  },
+  {
+   "id": "m4_att__va",
+   "source": "m4_att",
+   "target": "m4_va",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d"
+  },
+  {
+   "id": "m4_va__mlp",
+   "source": "m4_va",
+   "target": "m4_mlp",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d"
+  },
+  {
+   "id": "m4_mlp__vb",
+   "source": "m4_mlp",
+   "target": "m4_vb",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d"
+  },
+  {
+   "id": "m4_vb__patchproj",
+   "source": "m4_vb",
+   "target": "m4_patchproj",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "P × dᵥ",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "P × dᵥ"
+  },
+  {
+   "id": "m4_patchproj__merge",
+   "source": "m4_patchproj",
+   "target": "m4_merge",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "4 × 7168",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "4 × 7168"
+  },
+  {
+   "id": "m4_merge__z",
+   "source": "m4_merge",
+   "target": "m4_z",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "P/4 × 7168",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "P/4 × 7168"
+  },
+  {
+   "id": "m4_img__pair",
+   "source": "m4_img",
+   "target": "m4_pair",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     255,
+     2809.0
+    ],
+    [
+     440,
+     2809.0
+    ]
+   ]
+  },
+  {
+   "id": "m4_video__pair",
+   "source": "m4_video",
+   "target": "m4_pair",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     625,
+     2809.0
+    ],
+    [
+     440,
+     2809.0
+    ]
+   ]
+  },
+  {
+   "id": "m4_vt__va",
+   "source": "m4_vt",
+   "target": "m4_va",
+   "routing": "straight",
+   "ports": [
+    0,
+    0.5,
+    0,
+    0.5
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     151,
+     2544
+    ],
+    [
+     151,
+     2332
+    ]
+   ]
+  },
+  {
+   "id": "m4_va__vb",
+   "source": "m4_va",
+   "target": "m4_vb",
+   "routing": "straight",
+   "ports": [
+    1,
+    0.5,
+    1,
+    0.5
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     729,
+     2332
+    ],
+    [
+     729,
+     2120
+    ]
+   ]
+  },
+  {
+   "id": "m4_z__mix",
+   "source": "m4_z",
+   "target": "m4_mix",
+   "routing": "straight",
+   "ports": [
+    1,
+    0.5,
+    0,
+    0.5
+   ],
+   "label": "Z",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     836,
+     1802
+    ],
+    [
+     836,
+     2650
+    ]
+   ],
+   "tensor_shape": "Z"
+  },
+  {
+   "id": "m4_f__logit",
+   "source": "m4_f",
+   "target": "m4_logit",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_logit__s",
+   "source": "m4_logit",
+   "target": "m4_s",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "384",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "384"
+  },
+  {
+   "id": "m4_textchoice__tk",
+   "source": "m4_textchoice",
+   "target": "m4_tk",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "每 token 选 4 个专家",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "每 token 选 4 个专家"
+  },
+  {
+   "id": "m4_ec__vk",
+   "source": "m4_ec",
+   "target": "m4_vk",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "每专家选 c 个位置",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "每专家选 c 个位置"
+  },
+  {
+   "id": "m4_s__textchoice",
+   "source": "m4_s",
+   "target": "m4_textchoice",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     2100,
+     1431.0
+    ],
+    [
+     1938,
+     1431.0
+    ]
+   ]
+  },
+  {
+   "id": "m4_s__ec",
+   "source": "m4_s",
+   "target": "m4_ec",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     2100,
+     1431.0
+    ],
+    [
+     2262,
+     1431.0
+    ]
+   ]
+  },
+  {
+   "id": "m4_tk__pairs",
+   "source": "m4_tk",
+   "target": "m4_pairs",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     1938,
+     1219.0
+    ],
+    [
+     2100,
+     1219.0
+    ]
+   ]
+  },
+  {
+   "id": "m4_vk__pairs",
+   "source": "m4_vk",
+   "target": "m4_pairs",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     2262,
+     1219.0
+    ],
+    [
+     2100,
+     1219.0
+    ]
+   ]
+  },
+  {
+   "id": "m4_pairs__weights",
+   "source": "m4_pairs",
+   "target": "m4_weights",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     2100,
+     1113.0
+    ],
+    [
+     1938,
+     1113.0
+    ]
+   ]
+  },
+  {
+   "id": "m4_pairs__dispatch",
+   "source": "m4_pairs",
+   "target": "m4_dispatch",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     2100,
+     1113.0
+    ],
+    [
+     2262,
+     1113.0
+    ]
+   ]
+  },
+  {
+   "id": "m4_s__weights",
+   "source": "m4_s",
+   "target": "m4_weights",
+   "routing": "straight",
+   "ports": [
+    0,
+    0.5,
+    0,
+    0.5
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     1791,
+     1484
+    ],
+    [
+     1791,
+     1060
+    ]
+   ]
+  },
+  {
+   "id": "m4_f__dispatch",
+   "source": "m4_f",
+   "target": "m4_dispatch",
+   "routing": "straight",
+   "ports": [
+    1,
+    0.5,
+    1,
+    0.5
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     2466,
+     1696
+    ],
+    [
+     2466,
+     1060
+    ]
+   ]
+  },
+  {
+   "id": "m4_ffn__return",
+   "source": "m4_ffn",
+   "target": "m4_return",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "Nₑ × 7168",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "Nₑ × 7168"
+  },
+  {
+   "id": "m4_dispatch__ffn",
+   "source": "m4_dispatch",
+   "target": "m4_ffn",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "中间维 5120",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "中间维 5120"
+  },
+  {
+   "id": "m4_weights__product",
+   "source": "m4_weights",
+   "target": "m4_product",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0,
+    0.5
+   ],
+   "label": "g",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     1938,
+     742
+    ]
+   ],
+   "tensor_shape": "g"
+  },
+  {
+   "id": "m4_return__product",
+   "source": "m4_return",
+   "target": "m4_product",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    1,
+    0.5
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     2262,
+     742
+    ]
+   ]
+  },
+  {
+   "id": "m4_product__sum",
+   "source": "m4_product",
+   "target": "m4_sum",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d"
+  },
+  {
+   "id": "m4_f__shared",
+   "source": "m4_f",
+   "target": "m4_shared",
+   "routing": "straight",
+   "ports": [
+    0,
+    0.5,
+    0,
+    0.5
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "points": [
+    [
+     1730,
+     1696
+    ],
+    [
+     1730,
+     530
+    ]
+   ]
+  },
+  {
+   "id": "m4_shared__combine",
+   "source": "m4_shared",
+   "target": "m4_combine",
+   "routing": "straight",
+   "ports": [
+    1,
+    0.5,
+    0,
+    0.5
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d"
+  },
+  {
+   "id": "m4_sum__combine",
+   "source": "m4_sum",
+   "target": "m4_combine",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d"
+  },
+  {
+   "id": "m4_combine__y",
+   "source": "m4_combine",
+   "target": "m4_y",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "H",
+   "label_font_size": 17,
+   "color": "#45596d",
+   "tensor_shape": "H"
+  },
+  {
+   "id": "m4_l3__post",
+   "source": "m4_l3",
+   "target": "m4_post",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d"
+  },
+  {
+   "id": "m4_post__d3",
+   "source": "m4_post",
+   "target": "m4_d3",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d"
+  },
+  {
+   "id": "m4_d3__l4",
+   "source": "m4_d3",
+   "target": "m4_l4",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d"
+  },
+  {
+   "id": "m4_l4__l5",
+   "source": "m4_l4",
+   "target": "m4_l5",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d"
+  },
+  {
+   "id": "m4_l5__m5",
+   "source": "m4_l5",
+   "target": "m4_m5",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d"
+  },
+  {
+   "id": "m4_i5__pick",
+   "source": "m4_i5",
+   "target": "m4_pick",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d"
+  },
+  {
+   "id": "m4_pick__load",
+   "source": "m4_pick",
+   "target": "m4_load",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#45596d"
+  },
+  {
+   "id": "m4_post__i5",
+   "source": "m4_post",
+   "target": "m4_i5",
+   "routing": "straight",
+   "ports": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "label": "",
+   "label_font_size": 17,
+   "color": "#287450",
+   "points": [
+    [
+     1938,
+     2703.0
+    ],
+    [
+     2262,
+     2703.0
+    ]
+   ],
+   "dashed": true
+  },
+  {
+   "id": "m4_load__l5",
+   "source": "m4_load",
+   "target": "m4_l5",
+   "routing": "straight",
+   "ports": [
+    0,
+    0.5,
+    1,
+    0.5
+   ],
+   "label": "KV",
+   "label_font_size": 17,
+   "color": "#287450",
+   "dashed": true,
+   "tensor_shape": "KV"
+  }
+ ],
+ "sources": {
+  "m4": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf",
+  "msa": "https://raw.githubusercontent.com/MiniMax-AI/MSA/3418b9cf6811c501b75efb6a399c42713d65a8f8/docs/MiniMax_Sparse_Attention_v2.pdf"
+ }
+}
