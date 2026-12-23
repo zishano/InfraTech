@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1370" viewBox="0 0 1400 1370" font-family="Noto Sans CJK SC, sans-serif"><defs><marker id="a" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><path d="M0 0L6 3L0 6" fill="#53687c"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="50" y="73" text-anchor="start" font-size="52" font-weight="800" fill="#182f47">MiniMax-M4</text>
+<text x="1345" y="67" text-anchor="end" font-size="24" font-weight="500" fill="#182f47">2.74T 总参数     /     66B 每 token 激活     /     1M 上下文</text>
+<rect x="50" y="106" width="1300" height="2" rx="10" fill="#183957" stroke="none"/>
+<text x="50" y="155" text-anchor="start" font-size="25" font-weight="700" fill="#164677">01    多模态输入</text>
+<rect x="50" y="184" width="265" height="76" rx="10" fill="#d5f4eb" stroke="none"/>
+<text x="182.5" y="217" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">图像 / 视频</text>
+<text x="182.5" y="244" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">2 × 14 × 14 时空分块</text>
+<rect x="360" y="184" width="290" height="76" rx="10" fill="#d5f4eb" stroke="none"/>
+<text x="505.0" y="217" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">ViT × 32</text>
+<text x="505.0" y="244" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">3D RoPE · 段内双向注意力</text>
+<rect x="695" y="184" width="330" height="76" rx="10" fill="#d5f4eb" stroke="none"/>
+<text x="860.0" y="217" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">投影 MLP → 合并 MLP</text>
+<text x="860.0" y="244" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">2 × 2 空间窗口合成 1 个 token</text>
+<rect x="1070" y="184" width="280" height="76" rx="10" fill="#dcecff" stroke="none"/>
+<text x="1210.0" y="217" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">文本</text>
+<text x="1210.0" y="244" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">分词 → 词嵌入</text>
+<path d="M315 222h43" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<path d="M650 222h43" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<path d="M860 260v33" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1210 260v33" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<rect x="50" y="295" width="1300" height="60" rx="10" fill="#193754" stroke="none"/>
+<text x="700" y="334" text-anchor="middle" font-size="23" font-weight="500" fill="white">按输入顺序交错排列视觉与文本向量     ·     隐藏维度 7,168</text>
+<path d="M245 355v76" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<text x="50" y="411" text-anchor="start" font-size="25" font-weight="700" fill="#164677">02    解码器</text>
+<rect x="50" y="433" width="390" height="76" rx="10" fill="#dcecff" stroke="none"/>
+<text x="245.0" y="466" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">第 1–2 层</text>
+<text x="245.0" y="493" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">MSA2（本层索引） → 稠密 FFN</text>
+<rect x="50" y="551" width="390" height="76" rx="10" fill="#dcecff" stroke="none"/>
+<text x="245.0" y="584" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">第 3–4 层</text>
+<text x="245.0" y="611" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">MSA2（提前两层索引） → 稠密 FFN</text>
+<rect x="50" y="669" width="390" height="76" rx="10" fill="#eee6ff" stroke="none"/>
+<text x="245.0" y="702" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">第 5–68 层</text>
+<text x="245.0" y="729" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">MSA2（提前两层索引） → MoE</text>
+<rect x="50" y="787" width="390" height="76" rx="10" fill="#edf2f6" stroke="none"/>
+<text x="245.0" y="820" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">语言模型输出头</text>
+<text x="245.0" y="847" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">词表 logits → 下一个 token</text>
+<path d="M245 509v40" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<path d="M245 627v40" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<path d="M245 745v40" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<text x="488" y="411" text-anchor="start" font-size="25" font-weight="700" fill="#164677">03    MSA2  /  第 n 层的两条分支</text>
+<rect x="488" y="433" width="862" height="430" rx="10" fill="#f7f9fc" stroke="#cad7e3"/>
+<rect x="510" y="455" width="390" height="76" rx="10" fill="#ffebd3" stroke="none"/>
+<text x="705.0" y="488" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">索引分支</text>
+<text x="705.0" y="515" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">第 n−2 层注意力后、前馈前的状态</text>
+<rect x="510" y="562" width="390" height="76" rx="10" fill="#ffebd3" stroke="none"/>
+<text x="705.0" y="595" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">16 个查询头 · 1 个索引键头</text>
+<text x="705.0" y="622" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">每头 128 维 · 每 4 个键做 Softmax 池化</text>
+<path d="M705 531v29" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<rect x="937" y="455" width="390" height="76" rx="10" fill="#dcecff" stroke="none"/>
+<text x="1132.0" y="488" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">主分支</text>
+<text x="1132.0" y="515" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">第 n 层输入</text>
+<rect x="937" y="562" width="390" height="76" rx="10" fill="#dcecff" stroke="none"/>
+<text x="1132.0" y="595" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">128 个查询头 · 1 个共享 KV 头</text>
+<text x="1132.0" y="622" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">K 使用全部 256 维，V 使用非旋转的 192 维</text>
+<path d="M1132 531v29" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<rect x="510" y="670" width="390" height="76" rx="10" fill="#ffebd3" stroke="none"/>
+<text x="705.0" y="703" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">按块取最大分数</text>
+<text x="705.0" y="730" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">跨索引头与池化窗口取最大值</text>
+<path d="M705 638v30" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<path d="M705 746v28" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1132 638v136" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<rect x="510" y="776" width="390" height="76" rx="10" fill="#ffebd3" stroke="none"/>
+<text x="705.0" y="809" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">Top-128 块</text>
+<text x="705.0" y="836" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">每块 16 个 token · 包含当前块</text>
+<rect x="937" y="776" width="390" height="76" rx="10" fill="#dcecff" stroke="none"/>
+<text x="1132.0" y="809" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">因果 Softmax 注意力</text>
+<text x="1132.0" y="836" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">最多 2,048 个 token → 拼接并投影</text>
+<path d="M900 814h35" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<text x="50" y="928" text-anchor="start" font-size="25" font-weight="700" fill="#164677">04    MoE  /  后 64 层的专家路由</text>
+<rect x="50" y="960" width="260" height="76" rx="10" fill="#edf2f6" stroke="none"/>
+<text x="180.0" y="993" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">注意力残差输出</text>
+<text x="180.0" y="1020" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">前馈子层输入</text>
+<rect x="405" y="960" width="520" height="76" rx="10" fill="#eee6ff" stroke="none"/>
+<text x="665.0" y="993" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">共享专家 × 1</text>
+<text x="665.0" y="1020" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">处理所有 token</text>
+<path d="M310 998H356V998H403" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<path d="M925 998H970V1098H1013" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<rect x="405" y="1060" width="520" height="76" rx="10" fill="#dcecff" stroke="none"/>
+<text x="665.0" y="1093" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">文本  ·  Token Choice</text>
+<text x="665.0" y="1120" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">每个 token 从 384 个专家中选 4 个</text>
+<path d="M310 998H356V1098H403" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<path d="M925 1098H970V1098H1013" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<rect x="405" y="1160" width="520" height="76" rx="10" fill="#d5f4eb" stroke="none"/>
+<text x="665.0" y="1193" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">视觉  ·  Expert Choice</text>
+<text x="665.0" y="1220" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">每个专家在视觉块内选择 token</text>
+<path d="M310 998H356V1198H403" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<path d="M925 1198H970V1098H1013" stroke="#53687c" fill="none" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1015" y="1060" width="335" height="76" rx="10" fill="#eee6ff" stroke="none"/>
+<text x="1182.5" y="1093" text-anchor="middle" font-size="21" font-weight="700" fill="#182f47">共享输出 + 路由加权和</text>
+<text x="1182.5" y="1120" text-anchor="middle" font-size="17" font-weight="500" fill="#40566c">残差相加后传至下一层</text>
+<text x="1182" y="1183" text-anchor="middle" font-size="19" font-weight="500" fill="#182f47">每个专家的中间维度为 5,120</text>
+<rect x="50" y="1270" width="1300" height="2" rx="10" fill="#edf2f6" stroke="none"/>
+<text x="50" y="1310" text-anchor="start" font-size="18" font-weight="500" fill="#182f47">层号从 1 开始。第 1、2 层索引分支读取本层输入。图中省略部分归一化与残差连线。</text>
+<text x="50" y="1343" text-anchor="start" font-size="17" font-weight="500" fill="#516982">来源   MiniMax-M4 Technical Report   §2 · §3 · §4.2     /     MiniMax Sparse Attention 2   §2 · §3.3</text>
+</svg>

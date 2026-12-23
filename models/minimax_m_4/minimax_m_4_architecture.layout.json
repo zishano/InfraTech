@@ -1,0 +1,271 @@
+{
+  "text_overflow": [],
+  "tight_text": [],
+  "nonorthogonal_segments": [],
+  "edge_node_crossings": [],
+  "edge_label_node_overlaps": [],
+  "edge_label_overlaps": [],
+  "edge_labels": [
+    {
+      "id": "mix_att",
+      "text": "H",
+      "x": 893,
+      "y": 989,
+      "width": 14,
+      "height": 17
+    },
+    {
+      "id": "b_head",
+      "text": "H",
+      "x": 893,
+      "y": 364,
+      "width": 14,
+      "height": 17
+    },
+    {
+      "id": "merge_mix",
+      "text": "视觉向量 · 7168",
+      "x": 527,
+      "y": 1058,
+      "width": 116,
+      "height": 18
+    }
+  ],
+  "routes": [
+    {
+      "id": "text_embed",
+      "source": "text",
+      "target": "embed",
+      "points": [
+        [
+          900,
+          1280
+        ],
+        [
+          900,
+          1220
+        ]
+      ]
+    },
+    {
+      "id": "embed_mix",
+      "source": "embed",
+      "target": "mix",
+      "points": [
+        [
+          900,
+          1160
+        ],
+        [
+          900,
+          1110
+        ]
+      ]
+    },
+    {
+      "id": "mix_att",
+      "source": "mix",
+      "target": "att",
+      "points": [
+        [
+          900,
+          1050
+        ],
+        [
+          900,
+          940
+        ]
+      ]
+    },
+    {
+      "id": "att_a",
+      "source": "att",
+      "target": "a",
+      "points": [
+        [
+          900,
+          880
+        ],
+        [
+          900,
+          810
+        ]
+      ]
+    },
+    {
+      "id": "a_ff",
+      "source": "a",
+      "target": "ff",
+      "points": [
+        [
+          900,
+          750
+        ],
+        [
+          900,
+          688
+        ]
+      ]
+    },
+    {
+      "id": "ff_b",
+      "source": "ff",
+      "target": "b",
+      "points": [
+        [
+          900,
+          602
+        ],
+        [
+          900,
+          515
+        ]
+      ]
+    },
+    {
+      "id": "mix_a",
+      "source": "mix",
+      "target": "a",
+      "points": [
+        [
+          1050,
+          1080
+        ],
+        [
+          1100,
+          1080
+        ],
+        [
+          1100,
+          780
+        ],
+        [
+          930,
+          780
+        ]
+      ]
+    },
+    {
+      "id": "a_b",
+      "source": "a",
+      "target": "b",
+      "points": [
+        [
+          870,
+          780
+        ],
+        [
+          700,
+          780
+        ],
+        [
+          700,
+          485
+        ],
+        [
+          870,
+          485
+        ]
+      ]
+    },
+    {
+      "id": "b_head",
+      "source": "b",
+      "target": "head",
+      "points": [
+        [
+          900,
+          455
+        ],
+        [
+          900,
+          285
+        ]
+      ]
+    },
+    {
+      "id": "head_logits",
+      "source": "head",
+      "target": "logits",
+      "points": [
+        [
+          900,
+          225
+        ],
+        [
+          900,
+          165
+        ]
+      ]
+    },
+    {
+      "id": "vi_patch",
+      "source": "vi",
+      "target": "patch",
+      "points": [
+        [
+          310,
+          1280
+        ],
+        [
+          310,
+          1220
+        ]
+      ]
+    },
+    {
+      "id": "patch_vit",
+      "source": "patch",
+      "target": "vit",
+      "points": [
+        [
+          310,
+          1160
+        ],
+        [
+          310,
+          1110
+        ]
+      ]
+    },
+    {
+      "id": "vit_merge",
+      "source": "vit",
+      "target": "merge",
+      "points": [
+        [
+          310,
+          1050
+        ],
+        [
+          310,
+          980
+        ]
+      ]
+    },
+    {
+      "id": "merge_mix",
+      "source": "merge",
+      "target": "mix",
+      "points": [
+        [
+          520,
+          950
+        ],
+        [
+          585,
+          950
+        ],
+        [
+          585,
+          1080
+        ],
+        [
+          750,
+          1080
+        ]
+      ]
+    }
+  ],
+  "drawio_sha256": "39eb9c6d40089713c67d2e4a70ef982b9ca0a52e47a1c0fc3af2d5cf59159b36"
+}

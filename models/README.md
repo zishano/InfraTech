@@ -1,5 +1,7 @@
 # 主流模型介绍
 
+[架构设计索引与新模型对照模板](./architecture_catalog/)
+
 ## 🔍内容总览
 
 | 模型名称 | 架构关键词 | 常见参数规模（总/激活） | 上下文长度 | 发布时间 |
@@ -12,6 +14,7 @@
 | [Kimi K3](./kimi_k_3) | KDA+Gated MLA+AttnRes+Stable LatentMoE | 2.8T/104B | 1M | 2026年7月 |
 | [GLM 5](./glm_5) | MLA(DSA)+MoE | 744B/40B | 200K | 2026年2月 |
 | [MiniMax M2.5](./minimax_m_2_5) | GQA+MoE | 229B/10B | 200K | 2026年2月 |
+| [MiniMax M4](./minimax_m_4) | MSA2+MoE+ViT | 2.74T/66B | 1M | 2026年12月 |
 | [Qwen3.5](./qwen3_5) | Gated DeltaNet+Gated Attention+MoE | 397B/17B（MoE版） | 262K | 2026年2月 |
 | [Qwen3-VL](./qwen3_vl) | DeepStack+Interleaved-MRoPE | 32B；235B/22B | 256K | 2025年10月 |
 | [Step 3.5 Flash](./step_3_5_flash) | GQA+SWA+MoE+MTP | 196B/11B | 256K | 2026年2月 |
@@ -71,6 +74,12 @@
 
 <p style="text-align: center;">
   <img src="minimax_m_2_5/minimax_m_2_5_architecture.jpg" alt="MiniMax M2.5架构图" />
+</p>
+
+- [MiniMax M4模型卡片](./minimax_m_4)
+
+<p style="text-align: center;">
+  <img src="minimax_m_4/minimax_m_4_architecture.png" alt="MiniMax M4架构图" />
 </p>
 
 - [Qwen3.5模型卡片](./qwen3_5)
